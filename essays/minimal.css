@@ -98,8 +98,8 @@ figure {
 
 :where(.blog-kernel) .figure-placeholder {
   border-radius: 14px;
-  border: 1px dashed rgba(31, 42, 55, 0.18);
-  background: rgba(31, 42, 55, 0.03);
+  border: 1px dashed rgb(var(--ink-rgb) / 0.18);
+  background: rgb(var(--ink-rgb) / 0.03);
   padding: 1.25rem 1.35rem;
   display: grid;
   gap: 0.4rem;
@@ -118,7 +118,7 @@ figcaption strong {
 
 details {
   padding-top: 0.9rem;
-  border-top: 1px solid rgba(31, 42, 55, 0.08);
+  border-top: 1px solid rgb(var(--ink-rgb) / 0.08);
 }
 
 details:first-of-type {
@@ -143,8 +143,8 @@ details p {
 }
 
 .callout {
-  background: rgba(139, 58, 58, 0.04);
-  border-color: rgba(139, 58, 58, 0.18);
+  background: rgb(var(--accent-rgb) / 0.04);
+  border-color: rgb(var(--accent-rgb) / 0.18);
 }
 
 .callout::before {
@@ -191,7 +191,7 @@ details p {
 :where(.blog-scoring) .score-table th,
 :where(.blog-scoring) .score-table td {
   padding: 0.55rem 0.5rem;
-  border-bottom: 1px solid rgba(31, 42, 55, 0.1);
+  border-bottom: 1px solid rgb(var(--ink-rgb) / 0.1);
   text-align: left;
   vertical-align: top;
 }
@@ -289,8 +289,8 @@ details p {
 :where(.blog-state) .coarsening-stage {
   min-width: 0;
   padding: 0.9rem;
-  border: 1px solid rgba(31, 42, 55, 0.12);
-  background: rgba(31, 42, 55, 0.025);
+  border: 1px solid rgb(var(--ink-rgb) / 0.12);
+  background: rgb(var(--ink-rgb) / 0.025);
   display: grid;
   grid-template-rows: auto repeat(3, minmax(3.15rem, auto)) auto minmax(8.5rem, auto);
   gap: 0.55rem;
@@ -301,7 +301,7 @@ details p {
   min-width: 0;
   min-height: 8.5rem;
   padding-top: 0.55rem;
-  border-top: 1px solid rgba(31, 42, 55, 0.1);
+  border-top: 1px solid rgb(var(--ink-rgb) / 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -339,13 +339,13 @@ details p {
 }
 
 :where(.blog-state) .state-cluster-exact {
-  border: 1px solid rgba(139, 58, 58, 0.25);
-  background: rgba(139, 58, 58, 0.035);
+  border: 1px solid rgb(var(--accent-rgb) / 0.25);
+  background: rgb(var(--accent-rgb) / 0.035);
 }
 
 :where(.blog-state) .state-cluster-near {
-  border: 1px dashed rgba(139, 58, 58, 0.38);
-  background: rgba(139, 58, 58, 0.055);
+  border: 1px dashed rgb(var(--accent-rgb) / 0.38);
+  background: rgb(var(--accent-rgb) / 0.055);
 }
 
 :where(.blog-state) .state-cluster small {
@@ -360,15 +360,15 @@ details p {
 :where(.blog-state) .state-node {
   min-width: 2.2rem;
   padding: 0.2rem 0.42rem;
-  border: 1px solid rgba(31, 42, 55, 0.16);
-  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgb(var(--ink-rgb) / 0.16);
+  background: var(--surface);
   box-sizing: border-box;
   line-height: 1.25;
   text-align: center;
 }
 
 :where(.blog-state) .state-node-strong {
-  border-color: rgba(139, 58, 58, 0.35);
+  border-color: rgb(var(--accent-rgb) / 0.35);
   color: var(--accent-strong);
   font-weight: 600;
 }
@@ -422,8 +422,8 @@ details p {
   margin: 0.9rem 0;
   padding: 1rem 1.1rem;
   border-radius: 14px;
-  border: 1px solid rgba(31, 42, 55, 0.12);
-  background: rgba(31, 42, 55, 0.04);
+  border: 1px solid rgb(var(--ink-rgb) / 0.12);
+  background: rgb(var(--ink-rgb) / 0.04);
   overflow-x: auto;
   max-width: 100%;
   box-sizing: border-box;
@@ -462,8 +462,8 @@ details p {
   width: 100%;
   height: auto;
   border-radius: 14px;
-  border: 1px solid rgba(31, 42, 55, 0.08);
-  background: #ffffff;
+  border: 1px solid rgb(var(--ink-rgb) / 0.08);
+  background: var(--figure-bg);
 }
 
 @media (max-width: 900px) {
@@ -477,16 +477,88 @@ details p {
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   font-family: "Crimson Pro", "Times New Roman", serif;
   --ink: #202a35;
+  --ink-rgb: 31 42 55;
   --muted: #5f6973;
   --bg: #f0f1f2;
   --panel: transparent;
+  --surface: rgb(255 255 255 / 0.6);
   --accent: #7d3438;
+  --accent-rgb: 139 58 58;
   --accent-strong: #7d3438;
+  --accent-hover: #5f272b;
   --accent-soft: rgba(125, 52, 56, 0.08);
   --line: rgba(32, 42, 53, 0.18);
+  --figure-bg: #ffffff;
+}
+
+/* Pages whose inline graphics are light-only can opt out with <html data-color-scheme="light">. */
+:root[data-color-scheme="light"] {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-color-scheme="light"]) {
+    --ink: #e2e5e9;
+    --ink-rgb: 226 229 233;
+    --muted: #a1a9b3;
+    --bg: #15181c;
+    --surface: rgb(255 255 255 / 0.05);
+    --accent: #df9a9e;
+    --accent-rgb: 223 154 158;
+    --accent-strong: #df9a9e;
+    --accent-hover: #f0c0c3;
+    --accent-soft: rgba(223, 154, 158, 0.12);
+    --line: rgba(226, 229, 233, 0.18);
+    --figure-bg: #f4f2ee;
+  }
+
+  /* Figures are drawn for a light background; present them on a soft paper card. */
+  :root:not([data-color-scheme="light"]) figure img {
+    box-sizing: border-box;
+    padding: 0.5rem;
+    border-radius: 6px;
+    background: var(--figure-bg);
+    filter: brightness(0.94);
+  }
+
+  /*
+   * Inline SVG charts use hardcoded light-theme presentation attributes.
+   * CSS overrides presentation attributes, so remap the chart palette here.
+   * Charts with a baked-in light colormap (.chart-heatmap) keep their scale colors.
+   */
+  :root:not([data-color-scheme="light"]) svg [fill="#202a35"] { fill: var(--ink); }
+  :root:not([data-color-scheme="light"]) svg:not(.chart-heatmap) [stroke="#202a35"] { stroke: var(--ink); }
+  :root:not([data-color-scheme="light"]) svg [fill="#5f6973"] { fill: var(--muted); }
+  :root:not([data-color-scheme="light"]) svg [stroke="#d9dce0"] { stroke: rgb(var(--ink-rgb) / 0.3); }
+  :root:not([data-color-scheme="light"]) svg [stroke="#eceff2"] { stroke: rgb(var(--ink-rgb) / 0.1); }
+  :root:not([data-color-scheme="light"]) svg [stroke="#9aa2ab"] { stroke: rgb(var(--ink-rgb) / 0.45); }
+  :root:not([data-color-scheme="light"]) svg [stroke="rgba(32,42,53,0.12)"] { stroke: rgb(var(--ink-rgb) / 0.14); }
+  :root:not([data-color-scheme="light"]) svg [stroke="rgba(32,42,53,0.35)"] { stroke: rgb(var(--ink-rgb) / 0.4); }
+
+  :root:not([data-color-scheme="light"]) svg:not(.chart-heatmap) [fill="#80561b"] { fill: #d1a05c; }
+  :root:not([data-color-scheme="light"]) svg:not(.chart-heatmap) [stroke="#80561b"] { stroke: #d1a05c; }
+  :root:not([data-color-scheme="light"]) svg:not(.chart-heatmap) [fill="#3f6d8e"] { fill: #82b3d6; }
+  :root:not([data-color-scheme="light"]) svg:not(.chart-heatmap) [stroke="#3f6d8e"] { stroke: #82b3d6; }
+  :root:not([data-color-scheme="light"]) svg:not(.chart-heatmap) [fill="#913b48"] { fill: #e08f9b; }
+  :root:not([data-color-scheme="light"]) svg:not(.chart-heatmap) [stroke="#913b48"] { stroke: #e08f9b; }
+  :root:not([data-color-scheme="light"]) svg:not(.chart-heatmap) [fill="#9b4247"] { fill: #e2949a; }
+  :root:not([data-color-scheme="light"]) svg:not(.chart-heatmap) [stroke="#9b4247"] { stroke: #e2949a; }
+  :root:not([data-color-scheme="light"]) svg:not(.chart-heatmap) [fill="#d08a2e"] { fill: #e6a654; }
+  :root:not([data-color-scheme="light"]) svg:not(.chart-heatmap) [stroke="#d08a2e"] { stroke: #e6a654; }
+
+  /* Legend swatches set their color inline, so they need !important to follow. */
+  :root:not([data-color-scheme="light"]) .key-dot[style*="#3f6d8e"] { background: #82b3d6 !important; }
+  :root:not([data-color-scheme="light"]) .key-dot[style*="#9b4247"] { background: #e2949a !important; }
+  :root:not([data-color-scheme="light"]) .key-dot[style*="#d08a2e"] { background: #e6a654 !important; }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --muted: var(--ink);
+  }
 }
 
 body {
@@ -621,7 +693,7 @@ a {
 
 a:hover,
 a:focus-visible {
-  color: #5f272b;
+  color: var(--accent-hover);
 }
 
 .stack {
