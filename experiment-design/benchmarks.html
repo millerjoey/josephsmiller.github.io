@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y06DGSC9SW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-Y06DGSC9SW');
+  </script>
+  <meta charset="UTF-8">
+  <title>Experiment Design Benchmarks and Methods · Joseph S. Miller</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f0f1f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15181c" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Simulation, record linkage, Phase I dose-finding, continuous regression, and computational benchmarks for Bayesian design with a corrected model.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      },
+      svg: {
+        fontCache: 'global',
+      },
+    };
+  </script>
+  <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <link rel="stylesheet" href="../essays/minimal.css?v=research-note">
+  <style>
+    :where(.blog-repair) .panel > h2:first-child {
+      margin: 0 0 0.65rem;
+      font-size: 1.22rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    :where(.blog-repair) .panel p + figure,
+    :where(.blog-repair) .panel figure + p,
+    :where(.blog-repair) .panel figure + .table-wrap,
+    :where(.blog-repair) .panel .bullets + p,
+    :where(.blog-repair) .panel p + .bullets {
+      margin-top: 1rem;
+    }
+    :where(.blog-repair) .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.4rem;
+      color: var(--muted);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.82rem;
+    }
+    :where(.blog-repair) .chart-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    :where(.blog-repair) .key-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    :where(.blog-repair) .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    :where(.blog-repair) .chart-grid svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+    :where(.blog-repair) .score-table td.group,
+    :where(.blog-repair) .score-table th.group {
+      border-left: 1px solid rgb(var(--ink-rgb) / 0.1);
+    }
+    :where(.blog-repair) .score-table td.sub,
+    :where(.blog-repair) .score-table th.sub {
+      border-left: 1px dotted rgb(var(--ink-rgb) / 0.12);
+    }
+    :where(.blog-repair) .score-table th[colspan] {
+      text-align: center;
+    }
+    :where(.blog-repair) .table-wrap.figure-wide .score-table th:first-child,
+    :where(.blog-repair) .table-wrap.figure-wide .score-table td:first-child {
+      min-width: 13rem;
+    }
+    :where(.blog-repair) .score-table.compact {
+      font-size: 0.9rem;
+    }
+    :where(.blog-repair) .score-table.compact th,
+    :where(.blog-repair) .score-table.compact td {
+      padding: 0.5rem 0.35rem;
+    }
+    :where(.blog-repair) .table-wrap.figure-wide .score-table.compact th:first-child,
+    :where(.blog-repair) .table-wrap.figure-wide .score-table.compact td:first-child {
+      min-width: 8.5rem;
+    }
+    :where(.blog-repair) .table-wrap.figure-wide .score-table th.num {
+      white-space: normal;
+    }
+    :where(.blog-repair) .panel .table-wrap.figure-wide + p {
+      margin-top: 1rem;
+    }
+    :where(.blog-repair) .chart-wide svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+    :where(.blog-repair) .chart-single svg {
+      display: block;
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      overflow: visible;
+    }
+    @media (max-width: 700px) {
+      :where(.blog-repair) .chart-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .benchmark-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body class="blog-scoring blog-state blog-continuous blog-repair">
+  <div class="shell">
+    <nav class="top-nav" aria-label="Main navigation">
+      <a class="text-link" href="index.html">Experiment design</a>
+      <div class="nav-right">
+        <a class="text-link" href="index.html#demos">Demos</a>
+        <a class="text-link" href="mailto:joe@josephsmiller.com">Contact</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="post-heading">
+        <h1>Benchmarks and methods</h1>
+        <p class="post-date"><span class="post-author">Joseph S. Miller</span></p>
+      </div>
+      <p class="summary">Detailed results behind my experiment design benchmarks. Every benchmark below uses the same generic correction recipe, without tuning the correction to individual problems.</p>
+      <nav class="benchmark-nav" aria-label="On this page">
+        <a href="#binary-simulation">Binary simulation</a>
+        <a href="#record-linkage">Record linkage</a>
+        <a href="#dose-finding">Dose-finding</a>
+        <a href="#continuous-outcomes">Continuous outcomes</a>
+        <a href="#computation">Computation</a>
+      </nav>
+    </header>
+
+    <main class="stack">
+      <section class="panel" id="binary-simulation">
+        <h2>Binary simulation with an omitted interaction</h2>
+        <p>
+          This simple simulation has a binary outcome and a pool of 600 candidate points over the unit square. The starting model is a logistic regression with two main effects.
+        </p>
+        <div class="math-block">
+          $$\operatorname{logit} p(x)=\beta_0+\beta_1x_1+\beta_2x_2.$$
+        </div>
+        <p>
+          However, the true sampling distribution has an interaction that the simple model leaves out, so the contour lines are curved rather than straight. I use this model to sample outcomes from.
+        </p>
+        <div class="math-block">
+          $$\begin{aligned}\operatorname{logit} p(x)=-11.25+12.5\,x_1+12.5\,x_2+25\,\big(x_1-\tfrac12\big)\big(x_2-\tfrac12\big).\end{aligned}$$
+        </div>
+        <figure>
+          <div class="chart-single" style="max-width:360px">
+<svg class="chart-heatmap" viewBox="0 0 300 372" role="img" aria-label="True probability of a yes, with the true boundary and the best-fitting main-effects boundary" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="18" font-size="13" font-weight="700" fill="#202a35">True model</text>
+<image x="30" y="44" width="250" height="250" preserveAspectRatio="none" href="data:image/png;base64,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"/>
+<rect x="30" y="44" width="250" height="250" fill="none" stroke="rgba(32,42,53,0.35)" stroke-width="1"/>
+<polyline points="32.5,44.1 35.0,46.6 37.5,49.1 40.0,51.6 42.5,54.1 45.0,56.6 47.5,59.1 50.0,61.6 52.5,64.1 55.0,66.6 57.5,69.1 60.0,71.6 62.5,74.1 65.0,76.6 67.5,79.1 70.0,81.6 72.5,84.1 75.0,86.6 77.5,89.1 80.0,91.6 82.5,94.1 85.0,96.6 87.5,99.1 90.0,101.6 92.5,104.1 95.0,106.6 97.5,109.1 100.0,111.6 102.5,114.1 105.0,116.6 107.5,119.1 110.0,121.6 112.5,124.1 115.0,126.6 117.5,129.1 120.0,131.6 122.5,134.1 125.0,136.6 127.5,139.1 130.0,141.6 132.5,144.1 135.0,146.6 137.5,149.1 140.0,151.6 142.5,154.1 145.0,156.6 147.5,159.1 150.0,161.6 152.5,164.1 155.0,166.6 157.5,169.1 160.0,171.6 162.5,174.1 165.0,176.6 167.5,179.1 170.0,181.6 172.5,184.1 175.0,186.6 177.5,189.1 180.0,191.6 182.5,194.1 185.0,196.6 187.5,199.1 190.0,201.6 192.5,204.1 195.0,206.6 197.5,209.1 200.0,211.6 202.5,214.1 205.0,216.6 207.5,219.1 210.0,221.6 212.5,224.1 215.0,226.6 217.5,229.1 220.0,231.6 222.5,234.1 225.0,236.6 227.5,239.1 230.0,241.6 232.5,244.1 235.0,246.6 237.5,249.1 240.0,251.6 242.5,254.1 245.0,256.6 247.5,259.1 250.0,261.6 252.5,264.1 255.0,266.6 257.5,269.1 260.0,271.6 262.5,274.1 265.0,276.6 267.5,279.1 270.0,281.6 272.5,284.1 275.0,286.6 277.5,289.1 280.0,291.6" fill="none" stroke="#202a35" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="30.0" y="309" font-size="11" fill="#5f6973" text-anchor="middle">0</text>
+<text x="24" y="298.0" font-size="11" fill="#5f6973" text-anchor="end">0</text>
+<text x="155.0" y="309" font-size="11" fill="#5f6973" text-anchor="middle">0.5</text>
+<text x="24" y="173.0" font-size="11" fill="#5f6973" text-anchor="end">0.5</text>
+<text x="280.0" y="309" font-size="11" fill="#5f6973" text-anchor="middle">1</text>
+<text x="24" y="48.0" font-size="11" fill="#5f6973" text-anchor="end">1</text>
+<text x="155" y="326" font-size="11" fill="#5f6973" text-anchor="middle">x₁</text>
+<text x="6" y="189" font-size="11" fill="#5f6973" text-anchor="middle">x₂</text>
+<rect x="75.0" y="340" width="4.4" height="8" fill="#3f6d8e"/>
+<rect x="79.0" y="340" width="4.4" height="8" fill="#487493"/>
+<rect x="83.0" y="340" width="4.4" height="8" fill="#517b98"/>
+<rect x="87.0" y="340" width="4.4" height="8" fill="#5a819d"/>
+<rect x="91.0" y="340" width="4.4" height="8" fill="#6388a3"/>
+<rect x="95.0" y="340" width="4.4" height="8" fill="#6c8fa8"/>
+<rect x="99.0" y="340" width="4.4" height="8" fill="#7596ad"/>
+<rect x="103.0" y="340" width="4.4" height="8" fill="#7f9cb2"/>
+<rect x="107.0" y="340" width="4.4" height="8" fill="#88a3b7"/>
+<rect x="111.0" y="340" width="4.4" height="8" fill="#91aabc"/>
+<rect x="115.0" y="340" width="4.4" height="8" fill="#9ab1c1"/>
+<rect x="119.0" y="340" width="4.4" height="8" fill="#a3b7c6"/>
+<rect x="123.0" y="340" width="4.4" height="8" fill="#acbecc"/>
+<rect x="127.0" y="340" width="4.4" height="8" fill="#b5c5d1"/>
+<rect x="131.0" y="340" width="4.4" height="8" fill="#beccd6"/>
+<rect x="135.0" y="340" width="4.4" height="8" fill="#c7d3db"/>
+<rect x="139.0" y="340" width="4.4" height="8" fill="#d0d9e0"/>
+<rect x="143.0" y="340" width="4.4" height="8" fill="#d9e0e5"/>
+<rect x="147.0" y="340" width="4.4" height="8" fill="#e2e7ea"/>
+<rect x="151.0" y="340" width="4.4" height="8" fill="#ebeeef"/>
+<rect x="155.0" y="340" width="4.4" height="8" fill="#eeedee"/>
+<rect x="159.0" y="340" width="4.4" height="8" fill="#e9e4e5"/>
+<rect x="163.0" y="340" width="4.4" height="8" fill="#e5dbdc"/>
+<rect x="167.0" y="340" width="4.4" height="8" fill="#e1d2d3"/>
+<rect x="171.0" y="340" width="4.4" height="8" fill="#dcc9cb"/>
+<rect x="175.0" y="340" width="4.4" height="8" fill="#d8c0c2"/>
+<rect x="179.0" y="340" width="4.4" height="8" fill="#d4b7b9"/>
+<rect x="183.0" y="340" width="4.4" height="8" fill="#cfaeb0"/>
+<rect x="187.0" y="340" width="4.4" height="8" fill="#cba5a7"/>
+<rect x="191.0" y="340" width="4.4" height="8" fill="#c79c9f"/>
+<rect x="195.0" y="340" width="4.4" height="8" fill="#c29396"/>
+<rect x="199.0" y="340" width="4.4" height="8" fill="#be8a8d"/>
+<rect x="203.0" y="340" width="4.4" height="8" fill="#ba8184"/>
+<rect x="207.0" y="340" width="4.4" height="8" fill="#b5787c"/>
+<rect x="211.0" y="340" width="4.4" height="8" fill="#b16f73"/>
+<rect x="215.0" y="340" width="4.4" height="8" fill="#ac666a"/>
+<rect x="219.0" y="340" width="4.4" height="8" fill="#a85d61"/>
+<rect x="223.0" y="340" width="4.4" height="8" fill="#a45459"/>
+<rect x="227.0" y="340" width="4.4" height="8" fill="#9f4b50"/>
+<rect x="231.0" y="340" width="4.4" height="8" fill="#9b4247"/>
+<text x="70" y="348" font-size="10" fill="#5f6973" text-anchor="end">p = 0</text><text x="155" y="360" font-size="10" fill="#5f6973" text-anchor="middle">0.5</text><text x="240" y="348" font-size="10" fill="#5f6973">1</text>
+</svg>
+          </div>
+          <figcaption>
+            The dashed line is roughly the limiting best-fit 50% boundary for a main-effects model under uniform sampling (white is the true $p = 0.5$ contour).
+          </figcaption>
+        </figure>
+        <p>
+          I started these experiments with 20 random labels, followed by 100 additional labels chosen one at a time. I compared the original model, the corrected model, and a reference model of the correct form with an explicit interaction term. Each uses expected predictive information gain (EIG in the figures) or uniform random sampling and ran 30 paired replicates per scenario, with the same initial data and the same sequence of observations in the random arms. The design criterion averages predictive information gain over targets drawn from the candidate pool. The scores shown here are an evaluation on a 2,000 sized held out set from the same input distribution, using the true model.
+        </p>
+        <figure class="figure-wide">
+          <div class="chart-wide">
+<svg viewBox="0 0 900 340" role="img" aria-label="Where each design chose its first 50 labels in one run, with the true boundary and each fitted boundary" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="18" font-size="13" font-weight="700" fill="#202a35">Misspecified model, EIG</text>
+<rect x="30" y="44" width="250" height="250" fill="none" stroke="rgba(32,42,53,0.35)" stroke-width="1"/>
+<text x="30.0" y="309" font-size="11" fill="#5f6973" text-anchor="middle">0</text>
+<text x="24" y="298.0" font-size="11" fill="#5f6973" text-anchor="end">0</text>
+<text x="155.0" y="309" font-size="11" fill="#5f6973" text-anchor="middle">0.5</text>
+<text x="24" y="173.0" font-size="11" fill="#5f6973" text-anchor="end">0.5</text>
+<text x="280.0" y="309" font-size="11" fill="#5f6973" text-anchor="middle">1</text>
+<text x="24" y="48.0" font-size="11" fill="#5f6973" text-anchor="end">1</text>
+<text x="155" y="326" font-size="11" fill="#5f6973" text-anchor="middle">x₁</text>
+<text x="6" y="189" font-size="11" fill="#5f6973" text-anchor="middle">x₂</text>
+<polyline points="80.0,44.0 81.2,50.1 82.5,55.9 83.8,61.4 85.0,66.7 86.2,71.8 87.5,76.6 88.8,81.2 90.0,85.7 91.2,89.9 92.5,94.0 93.8,97.9 95.0,101.7 96.2,105.3 97.5,108.8 98.8,112.2 100.0,115.4 101.2,118.6 102.5,121.6 103.8,124.5 105.0,127.3 106.2,130.1 107.5,132.7 108.8,135.3 110.0,137.8 111.2,140.2 112.5,142.5 113.8,144.7 115.0,146.9 116.2,149.1 117.5,151.1 118.8,153.2 120.0,155.1 121.2,157.0 122.5,158.9 123.8,160.7 125.0,162.4 126.2,164.1 127.5,165.8 128.8,167.4 130.0,169.0 131.2,170.5 132.5,172.0 133.8,173.5 135.0,175.0 136.2,176.4 137.5,177.7 138.8,179.1 140.0,180.4 141.2,181.6 142.5,182.9 143.8,184.1 145.0,185.3 146.2,186.5 147.5,187.6 148.8,188.7 150.0,189.8 151.2,190.9 152.5,192.0 153.8,193.0 155.0,194.0 156.2,195.0 157.5,196.0 158.8,196.9 160.0,197.8 161.2,198.8 162.5,199.7 163.8,200.5 165.0,201.4 166.2,202.3 167.5,203.1 168.8,203.9 170.0,204.7 171.2,205.5 172.5,206.3 173.8,207.0 175.0,207.8 176.2,208.5 177.5,209.3 178.8,210.0 180.0,210.7 181.2,211.4 182.5,212.0 183.8,212.7 185.0,213.4 186.2,214.0 187.5,214.6 188.8,215.3 190.0,215.9 191.2,216.5 192.5,217.1 193.8,217.7 195.0,218.2 196.2,218.8 197.5,219.4 198.8,219.9 200.0,220.5 201.2,221.0 202.5,221.5 203.8,222.1 205.0,222.6 206.2,223.1 207.5,223.6 208.8,224.1 210.0,224.6 211.2,225.0 212.5,225.5 213.8,226.0 215.0,226.4 216.2,226.9 217.5,227.3 218.8,227.8 220.0,228.2 221.2,228.6 222.5,229.1 223.8,229.5 225.0,229.9 226.2,230.3 227.5,230.7 228.8,231.1 230.0,231.5 231.2,231.9 232.5,232.3 233.8,232.7 235.0,233.0 236.2,233.4 237.5,233.8 238.8,234.1 240.0,234.5 241.2,234.8 242.5,235.2 243.8,235.5 245.0,235.9 246.2,236.2 247.5,236.5 248.8,236.9 250.0,237.2 251.2,237.5 252.5,237.8 253.8,238.1 255.0,238.4 256.2,238.8 257.5,239.1 258.8,239.4 260.0,239.7 261.2,239.9 262.5,240.2 263.8,240.5 265.0,240.8 266.2,241.1 267.5,241.4 268.8,241.6 270.0,241.9 271.2,242.2 272.5,242.5 273.8,242.7 275.0,243.0 276.2,243.2 277.5,243.5 278.8,243.7 280.0,244.0" fill="none" stroke="#202a35" stroke-width="1.8"/>
+<polyline points="280.0,249.8 278.8,248.7 278.4,248.4 277.1,247.1 276.9,246.9 275.4,245.6 275.3,245.5 273.8,244.0 273.7,244.0 272.2,242.6 272.1,242.4 270.6,241.1 270.4,240.9 269.1,239.7 268.7,239.3 267.5,238.2 267.0,237.8 265.9,236.7 265.3,236.2 264.4,235.3 263.7,234.6 262.8,233.8 262.0,233.1 261.2,232.4 260.3,231.5 259.7,230.9 258.6,229.9 258.1,229.5 256.9,228.4 256.6,228.0 255.3,226.8 255.0,226.6 253.6,225.2 253.4,225.1 251.9,223.7 251.9,223.7 250.3,222.2 250.2,222.1 248.8,220.8 248.5,220.6 247.2,219.3 246.8,219.0 245.6,217.9 245.2,217.4 244.1,216.4 243.5,215.9 242.5,215.0 241.8,214.3 240.9,213.5 240.1,212.8 239.4,212.1 238.4,211.2 237.8,210.6 236.8,209.6 236.2,209.1 235.1,208.1 234.7,207.7 233.4,206.5 233.1,206.2 231.7,204.9 231.6,204.8 230.0,203.4 230.0,203.3 228.4,201.9 228.4,201.8 226.9,200.4 226.7,200.2 225.3,199.0 225.0,198.7 223.8,197.5 223.3,197.1 222.2,196.1 221.6,195.6 220.6,194.6 220.0,194.0 219.1,193.2 218.3,192.4 217.5,191.7 216.6,190.9 215.9,190.3 214.9,189.3 214.4,188.8 213.2,187.8 212.8,187.4 211.6,186.2 211.2,185.9 209.9,184.6 209.7,184.4 208.2,183.1 208.1,183.0 206.6,181.5 206.5,181.5 205.0,180.1 204.8,179.9 203.4,178.6 203.2,178.4 201.9,177.2 201.5,176.8 200.3,175.7 199.8,175.2 198.8,174.3 198.1,173.7 197.2,172.8 196.4,172.1 195.6,171.4 194.8,170.6 194.1,169.9 193.1,169.0 192.5,168.5 191.4,167.4 190.9,167.0 189.7,165.9 189.4,165.6 188.0,164.3 187.8,164.1 186.4,162.8 186.2,162.7 184.7,161.2 184.7,161.2 183.1,159.8 183.0,159.6 181.6,158.3 181.3,158.1 180.0,156.8 179.6,156.5 178.4,155.4 177.9,154.9 176.9,153.9 176.3,153.4 175.3,152.5 174.6,151.8 173.8,151.0 172.9,150.2 172.2,149.6 171.2,148.7 170.6,148.1 169.5,147.1 169.1,146.7 167.9,145.6 167.5,145.2 166.2,144.0 165.9,143.8 164.5,142.4 164.4,142.3 162.8,140.9 162.8,140.9 161.2,139.4 161.1,139.3 159.7,138.0 159.5,137.8 158.1,136.5 157.8,136.2 156.6,135.1 156.1,134.6 155.0,133.6 154.4,133.1 153.4,132.1 152.7,131.5 151.9,130.7 151.1,129.9 150.3,129.2 149.4,128.4 148.8,127.8 147.7,126.8 147.2,126.3 146.0,125.2 145.6,124.9 144.3,123.7 144.1,123.4 142.7,122.1 142.5,122.0 141.0,120.6 140.9,120.5 139.4,119.1 139.3,119.0 137.8,117.6 137.6,117.4 136.2,116.2 135.9,115.9 134.7,114.7 134.3,114.3 133.1,113.3 132.6,112.8 131.6,111.8 130.9,111.2 130.0,110.3 129.2,109.6 128.4,108.9 127.5,108.1 126.9,107.4 125.9,106.5 125.3,106.0 124.2,104.9 123.8,104.5 122.5,103.4 122.2,103.1 120.8,101.8 120.6,101.6 119.1,100.2 119.1,100.2 117.5,98.7 117.5,98.7 115.9,97.3 115.8,97.1 114.4,95.8 114.1,95.6 112.8,94.4 112.4,94.0 111.2,92.9 110.7,92.4 109.7,91.5 109.1,90.9 108.1,90.0 107.4,89.3 106.6,88.6 105.7,87.8 105.0,87.1 104.0,86.2 103.4,85.6 102.3,84.6 101.9,84.2 100.7,83.1 100.3,82.7 99.0,81.5 98.8,81.3 97.3,79.9 97.2,79.8 95.6,78.4 95.6,78.4 94.1,76.9 93.9,76.8 92.5,75.5 92.3,75.2 90.9,74.0 90.6,73.7 89.4,72.6 88.9,72.1 87.8,71.1 87.2,70.6 86.2,69.7 85.5,69.0 84.7,68.2 83.9,67.4 83.1,66.8 82.2,65.9 81.6,65.3 80.5,64.3 80.0,63.8 78.8,62.7 78.4,62.4 77.1,61.2 76.9,60.9 75.5,59.6 75.3,59.5 73.8,58.1 73.8,58.0 72.2,56.6 72.1,56.5 70.6,55.1 70.4,54.9 69.1,53.7 68.7,53.4 67.5,52.2 67.1,51.8 65.9,50.8 65.4,50.3 64.4,49.3 63.7,48.7 62.8,47.9 62.0,47.1 61.2,46.4 60.3,45.6 59.7,45.0 58.7,44.0" fill="none" stroke="#d08a2e" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="274.2" cy="245.8" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="276.6" cy="245.8" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="281.5" cy="243.7" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="278.8" cy="241.6" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="276.3" cy="238.3" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="265.7" cy="215.3" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="277.0" cy="219.1" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="65.1" cy="57.7" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="64.4" cy="53.3" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="279.7" cy="196.1" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="40.7" cy="50.6" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="44.6" cy="51.6" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="45.3" cy="53.8" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="280.4" cy="289.9" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="278.0" cy="276.9" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="75.4" cy="52.3" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="70.0" cy="49.8" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="81.2" cy="52.9" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="76.8" cy="47.3" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="78.4" cy="53.8" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="74.5" cy="48.6" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="79.3" cy="50.6" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="275.3" cy="221.1" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="274.0" cy="224.9" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="268.7" cy="221.8" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="32.8" cy="80.1" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="264.6" cy="283.6" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="278.5" cy="278.8" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="270.7" cy="280.8" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="276.6" cy="278.1" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="44.4" cy="72.0" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="42.1" cy="65.2" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="40.8" cy="71.5" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="45.5" cy="74.7" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="269.8" cy="222.2" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="264.5" cy="225.7" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="269.2" cy="268.8" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="275.3" cy="270.9" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="60.3" cy="52.8" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="61.2" cy="55.5" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="59.8" cy="50.3" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="59.6" cy="54.8" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="279.7" cy="253.9" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="279.8" cy="254.7" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="100.4" cy="45.2" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="97.7" cy="54.8" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="99.3" cy="52.0" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="58.8" cy="59.5" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="277.7" cy="262.1" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="284.6" cy="255.5" r="3.2" fill="#d08a2e" fill-opacity="0.75"/>
+<circle cx="158.3" cy="90.3" r="2" fill="#202a35"/>
+<circle cx="114.2" cy="204.5" r="2" fill="#202a35"/>
+<circle cx="125.1" cy="117.9" r="2" fill="#202a35"/>
+<circle cx="264.6" cy="283.6" r="2" fill="#202a35"/>
+<circle cx="157.0" cy="95.6" r="2" fill="#202a35"/>
+<circle cx="85.1" cy="158.3" r="2" fill="#202a35"/>
+<circle cx="102.9" cy="262.3" r="2" fill="#202a35"/>
+<circle cx="278.7" cy="123.9" r="2" fill="#202a35"/>
+<circle cx="116.6" cy="232.2" r="2" fill="#202a35"/>
+<circle cx="63.7" cy="96.5" r="2" fill="#202a35"/>
+<circle cx="156.6" cy="250.0" r="2" fill="#202a35"/>
+<circle cx="198.6" cy="232.8" r="2" fill="#202a35"/>
+<circle cx="110.0" cy="82.6" r="2" fill="#202a35"/>
+<circle cx="71.5" cy="63.3" r="2" fill="#202a35"/>
+<circle cx="40.0" cy="160.8" r="2" fill="#202a35"/>
+<circle cx="237.1" cy="253.6" r="2" fill="#202a35"/>
+<circle cx="43.3" cy="99.7" r="2" fill="#202a35"/>
+<circle cx="179.1" cy="67.7" r="2" fill="#202a35"/>
+<circle cx="270.4" cy="126.7" r="2" fill="#202a35"/>
+<circle cx="170.8" cy="139.4" r="2" fill="#202a35"/>
+<text x="330" y="18" font-size="13" font-weight="700" fill="#202a35">Corrected model, EIG</text>
+<rect x="330" y="44" width="250" height="250" fill="none" stroke="rgba(32,42,53,0.35)" stroke-width="1"/>
+<text x="330.0" y="309" font-size="11" fill="#5f6973" text-anchor="middle">0</text>
+<text x="455.0" y="309" font-size="11" fill="#5f6973" text-anchor="middle">0.5</text>
+<text x="580.0" y="309" font-size="11" fill="#5f6973" text-anchor="middle">1</text>
+<text x="455" y="326" font-size="11" fill="#5f6973" text-anchor="middle">x₁</text>
+<polyline points="380.0,44.0 381.2,50.1 382.5,55.9 383.8,61.4 385.0,66.7 386.2,71.8 387.5,76.6 388.8,81.2 390.0,85.7 391.2,89.9 392.5,94.0 393.8,97.9 395.0,101.7 396.2,105.3 397.5,108.8 398.8,112.2 400.0,115.4 401.2,118.6 402.5,121.6 403.8,124.5 405.0,127.3 406.2,130.1 407.5,132.7 408.8,135.3 410.0,137.8 411.2,140.2 412.5,142.5 413.8,144.7 415.0,146.9 416.2,149.1 417.5,151.1 418.8,153.2 420.0,155.1 421.2,157.0 422.5,158.9 423.8,160.7 425.0,162.4 426.2,164.1 427.5,165.8 428.8,167.4 430.0,169.0 431.2,170.5 432.5,172.0 433.8,173.5 435.0,175.0 436.2,176.4 437.5,177.7 438.8,179.1 440.0,180.4 441.2,181.6 442.5,182.9 443.8,184.1 445.0,185.3 446.2,186.5 447.5,187.6 448.8,188.7 450.0,189.8 451.2,190.9 452.5,192.0 453.8,193.0 455.0,194.0 456.2,195.0 457.5,196.0 458.8,196.9 460.0,197.8 461.2,198.8 462.5,199.7 463.8,200.5 465.0,201.4 466.2,202.3 467.5,203.1 468.8,203.9 470.0,204.7 471.2,205.5 472.5,206.3 473.8,207.0 475.0,207.8 476.2,208.5 477.5,209.3 478.8,210.0 480.0,210.7 481.2,211.4 482.5,212.0 483.8,212.7 485.0,213.4 486.2,214.0 487.5,214.6 488.8,215.3 490.0,215.9 491.2,216.5 492.5,217.1 493.8,217.7 495.0,218.2 496.2,218.8 497.5,219.4 498.8,219.9 500.0,220.5 501.2,221.0 502.5,221.5 503.8,222.1 505.0,222.6 506.2,223.1 507.5,223.6 508.8,224.1 510.0,224.6 511.2,225.0 512.5,225.5 513.8,226.0 515.0,226.4 516.2,226.9 517.5,227.3 518.8,227.8 520.0,228.2 521.2,228.6 522.5,229.1 523.8,229.5 525.0,229.9 526.2,230.3 527.5,230.7 528.8,231.1 530.0,231.5 531.2,231.9 532.5,232.3 533.8,232.7 535.0,233.0 536.2,233.4 537.5,233.8 538.8,234.1 540.0,234.5 541.2,234.8 542.5,235.2 543.8,235.5 545.0,235.9 546.2,236.2 547.5,236.5 548.8,236.9 550.0,237.2 551.2,237.5 552.5,237.8 553.8,238.1 555.0,238.4 556.2,238.8 557.5,239.1 558.8,239.4 560.0,239.7 561.2,239.9 562.5,240.2 563.8,240.5 565.0,240.8 566.2,241.1 567.5,241.4 568.8,241.6 570.0,241.9 571.2,242.2 572.5,242.5 573.8,242.7 575.0,243.0 576.2,243.2 577.5,243.5 578.8,243.7 580.0,244.0" fill="none" stroke="#202a35" stroke-width="1.8"/>
+<polyline points="580.0,242.5 580.0,242.4 578.4,241.6 577.1,240.9 576.9,240.8 575.3,239.9 574.1,239.3 573.8,239.2 572.2,238.4 570.9,237.8 570.6,237.6 569.1,236.9 567.5,236.2 567.5,236.2 565.9,235.5 564.4,234.8 563.9,234.6 562.8,234.2 561.2,233.5 560.2,233.1 559.7,232.9 558.1,232.2 556.6,231.6 556.2,231.5 555.0,231.0 553.4,230.4 552.1,229.9 551.9,229.8 550.3,229.3 548.8,228.7 547.8,228.4 547.2,228.1 545.6,227.6 544.1,227.0 543.4,226.8 542.5,226.5 540.9,226.0 539.4,225.4 538.9,225.2 537.8,224.9 536.2,224.4 534.7,223.8 534.3,223.7 533.1,223.3 531.6,222.8 530.0,222.2 529.7,222.1 528.4,221.7 526.9,221.2 525.3,220.6 525.1,220.6 523.8,220.1 522.2,219.6 520.6,219.0 520.6,219.0 519.1,218.4 517.5,217.9 516.3,217.4 515.9,217.3 514.4,216.7 512.8,216.2 512.0,215.9 511.2,215.6 509.7,215.0 508.1,214.4 507.9,214.3 506.6,213.8 505.0,213.2 504.0,212.8 503.4,212.5 501.9,211.9 500.3,211.2 500.2,211.2 498.8,210.6 497.2,209.9 496.5,209.6 495.6,209.2 494.1,208.5 493.0,208.1 492.5,207.8 490.9,207.1 489.7,206.5 489.4,206.3 487.8,205.6 486.5,204.9 486.2,204.8 484.7,204.0 483.4,203.4 483.1,203.2 481.6,202.4 480.5,201.8 480.0,201.5 478.4,200.7 477.7,200.2 476.9,199.8 475.3,198.9 475.0,198.7 473.8,197.9 472.4,197.1 472.2,197.0 470.6,196.0 469.9,195.6 469.1,195.0 467.5,194.0 467.5,194.0 465.9,192.9 465.2,192.4 464.4,191.8 463.0,190.9 462.8,190.7 461.2,189.6 460.9,189.3 459.7,188.4 458.8,187.8 458.1,187.2 456.8,186.2 456.6,186.0 455.0,184.7 454.9,184.6 453.4,183.4 453.0,183.1 451.9,182.1 451.2,181.5 450.3,180.7 449.4,179.9 448.8,179.3 447.7,178.4 447.2,177.9 446.1,176.8 445.6,176.4 444.5,175.2 444.1,174.9 442.9,173.7 442.5,173.3 441.4,172.1 440.9,171.7 439.9,170.6 439.4,170.0 438.4,169.0 437.8,168.3 437.0,167.4 436.2,166.6 435.6,165.9 434.7,164.8 434.3,164.3 433.1,163.0 433.0,162.8 431.7,161.2 431.6,161.1 430.4,159.6 430.0,159.1 429.2,158.1 428.4,157.1 428.0,156.5 426.9,155.0 426.8,154.9 425.6,153.4 425.3,152.9 424.5,151.8 423.8,150.7 423.4,150.2 422.3,148.7 422.2,148.4 421.3,147.1 420.6,146.1 420.3,145.6 419.3,144.0 419.1,143.7 418.3,142.4 417.5,141.2 417.3,140.9 416.4,139.3 415.9,138.6 415.4,137.8 414.5,136.2 414.4,135.9 413.6,134.6 412.8,133.2 412.8,133.1 411.9,131.5 411.2,130.3 411.1,129.9 410.2,128.4 409.7,127.3 409.4,126.8 408.6,125.2 408.1,124.3 407.8,123.7 407.1,122.1 406.6,121.1 406.3,120.6 405.5,119.0 405.0,117.9 404.8,117.4 404.1,115.9 403.4,114.5 403.4,114.3 402.6,112.8 401.9,111.2 401.9,111.0 401.3,109.6 400.6,108.1 400.3,107.5 399.9,106.5 399.2,104.9 398.8,103.9 398.5,103.4 397.9,101.8 397.2,100.2 397.2,100.2 396.6,98.7 395.9,97.1 395.6,96.4 395.3,95.6 394.6,94.0 394.1,92.7 394.0,92.4 393.3,90.9 392.7,89.3 392.5,88.9 392.0,87.8 391.4,86.2 390.9,85.1 390.7,84.6 390.1,83.1 389.4,81.5 389.4,81.4 388.8,79.9 388.1,78.4 387.8,77.7 387.4,76.8 386.7,75.2 386.2,74.2 386.0,73.7 385.3,72.1 384.7,70.7 384.6,70.6 383.9,69.0 383.2,67.4 383.1,67.3 382.5,65.9 381.7,64.3 381.6,64.0 381.0,62.7 380.2,61.2 380.0,60.8 379.4,59.6 378.6,58.1 378.4,57.7 377.8,56.5 377.0,54.9 376.9,54.7 376.1,53.4 375.3,51.9 375.3,51.8 374.4,50.3 373.8,49.1 373.5,48.7 372.6,47.1 372.2,46.4 371.7,45.6 370.8,44.0" fill="none" stroke="#9b4247" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="568.0" cy="224.6" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="569.2" cy="182.1" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="538.7" cy="189.5" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="575.6" cy="238.3" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="575.3" cy="240.8" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="364.2" cy="54.6" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="377.7" cy="50.9" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="521.0" cy="134.9" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="394.4" cy="165.9" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="472.5" cy="189.4" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="448.1" cy="159.8" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="398.5" cy="48.8" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="406.1" cy="46.2" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="412.8" cy="136.6" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="385.5" cy="252.4" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="432.9" cy="167.1" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="465.3" cy="198.0" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="358.8" cy="59.5" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="471.0" cy="227.4" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="566.1" cy="120.5" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="413.1" cy="293.2" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="451.5" cy="237.5" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="446.1" cy="120.8" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="557.9" cy="64.9" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="441.8" cy="163.8" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="497.5" cy="140.5" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="442.0" cy="45.3" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="342.8" cy="53.3" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="341.5" cy="48.0" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="337.2" cy="56.6" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="342.5" cy="56.0" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="411.0" cy="173.9" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="479.1" cy="285.5" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="579.5" cy="261.3" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="474.5" cy="176.4" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="543.8" cy="218.6" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="467.9" cy="183.8" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="481.2" cy="202.5" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="451.9" cy="151.5" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="363.6" cy="293.7" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="433.7" cy="190.4" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="496.5" cy="97.5" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="489.5" cy="247.9" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="411.7" cy="111.7" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="574.1" cy="201.3" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="387.5" cy="121.7" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="385.0" cy="116.7" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="375.3" cy="122.0" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="531.3" cy="178.8" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="570.7" cy="272.3" r="3.2" fill="#9b4247" fill-opacity="0.75"/>
+<circle cx="458.3" cy="90.3" r="2" fill="#202a35"/>
+<circle cx="414.2" cy="204.5" r="2" fill="#202a35"/>
+<circle cx="425.1" cy="117.9" r="2" fill="#202a35"/>
+<circle cx="564.6" cy="283.6" r="2" fill="#202a35"/>
+<circle cx="457.0" cy="95.6" r="2" fill="#202a35"/>
+<circle cx="385.1" cy="158.3" r="2" fill="#202a35"/>
+<circle cx="402.9" cy="262.3" r="2" fill="#202a35"/>
+<circle cx="578.7" cy="123.9" r="2" fill="#202a35"/>
+<circle cx="416.6" cy="232.2" r="2" fill="#202a35"/>
+<circle cx="363.7" cy="96.5" r="2" fill="#202a35"/>
+<circle cx="456.6" cy="250.0" r="2" fill="#202a35"/>
+<circle cx="498.6" cy="232.8" r="2" fill="#202a35"/>
+<circle cx="410.0" cy="82.6" r="2" fill="#202a35"/>
+<circle cx="371.5" cy="63.3" r="2" fill="#202a35"/>
+<circle cx="340.0" cy="160.8" r="2" fill="#202a35"/>
+<circle cx="537.1" cy="253.6" r="2" fill="#202a35"/>
+<circle cx="343.3" cy="99.7" r="2" fill="#202a35"/>
+<circle cx="479.1" cy="67.7" r="2" fill="#202a35"/>
+<circle cx="570.4" cy="126.7" r="2" fill="#202a35"/>
+<circle cx="470.8" cy="139.4" r="2" fill="#202a35"/>
+<text x="630" y="18" font-size="13" font-weight="700" fill="#202a35">Reference model, EIG</text>
+<rect x="630" y="44" width="250" height="250" fill="none" stroke="rgba(32,42,53,0.35)" stroke-width="1"/>
+<text x="630.0" y="309" font-size="11" fill="#5f6973" text-anchor="middle">0</text>
+<text x="755.0" y="309" font-size="11" fill="#5f6973" text-anchor="middle">0.5</text>
+<text x="880.0" y="309" font-size="11" fill="#5f6973" text-anchor="middle">1</text>
+<text x="755" y="326" font-size="11" fill="#5f6973" text-anchor="middle">x₁</text>
+<polyline points="680.0,44.0 681.2,50.1 682.5,55.9 683.8,61.4 685.0,66.7 686.2,71.8 687.5,76.6 688.8,81.2 690.0,85.7 691.2,89.9 692.5,94.0 693.8,97.9 695.0,101.7 696.2,105.3 697.5,108.8 698.8,112.2 700.0,115.4 701.2,118.6 702.5,121.6 703.8,124.5 705.0,127.3 706.2,130.1 707.5,132.7 708.8,135.3 710.0,137.8 711.2,140.2 712.5,142.5 713.8,144.7 715.0,146.9 716.2,149.1 717.5,151.1 718.8,153.2 720.0,155.1 721.2,157.0 722.5,158.9 723.8,160.7 725.0,162.4 726.2,164.1 727.5,165.8 728.8,167.4 730.0,169.0 731.2,170.5 732.5,172.0 733.8,173.5 735.0,175.0 736.2,176.4 737.5,177.7 738.8,179.1 740.0,180.4 741.2,181.6 742.5,182.9 743.8,184.1 745.0,185.3 746.2,186.5 747.5,187.6 748.8,188.7 750.0,189.8 751.2,190.9 752.5,192.0 753.8,193.0 755.0,194.0 756.2,195.0 757.5,196.0 758.8,196.9 760.0,197.8 761.2,198.8 762.5,199.7 763.8,200.5 765.0,201.4 766.2,202.3 767.5,203.1 768.8,203.9 770.0,204.7 771.2,205.5 772.5,206.3 773.8,207.0 775.0,207.8 776.2,208.5 777.5,209.3 778.8,210.0 780.0,210.7 781.2,211.4 782.5,212.0 783.8,212.7 785.0,213.4 786.2,214.0 787.5,214.6 788.8,215.3 790.0,215.9 791.2,216.5 792.5,217.1 793.8,217.7 795.0,218.2 796.2,218.8 797.5,219.4 798.8,219.9 800.0,220.5 801.2,221.0 802.5,221.5 803.8,222.1 805.0,222.6 806.2,223.1 807.5,223.6 808.8,224.1 810.0,224.6 811.2,225.0 812.5,225.5 813.8,226.0 815.0,226.4 816.2,226.9 817.5,227.3 818.8,227.8 820.0,228.2 821.2,228.6 822.5,229.1 823.8,229.5 825.0,229.9 826.2,230.3 827.5,230.7 828.8,231.1 830.0,231.5 831.2,231.9 832.5,232.3 833.8,232.7 835.0,233.0 836.2,233.4 837.5,233.8 838.8,234.1 840.0,234.5 841.2,234.8 842.5,235.2 843.8,235.5 845.0,235.9 846.2,236.2 847.5,236.5 848.8,236.9 850.0,237.2 851.2,237.5 852.5,237.8 853.8,238.1 855.0,238.4 856.2,238.8 857.5,239.1 858.8,239.4 860.0,239.7 861.2,239.9 862.5,240.2 863.8,240.5 865.0,240.8 866.2,241.1 867.5,241.4 868.8,241.6 870.0,241.9 871.2,242.2 872.5,242.5 873.8,242.7 875.0,243.0 876.2,243.2 877.5,243.5 878.8,243.7 880.0,244.0" fill="none" stroke="#202a35" stroke-width="1.8"/>
+<polyline points="880.0,238.6 878.4,238.1 877.0,237.8 876.9,237.7 875.3,237.2 873.8,236.8 872.2,236.3 871.7,236.2 870.6,235.9 869.1,235.4 867.5,234.9 866.6,234.6 865.9,234.4 864.4,233.9 862.8,233.4 861.6,233.1 861.2,232.9 859.7,232.4 858.1,231.9 856.9,231.5 856.6,231.4 855.0,230.9 853.4,230.3 852.3,229.9 851.9,229.8 850.3,229.3 848.8,228.7 847.8,228.4 847.2,228.2 845.6,227.6 844.1,227.0 843.5,226.8 842.5,226.4 840.9,225.8 839.4,225.2 839.4,225.2 837.8,224.6 836.2,224.0 835.4,223.7 834.7,223.4 833.1,222.8 831.6,222.2 831.5,222.1 830.0,221.5 828.4,220.9 827.7,220.6 826.9,220.2 825.3,219.5 824.1,219.0 823.8,218.8 822.2,218.2 820.6,217.5 820.6,217.4 819.1,216.8 817.5,216.0 817.2,215.9 815.9,215.3 814.4,214.6 813.9,214.3 812.8,213.8 811.2,213.0 810.6,212.8 809.7,212.3 808.1,211.5 807.5,211.2 806.6,210.7 805.0,209.9 804.5,209.6 803.4,209.1 801.9,208.2 801.6,208.1 800.3,207.4 798.8,206.5 798.7,206.5 797.2,205.7 795.9,204.9 795.6,204.8 794.1,203.9 793.2,203.4 792.5,202.9 790.9,202.0 790.6,201.8 789.4,201.1 788.0,200.2 787.8,200.1 786.2,199.1 785.6,198.7 784.7,198.1 783.1,197.1 783.1,197.1 781.6,196.1 780.8,195.6 780.0,195.0 778.5,194.0 778.4,194.0 776.9,192.9 776.2,192.4 775.3,191.8 774.0,190.9 773.8,190.7 772.2,189.5 771.9,189.3 770.6,188.4 769.8,187.8 769.1,187.2 767.8,186.2 767.5,186.0 765.9,184.7 765.8,184.6 764.4,183.5 763.9,183.1 762.8,182.2 762.0,181.5 761.2,180.9 760.1,179.9 759.7,179.6 758.3,178.4 758.1,178.2 756.6,176.8 756.6,176.8 755.0,175.4 754.8,175.2 753.4,174.0 753.1,173.7 751.9,172.5 751.5,172.1 750.3,171.0 749.9,170.6 748.8,169.5 748.3,169.0 747.2,167.9 746.7,167.4 745.6,166.3 745.2,165.9 744.1,164.7 743.7,164.3 742.5,163.0 742.2,162.8 740.9,161.3 740.8,161.2 739.4,159.6 739.4,159.6 738.0,158.1 737.8,157.8 736.7,156.5 736.2,156.0 735.4,154.9 734.7,154.1 734.1,153.4 733.1,152.2 732.8,151.8 731.6,150.3 731.6,150.2 730.3,148.7 730.0,148.3 729.1,147.1 728.4,146.2 728.0,145.6 726.9,144.1 726.8,144.0 725.7,142.4 725.3,142.0 724.5,140.9 723.8,139.8 723.4,139.3 722.4,137.8 722.2,137.5 721.3,136.2 720.6,135.2 720.3,134.6 719.2,133.1 719.1,132.8 718.2,131.5 717.5,130.4 717.2,129.9 716.3,128.4 715.9,127.9 715.3,126.8 714.4,125.3 714.4,125.2 713.4,123.7 712.8,122.6 712.5,122.1 711.6,120.6 711.2,119.9 710.7,119.0 709.9,117.4 709.7,117.1 709.0,115.9 708.2,114.3 708.1,114.3 707.3,112.8 706.6,111.3 706.5,111.2 705.7,109.6 705.0,108.3 704.9,108.1 704.1,106.5 703.4,105.1 703.3,104.9 702.6,103.4 701.9,101.9 701.8,101.8 701.1,100.2 700.4,98.7 700.3,98.6 699.6,97.1 698.9,95.6 698.8,95.2 698.2,94.0 697.5,92.4 697.2,91.6 696.9,90.9 696.2,89.3 695.6,88.0 695.5,87.8 694.9,86.2 694.2,84.6 694.1,84.2 693.6,83.1 693.0,81.5 692.5,80.3 692.3,79.9 691.7,78.4 691.1,76.8 690.9,76.3 690.5,75.2 689.9,73.7 689.4,72.2 689.4,72.1 688.8,70.6 688.2,69.0 687.8,67.9 687.7,67.4 687.1,65.9 686.6,64.3 686.2,63.4 686.0,62.7 685.5,61.2 685.0,59.6 684.7,58.8 684.4,58.1 683.9,56.5 683.4,54.9 683.1,54.1 682.9,53.4 682.4,51.8 681.9,50.3 681.6,49.1 681.4,48.7 680.9,47.1 680.5,45.6 680.0,44.0 680.0,44.0" fill="none" stroke="#3f6d8e" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="631.2" cy="279.9" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="633.4" cy="278.7" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="634.2" cy="275.1" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="872.3" cy="220.6" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="879.7" cy="196.1" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="674.3" cy="49.3" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="682.7" cy="52.7" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="676.3" cy="47.4" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="641.3" cy="55.6" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="644.3" cy="56.0" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="641.4" cy="52.3" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="873.1" cy="212.1" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="873.0" cy="220.5" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="874.4" cy="218.7" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="872.8" cy="219.5" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="870.8" cy="220.9" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="732.9" cy="167.1" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="878.4" cy="242.3" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="743.2" cy="186.6" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="743.0" cy="189.5" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="744.3" cy="187.6" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="696.9" cy="45.5" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="702.0" cy="46.0" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="694.4" cy="52.1" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="875.1" cy="268.9" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="880.1" cy="276.3" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="713.2" cy="53.6" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="720.7" cy="49.6" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="769.2" cy="161.6" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="765.8" cy="167.6" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="769.1" cy="164.0" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="766.8" cy="158.0" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="874.1" cy="201.3" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="757.3" cy="187.0" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="736.1" cy="179.9" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="737.0" cy="185.5" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="730.8" cy="179.6" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="877.0" cy="285.7" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="879.5" cy="261.3" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="674.1" cy="133.8" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="658.8" cy="55.4" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="664.2" cy="54.6" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="727.9" cy="189.6" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="733.7" cy="190.4" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="735.5" cy="194.7" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="737.8" cy="195.4" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="734.7" cy="190.8" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="765.3" cy="159.8" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="773.6" cy="170.4" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="879.7" cy="253.9" r="3.2" fill="#3f6d8e" fill-opacity="0.75"/>
+<circle cx="758.3" cy="90.3" r="2" fill="#202a35"/>
+<circle cx="714.2" cy="204.5" r="2" fill="#202a35"/>
+<circle cx="725.1" cy="117.9" r="2" fill="#202a35"/>
+<circle cx="864.6" cy="283.6" r="2" fill="#202a35"/>
+<circle cx="757.0" cy="95.6" r="2" fill="#202a35"/>
+<circle cx="685.1" cy="158.3" r="2" fill="#202a35"/>
+<circle cx="702.9" cy="262.3" r="2" fill="#202a35"/>
+<circle cx="878.7" cy="123.9" r="2" fill="#202a35"/>
+<circle cx="716.6" cy="232.2" r="2" fill="#202a35"/>
+<circle cx="663.7" cy="96.5" r="2" fill="#202a35"/>
+<circle cx="756.6" cy="250.0" r="2" fill="#202a35"/>
+<circle cx="798.6" cy="232.8" r="2" fill="#202a35"/>
+<circle cx="710.0" cy="82.6" r="2" fill="#202a35"/>
+<circle cx="671.5" cy="63.3" r="2" fill="#202a35"/>
+<circle cx="640.0" cy="160.8" r="2" fill="#202a35"/>
+<circle cx="837.1" cy="253.6" r="2" fill="#202a35"/>
+<circle cx="643.3" cy="99.7" r="2" fill="#202a35"/>
+<circle cx="779.1" cy="67.7" r="2" fill="#202a35"/>
+<circle cx="870.4" cy="126.7" r="2" fill="#202a35"/>
+<circle cx="770.8" cy="139.4" r="2" fill="#202a35"/>
+</svg>
+          </div>
+          <figcaption>
+            <strong>The first 50 labels each model chose via EIG</strong> (I selected the first of 30 runs to display here). The black points are the 20 historical points, and the larger dots are labels each design chose. The solid curve is the true boundary again, where $p=1/2$ and the dashed curve in each panel is that model's fitted boundary.
+          </figcaption>
+        </figure>
+        <p>
+          Above, we see that EIG using the misspecified model chooses labels near the two ends of its own straight boundary line, which is where the points have the most leverage on the slope, but fails to explore the middle region which is less informative under its model form, but very informative about the model misspecification itself. The corrected model concentrates labels along the curved boundary itself since it has to account for misspecification along the whole curve. The reference model, which like the misspecified model has only a few parameters, can concentrate its sampling most efficiently.
+        </p>
+        <p>
+          Below, we show the log-loss of each model's predictions on the held-out set as a function of the number of labels collected. In the first plot, titled "True model: main effects + interaction," we view the same experiment as above, where the true model has an interaction term. So "Main effects only" is the misspecified model. In the second, "True model: main effects only," we use a different simulation where the true model has no interaction term to illustrate that the corrected model performs well even if the original model is well specified. There the main-effects model is correct, and the more flexible interaction model has a term it does not need.
+        </p>
+        <figure class="figure-wide">
+          <div class="chart-legend" aria-hidden="true">
+            <span><i class="key-dot" style="background:#d08a2e"></i>Main effects only</span>
+            <span><i class="key-dot" style="background:#9b4247"></i>Main effects + correction</span>
+            <span><i class="key-dot" style="background:#3f6d8e"></i>Main effects + interaction</span>
+            <span><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#202a35" stroke-width="2.2"/></svg>EIG</span>
+            <span><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#202a35" stroke-width="1.6" stroke-dasharray="5 4"/></svg>Random</span>
+          </div>
+          <div class="chart-grid">
+<div><svg viewBox="0 0 470 290" role="img" aria-label="True model: main effects + interaction: held-out log-loss against new labels" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+<text x="0" y="16" font-size="13" font-weight="700" fill="#202a35">True model: main effects + interaction</text>
+<line x1="46.0" y1="34" x2="46.0" y2="244" stroke="rgba(32,42,53,0.12)" stroke-width="1"/><text x="46.0" y="259" font-size="11" fill="#5f6973" text-anchor="middle">0</text>
+<line x1="147.5" y1="34" x2="147.5" y2="244" stroke="rgba(32,42,53,0.12)" stroke-width="1"/><text x="147.5" y="259" font-size="11" fill="#5f6973" text-anchor="middle">25</text>
+<line x1="249.0" y1="34" x2="249.0" y2="244" stroke="rgba(32,42,53,0.12)" stroke-width="1"/><text x="249.0" y="259" font-size="11" fill="#5f6973" text-anchor="middle">50</text>
+<line x1="350.5" y1="34" x2="350.5" y2="244" stroke="rgba(32,42,53,0.12)" stroke-width="1"/><text x="350.5" y="259" font-size="11" fill="#5f6973" text-anchor="middle">75</text>
+<line x1="452.0" y1="34" x2="452.0" y2="244" stroke="rgba(32,42,53,0.12)" stroke-width="1"/><text x="452.0" y="259" font-size="11" fill="#5f6973" text-anchor="middle">100</text>
+<line x1="46" y1="244.0" x2="452" y2="244.0" stroke="rgba(32,42,53,0.12)" stroke-width="1"/><text x="40" y="248.0" font-size="11" fill="#5f6973" text-anchor="end">0.30</text>
+<line x1="46" y1="194.0" x2="452" y2="194.0" stroke="rgba(32,42,53,0.12)" stroke-width="1"/><text x="40" y="198.0" font-size="11" fill="#5f6973" text-anchor="end">0.40</text>
+<line x1="46" y1="144.0" x2="452" y2="144.0" stroke="rgba(32,42,53,0.12)" stroke-width="1"/><text x="40" y="148.0" font-size="11" fill="#5f6973" text-anchor="end">0.50</text>
+<line x1="46" y1="94.0" x2="452" y2="94.0" stroke="rgba(32,42,53,0.12)" stroke-width="1"/><text x="40" y="98.0" font-size="11" fill="#5f6973" text-anchor="end">0.60</text>
+<line x1="46" y1="44.0" x2="452" y2="44.0" stroke="rgba(32,42,53,0.12)" stroke-width="1"/><text x="40" y="48.0" font-size="11" fill="#5f6973" text-anchor="end">0.70</text>
+<text x="249" y="278" font-size="11" fill="#5f6973" text-anchor="middle">new labels (after the 20-label history)</text>
+<g><title>main effects only, EIG: 0 labels 0.497, 20 labels 0.511, 50 labels 0.598, 100 labels 0.704</title><polyline points="46.0,145.4 54.1,150.0 62.2,148.9 70.4,153.9 78.5,156.1 86.6,153.8 94.7,153.0 102.8,151.0 111.0,144.9 119.1,141.9 127.2,138.7 135.3,133.6 143.4,131.6 151.6,127.6 159.7,125.8 167.8,121.4 175.9,119.8 184.0,117.9 192.2,112.7 200.3,110.4 208.4,109.8 216.5,106.4 224.6,105.4 232.8,101.8 240.9,97.7 249.0,94.8 257.1,94.1 265.2,92.0 273.4,88.6 281.5,85.1 289.6,84.6 297.7,82.6 305.8,81.0 314.0,77.8 322.1,77.8 330.2,75.6 338.3,75.4 346.4,71.9 354.6,66.0 362.7,64.2 370.8,64.0 378.9,60.8 387.0,58.3 395.2,57.0 403.3,55.9 411.4,51.5 419.5,51.2 427.6,49.7 435.8,46.0 443.9,43.7 452.0,42.0" fill="none" stroke="#d08a2e" stroke-width="2.2"/></g>
+<g><title>main effects only, random: 0 labels 0.497, 20 labels 0.462, 50 labels 0.440, 100 labels 0.428</title><polyline points="46.0,145.3 54.1,150.8 62.2,147.8 70.4,149.2 78.5,152.3 86.6,155.1 94.7,160.4 102.8,161.7 111.0,163.8 119.1,161.3 127.2,163.0 135.3,165.4 143.4,167.9 151.6,168.2 159.7,168.7 167.8,168.8 175.9,168.5 184.0,170.4 192.2,170.3 200.3,170.4 208.4,170.7 216.5,171.0 224.6,171.3 232.8,171.9 240.9,171.9 249.0,174.1 257.1,174.8 265.2,175.1 273.4,175.6 281.5,175.6 289.6,175.5 297.7,176.2 305.8,176.4 314.0,177.3 322.1,177.6 330.2,177.6 338.3,176.9 346.4,177.1 354.6,176.0 362.7,176.3 370.8,178.8 378.9,179.4 387.0,178.5 395.2,178.1 403.3,178.4 411.4,179.0 419.5,178.4 427.6,178.6 435.8,179.4 443.9,179.7 452.0,179.9" fill="none" stroke="#d08a2e" stroke-width="1.6" stroke-dasharray="5 4"/></g>
+<g><title>main effects + correction, EIG: 0 labels 0.492, 20 labels 0.411, 50 labels 0.370, 100 labels 0.345</title><polyline points="46.0,148.1 54.1,149.6 62.2,158.3 70.4,167.2 78.5,170.5 86.6,169.1 94.7,179.2 102.8,179.8 111.0,184.3 119.1,188.0 127.2,188.4 135.3,191.2 143.4,191.2 151.6,193.4 159.7,195.0 167.8,197.3 175.9,199.7 184.0,201.6 192.2,202.1 200.3,204.0 208.4,203.7 216.5,204.2 224.6,205.5 232.8,205.8 240.9,206.9 249.0,209.2 257.1,209.2 265.2,209.6 273.4,211.7 281.5,212.1 289.6,212.3 297.7,213.0 305.8,213.9 314.0,214.4 322.1,215.4 330.2,216.3 338.3,216.5 346.4,217.0 354.6,217.4 362.7,217.2 370.8,218.1 378.9,217.0 387.0,218.4 395.2,218.7 403.3,219.1 411.4,219.6 419.5,219.7 427.6,220.0 435.8,220.5 443.9,221.2 452.0,221.4" fill="none" stroke="#9b4247" stroke-width="2.2"/></g>
+<g><title>main effects + correction, random: 0 labels 0.490, 20 labels 0.437, 50 labels 0.402, 100 labels 0.372</title><polyline points="46.0,149.2 54.1,154.7 62.2,153.5 70.4,156.4 78.5,160.8 86.6,163.9 94.7,168.7 102.8,170.3 111.0,174.2 119.1,173.5 127.2,175.5 135.3,178.5 143.4,180.2 151.6,181.0 159.7,180.9 167.8,181.6 175.9,184.1 184.0,185.6 192.2,186.0 200.3,186.7 208.4,188.6 216.5,189.0 224.6,189.7 232.8,191.0 240.9,190.8 249.0,192.9 257.1,194.2 265.2,194.8 273.4,196.3 281.5,196.1 289.6,197.1 297.7,198.3 305.8,197.4 314.0,198.7 322.1,200.9 330.2,202.1 338.3,202.5 346.4,202.8 354.6,202.3 362.7,202.8 370.8,205.7 378.9,206.4 387.0,206.2 395.2,206.1 403.3,206.2 411.4,206.8 419.5,205.7 427.6,206.0 435.8,208.0 443.9,208.6 452.0,208.0" fill="none" stroke="#9b4247" stroke-width="1.6" stroke-dasharray="5 4"/></g>
+<g><title>main effects + interaction, EIG: 0 labels 0.457, 20 labels 0.360, 50 labels 0.342, 100 labels 0.331</title><polyline points="46.0,165.4 54.1,182.1 62.2,190.0 70.4,197.2 78.5,204.8 86.6,208.1 94.7,211.9 102.8,212.7 111.0,213.0 119.1,212.8 127.2,214.2 135.3,214.3 143.4,215.0 151.6,215.9 159.7,216.5 167.8,217.3 175.9,218.1 184.0,218.2 192.2,219.3 200.3,220.3 208.4,221.6 216.5,221.9 224.6,221.6 232.8,222.1 240.9,222.4 249.0,222.9 257.1,223.3 265.2,223.8 273.4,224.2 281.5,224.4 289.6,224.3 297.7,224.0 305.8,224.5 314.0,224.3 322.1,225.0 330.2,226.0 338.3,226.4 346.4,226.7 354.6,227.2 362.7,227.5 370.8,226.8 378.9,227.2 387.0,227.4 395.2,227.7 403.3,227.6 411.4,227.5 419.5,228.1 427.6,227.9 435.8,227.7 443.9,228.0 452.0,228.3" fill="none" stroke="#3f6d8e" stroke-width="2.2"/></g>
+<g><title>main effects + interaction, random: 0 labels 0.454, 20 labels 0.384, 50 labels 0.357, 100 labels 0.342</title><polyline points="46.0,166.9 54.1,173.7 62.2,175.5 70.4,178.5 78.5,183.0 86.6,189.0 94.7,193.5 102.8,195.4 111.0,197.9 119.1,198.1 127.2,201.8 135.3,204.6 143.4,205.3 151.6,205.7 159.7,206.7 167.8,207.2 175.9,208.8 184.0,210.5 192.2,211.3 200.3,211.4 208.4,211.6 216.5,211.9 224.6,212.5 232.8,213.7 240.9,214.3 249.0,215.3 257.1,216.5 265.2,217.2 273.4,217.6 281.5,217.2 289.6,218.0 297.7,219.0 305.8,218.7 314.0,219.6 322.1,220.6 330.2,221.2 338.3,221.1 346.4,221.2 354.6,221.0 362.7,221.2 370.8,222.3 378.9,222.8 387.0,223.0 395.2,223.0 403.3,222.4 411.4,222.9 419.5,222.2 427.6,222.4 435.8,223.4 443.9,223.4 452.0,223.0" fill="none" stroke="#3f6d8e" stroke-width="1.6" stroke-dasharray="5 4"/></g>
+</svg></div>
+<div><svg viewBox="0 0 470 290" role="img" aria-label="True model: main effects only: held-out log-loss against new labels" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+<text x="0" y="16" font-size="13" font-weight="700" fill="#202a35">True model: main effects only</text>
+<line x1="46.0" y1="34" x2="46.0" y2="244" stroke="rgba(32,42,53,0.12)" stroke-width="1"/><text x="46.0" y="259" font-size="11" fill="#5f6973" text-anchor="middle">0</text>
+<line x1="147.5" y1="34" x2="147.5" y2="244" stroke="rgba(32,42,53,0.12)" stroke-width="1"/><text x="147.5" y="259" font-size="11" fill="#5f6973" text-anchor="middle">25</text>
+<line x1="249.0" y1="34" x2="249.0" y2="244" stroke="rgba(32,42,53,0.12)" stroke-width="1"/><text x="249.0" y="259" font-size="11" fill="#5f6973" text-anchor="middle">50</text>
+<line x1="350.5" y1="34" x2="350.5" y2="244" stroke="rgba(32,42,53,0.12)" stroke-width="1"/><text x="350.5" y="259" font-size="11" fill="#5f6973" text-anchor="middle">75</text>
+<line x1="452.0" y1="34" x2="452.0" y2="244" stroke="rgba(32,42,53,0.12)" stroke-width="1"/><text x="452.0" y="259" font-size="11" fill="#5f6973" text-anchor="middle">100</text>
+<line x1="46" y1="216.0" x2="452" y2="216.0" stroke="rgba(32,42,53,0.12)" stroke-width="1"/><text x="40" y="220.0" font-size="11" fill="#5f6973" text-anchor="end">0.55</text>
+<line x1="46" y1="146.0" x2="452" y2="146.0" stroke="rgba(32,42,53,0.12)" stroke-width="1"/><text x="40" y="150.0" font-size="11" fill="#5f6973" text-anchor="end">0.60</text>
+<line x1="46" y1="76.0" x2="452" y2="76.0" stroke="rgba(32,42,53,0.12)" stroke-width="1"/><text x="40" y="80.0" font-size="11" fill="#5f6973" text-anchor="end">0.65</text>
+<text x="249" y="278" font-size="11" fill="#5f6973" text-anchor="middle">new labels (after the 20-label history)</text>
+<g><title>main effects only, EIG: 0 labels 0.658, 20 labels 0.578, 50 labels 0.555, 100 labels 0.548</title><polyline points="46.0,64.7 54.1,93.8 62.2,122.3 70.4,142.3 78.5,158.0 86.6,164.5 94.7,167.6 102.8,171.8 111.0,172.5 119.1,176.0 127.2,177.0 135.3,180.4 143.4,182.4 151.6,183.1 159.7,189.5 167.8,192.3 175.9,189.9 184.0,194.2 192.2,198.4 200.3,201.7 208.4,202.4 216.5,203.5 224.6,206.6 232.8,206.5 240.9,208.4 249.0,209.5 257.1,209.2 265.2,209.4 273.4,209.3 281.5,208.8 289.6,208.1 297.7,210.7 305.8,211.2 314.0,211.7 322.1,210.4 330.2,211.4 338.3,213.2 346.4,213.4 354.6,213.0 362.7,212.5 370.8,211.7 378.9,212.8 387.0,214.3 395.2,214.3 403.3,213.3 411.4,213.9 419.5,214.2 427.6,215.0 435.8,216.2 443.9,217.5 452.0,218.2" fill="none" stroke="#d08a2e" stroke-width="2.2"/></g>
+<g><title>main effects only, random: 0 labels 0.656, 20 labels 0.588, 50 labels 0.566, 100 labels 0.551</title><polyline points="46.0,67.1 54.1,92.2 62.2,106.4 70.4,106.7 78.5,115.4 86.6,125.6 94.7,149.9 102.8,157.5 111.0,158.4 119.1,159.6 127.2,163.1 135.3,163.4 143.4,173.2 151.6,176.8 159.7,179.0 167.8,179.6 175.9,186.3 184.0,190.0 192.2,191.7 200.3,189.3 208.4,194.5 216.5,194.4 224.6,194.0 232.8,195.9 240.9,194.8 249.0,194.1 257.1,194.1 265.2,196.1 273.4,200.2 281.5,202.8 289.6,202.3 297.7,204.8 305.8,204.6 314.0,206.1 322.1,207.0 330.2,209.5 338.3,211.9 346.4,211.6 354.6,211.1 362.7,210.9 370.8,212.2 378.9,213.0 387.0,213.1 395.2,213.5 403.3,212.1 411.4,212.4 419.5,212.4 427.6,212.6 435.8,212.6 443.9,212.8 452.0,214.8" fill="none" stroke="#d08a2e" stroke-width="1.6" stroke-dasharray="5 4"/></g>
+<g><title>main effects + correction, EIG: 0 labels 0.656, 20 labels 0.578, 50 labels 0.559, 100 labels 0.551</title><polyline points="46.0,68.0 54.1,97.6 62.2,119.9 70.4,144.0 78.5,152.8 86.6,160.5 94.7,159.3 102.8,169.7 111.0,173.1 119.1,175.4 127.2,177.5 135.3,176.0 143.4,180.7 151.6,180.0 159.7,182.6 167.8,186.0 175.9,191.5 184.0,195.3 192.2,195.4 200.3,198.0 208.4,196.8 216.5,201.7 224.6,203.9 232.8,205.4 240.9,204.9 249.0,203.8 257.1,203.2 265.2,201.1 273.4,203.8 281.5,204.4 289.6,204.5 297.7,204.6 305.8,206.2 314.0,208.5 322.1,208.1 330.2,211.3 338.3,209.2 346.4,210.5 354.6,212.8 362.7,212.7 370.8,212.4 378.9,212.5 387.0,213.3 395.2,212.9 403.3,213.3 411.4,214.0 419.5,214.0 427.6,213.7 435.8,215.3 443.9,214.9 452.0,214.4" fill="none" stroke="#9b4247" stroke-width="2.2"/></g>
+<g><title>main effects + correction, random: 0 labels 0.657, 20 labels 0.587, 50 labels 0.568, 100 labels 0.552</title><polyline points="46.0,65.8 54.1,89.1 62.2,104.6 70.4,106.2 78.5,114.0 86.6,126.0 94.7,147.5 102.8,155.8 111.0,157.3 119.1,159.3 127.2,164.6 135.3,164.8 143.4,168.3 151.6,172.6 159.7,177.6 167.8,179.4 175.9,184.3 184.0,187.9 192.2,187.9 200.3,185.5 208.4,193.2 216.5,192.2 224.6,190.6 232.8,192.6 240.9,191.3 249.0,190.9 257.1,190.8 265.2,192.7 273.4,195.7 281.5,199.2 289.6,196.2 297.7,197.4 305.8,202.2 314.0,203.5 322.1,206.1 330.2,208.3 338.3,208.9 346.4,208.7 354.6,209.4 362.7,209.4 370.8,210.5 378.9,210.8 387.0,211.6 395.2,212.0 403.3,210.9 411.4,211.5 419.5,210.9 427.6,211.4 435.8,210.9 443.9,211.1 452.0,213.8" fill="none" stroke="#9b4247" stroke-width="1.6" stroke-dasharray="5 4"/></g>
+<g><title>main effects + interaction, EIG: 0 labels 0.673, 20 labels 0.612, 50 labels 0.564, 100 labels 0.551</title><polyline points="46.0,43.4 54.1,93.7 62.2,103.2 70.4,106.5 78.5,104.4 86.6,104.6 94.7,113.1 102.8,125.3 111.0,124.5 119.1,130.1 127.2,129.8 135.3,143.5 143.4,160.3 151.6,167.6 159.7,172.1 167.8,173.3 175.9,178.4 184.0,183.6 192.2,186.4 200.3,189.7 208.4,192.6 216.5,194.4 224.6,196.4 232.8,194.0 240.9,196.1 249.0,195.8 257.1,195.4 265.2,198.4 273.4,200.9 281.5,200.5 289.6,199.9 297.7,199.6 305.8,198.5 314.0,199.1 322.1,203.1 330.2,204.1 338.3,204.1 346.4,205.0 354.6,205.6 362.7,206.4 370.8,207.1 378.9,208.2 387.0,210.0 395.2,209.6 403.3,210.3 411.4,210.1 419.5,210.7 427.6,211.8 435.8,213.3 443.9,215.3 452.0,214.1" fill="none" stroke="#3f6d8e" stroke-width="2.2"/></g>
+<g><title>main effects + interaction, random: 0 labels 0.675, 20 labels 0.599, 50 labels 0.578, 100 labels 0.558</title><polyline points="46.0,41.2 54.1,63.4 62.2,75.9 70.4,79.9 78.5,86.5 86.6,112.9 94.7,131.1 102.8,138.8 111.0,140.3 119.1,141.7 127.2,148.0 135.3,147.4 143.4,153.3 151.6,156.6 159.7,160.1 167.8,160.6 175.9,166.2 184.0,169.1 192.2,171.0 200.3,169.6 208.4,173.3 216.5,174.0 224.6,176.1 232.8,178.8 240.9,177.1 249.0,176.7 257.1,178.2 265.2,181.3 273.4,181.8 281.5,186.9 289.6,188.2 297.7,190.7 305.8,191.6 314.0,191.7 322.1,194.2 330.2,197.1 338.3,199.3 346.4,199.9 354.6,198.7 362.7,198.1 370.8,200.5 378.9,201.0 387.0,201.4 395.2,201.8 403.3,201.4 411.4,202.7 419.5,201.1 427.6,201.1 435.8,201.2 443.9,202.2 452.0,205.4" fill="none" stroke="#3f6d8e" stroke-width="1.6" stroke-dasharray="5 4"/></g>
+</svg></div>
+          </div>
+          <figcaption>
+            <strong>Log-loss over the hold-out set averaged over 30 runs.</strong> The horizontal axis is the number of new labels beyond the shared 20-label history. With the interaction in the true model, the main-effects model (orange) is the misspecified model and the interaction model (blue) is the reference. Without it, the main-effects model is correct, and the interaction model carries a term it does not need, which hurts it a little early on.
+          </figcaption>
+        </figure>
+        <div class="table-wrap figure-wide">
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th>Held-out log-loss (bits)</th>
+                <th class="num group" colspan="6">True model: main effects + interaction</th>
+                <th class="num group" colspan="6">True model: main effects only</th>
+              </tr>
+              <tr>
+                <th class="num">New labels:</th>
+                <th class="num group" colspan="2">20</th><th class="num sub" colspan="2">50</th><th class="num sub" colspan="2">100</th>
+                <th class="num group" colspan="2">20</th><th class="num sub" colspan="2">50</th><th class="num sub" colspan="2">100</th>
+              </tr>
+              <tr>
+                <th></th>
+                <th class="num group">EIG</th><th class="num">Random</th><th class="num sub">EIG</th><th class="num">Random</th><th class="num sub">EIG</th><th class="num">Random</th>
+                <th class="num group">EIG</th><th class="num">Random</th><th class="num sub">EIG</th><th class="num">Random</th><th class="num sub">EIG</th><th class="num">Random</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Main effects only</td><td class="num group">0.511</td><td class="num">0.462</td><td class="num sub">0.598</td><td class="num">0.440</td><td class="num sub">0.704</td><td class="num">0.428</td><td class="num group">0.578</td><td class="num">0.588</td><td class="num sub">0.555</td><td class="num">0.566</td><td class="num sub">0.548</td><td class="num">0.551</td></tr>
+              <tr><td>Main effects + correction</td><td class="num group">0.411</td><td class="num">0.437</td><td class="num sub">0.370</td><td class="num">0.402</td><td class="num sub">0.345</td><td class="num">0.372</td><td class="num group">0.578</td><td class="num">0.587</td><td class="num sub">0.559</td><td class="num">0.568</td><td class="num sub">0.551</td><td class="num">0.552</td></tr>
+              <tr><td>Main effects + interaction</td><td class="num group">0.360</td><td class="num">0.384</td><td class="num sub">0.342</td><td class="num">0.357</td><td class="num sub">0.331</td><td class="num">0.342</td><td class="num group">0.612</td><td class="num">0.599</td><td class="num sub">0.564</td><td class="num">0.578</td><td class="num sub">0.551</td><td class="num">0.558</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          After 100 new labels with the interaction present, the correction lowered loss under random sampling by 0.0562 bits (paired SE 0.0031). Switching from random sampling to EIG raised loss by 0.2758 bits for the original model (SE 0.0212) and lowered it by 0.0268 bits for the corrected model (SE 0.0030). In the "True model: main effects only" scenario, the correction raised loss under EIG by a tiny 0.0027 bits (SE 0.0023). These standard errors come from the paired differences over the replications.
+        </p>
+      </section>
+
+      <section class="panel" id="record-linkage">
+        <h2>Record linkage on public data</h2>
+        <p>
+          This comparison uses two public benchmarks from the <a href="https://github.com/anhaidgroup/deepmatcher/blob/master/Datasets.md">DeepMatcher collection</a> (Mudgal et al. 2018). Amazon–Google contains product listings (title, manufacturer, price) and DBLP–ACM contains bibliographic records (title, authors, venue, year). Each run begins with 20 labelled pairs, and 60 more labels are chosen from 2,000 candidate pairs. The results are averaged over 12 runs.
+        </p>
+        <div class="table-wrap figure-wide">
+          <table class="score-table compact">
+            <caption>Example candidate pairs from the two datasets.</caption>
+            <thead>
+              <tr>
+                <th>Dataset</th>
+                <th>Record A</th>
+                <th>Record B</th>
+                <th class="num">Match?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Amazon–Google</td>
+                <td>illustrator cs3 13 mac ed 1u · adobe-education-box · <span class="tex2jax_ignore">$199.00</span></td>
+                <td>adobe illustrator cs3 for mac academic · adobe-education-box · <span class="tex2jax_ignore">$199.99</span></td>
+                <td class="num">Yes</td>
+              </tr>
+              <tr>
+                <td>Amazon–Google</td>
+                <td>adobe premiere pro cs3 · adobe · <span class="tex2jax_ignore">$799.00</span></td>
+                <td>adobe soundbooth cs3 academic · (missing) · <span class="tex2jax_ignore">$95.99</span></td>
+                <td class="num">No</td>
+              </tr>
+              <tr>
+                <td>DBLP–ACM</td>
+                <td>efficient optimistic concurrency control using loosely synchronized clocks · B. Liskov et al. · sigmod conference · 1995</td>
+                <td>efficient optimistic concurrency control using loosely synchronized clocks · A. Adya, R. Gruber, B. Liskov, U. Maheshwari · int. conf. on management of data · 1995</td>
+                <td class="num">Yes</td>
+              </tr>
+              <tr>
+                <td>DBLP–ACM</td>
+                <td>web caching for database applications with oracle web cache · J. Parker et al. · sigmod conference · 2002</td>
+                <td>form-based proxy caching for database-backed web sites · Q. Luo, J. F. Naughton · very large data bases · 2001</td>
+                <td class="num">No</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Each candidate pair is represented by 10 string-similarity features per text field and 8 numeric-comparison features per numeric field, giving $d = 28$ features on Amazon–Google (2 text + 1 numeric) and $d = 38$ features on DBLP–ACM (3 text + 1 numeric). Every base model is a Bayesian logistic regression on its standardized feature vector $\tilde{x}_i \in \mathbb{R}^d$:
+        </p>
+        <p>
+          $$P(y_i = 1 \mid x_i, \beta_0, \beta) = \sigma\!\left(\beta_0 + \beta^\top \tilde{x}_i\right), \qquad \sigma(z) = \frac{1}{1 + e^{-z}},$$
+        </p>
+        <p>
+          with priors $\beta_0 \sim \mathcal{N}(0, 3^2)$, $\beta_j \sim \mathcal{N}(0, \alpha^2)$, and $\log \alpha \sim \mathcal{N}(0, 1)$. Alongside the full model, I tested four restricted or misspecified versions (suggested by LLM) to simulate what a practitioner could plausibly start from without my cherrypicking:
+        </p>
+        <ul>
+          <li><em>Full logistic regression</em> ($d = 28$ on Amazon–Google, $d = 38$ on DBLP–ACM): all similarity features across every field;</li>
+          <li><em>Title only</em> ($d = 10$): all 10 similarity features computed on the title field alone;</li>
+          <li><em>One title score</em> ($d = 1$): a single-rule matcher using only the token-sort Jaro–Winkler similarity of the two titles, $P(y_i = 1 \mid x_i) = \sigma(\beta_0 + \beta_1 \tilde{s}_i)$;</li>
+          <li><em>Without the title</em> ($d = 18$ on Amazon–Google, $d = 28$ on DBLP–ACM): every field except the title;</li>
+          <li><em>Agree/disagree</em> ($d = 28$ / $d = 38$): all features binarized to above/below their medians, mimicking some coarsened feature table.</li>
+        </ul>
+        <p>
+          Each is compared with its version embedded in my correction scheme, where the correction of course only sees the inputs that the base model sees.
+          The table below reports log-loss on held-out pairs, in bits per pair, after 60 labels chosen by Bayesian design for log-loss. A corrected entry is in bold when the 90% interval for its paired difference from the uncorrected entry excludes zero.
+        </p>
+        <div class="table-wrap figure-wide">
+          <table class="score-table compact">
+            <thead>
+              <tr>
+                <th rowspan="2">Base model</th>
+                <th class="num group" colspan="2">Amazon–Google log-loss</th>
+                <th class="num group" colspan="2">DBLP–ACM log-loss</th>
+              </tr>
+              <tr>
+                <th class="num group">As is</th><th class="num">Corrected</th>
+                <th class="num group">As is</th><th class="num">Corrected</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Full logistic regression</td><td class="num group">0.211</td><td class="num">0.210</td><td class="num group">0.031</td><td class="num">0.032</td></tr>
+              <tr><td>Title only</td><td class="num group">0.240</td><td class="num"><strong>0.226</strong></td><td class="num group">0.062</td><td class="num">0.062</td></tr>
+              <tr><td>One title score</td><td class="num group">0.295</td><td class="num"><strong>0.281</strong></td><td class="num group">0.104</td><td class="num">0.102</td></tr>
+              <tr><td>Without the title</td><td class="num group">0.340</td><td class="num">0.340</td><td class="num group">0.087</td><td class="num">0.087</td></tr>
+              <tr><td>Agree/disagree</td><td class="num group">0.291</td><td class="num">0.293</td><td class="num group">0.102</td><td class="num">0.104</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The correction is harmless when the full logistic regression is already well-specified on these features (we don't see significantly worsened losses), and improves held-out predictions when the base model needs more flexibility (<em>Title only</em> and <em>One title score</em> on Amazon–Google).
+        </p>
+
+        <h3>Actual losses across five goals (Full logistic, corrected)</h3>
+        <p>
+          Because the corrected model is still a Bayesian model, anything we care about has a posterior distribution, and Bayesian optimal design can choose the labels that are expected to lower the loss for that goal. The comparison covers five goals, also chosen by ChatGPT.
+        </p>
+        <ul>
+          <li>log-loss on the held-out pairs (in bits per pair);</li>
+          <li>for each pair, link, don't link, or send it to a reviewer, with a false link costing 5, a missed match 1, and a review 0.3;</li>
+          <li>one-to-one linking, where each record can be linked to at most one record in the other database (as when each customer appears once in each system), with a false link costing 2 and a missed match 1;</li>
+          <li>for each record, decide whether it has at least one match in the other database (as when asking which patients in one registry also appear in another), scored by misclassification rate (false positive and false negative both costing 1);</li>
+          <li>a fixed review budget: one can check 30 highest-risk pairs at zero error cost, and the rest are linked or rejected automatically with a false link costing 5 and a missed match 1.</li>
+        </ul>
+          Using the corrected full logistic model, the table below compares goal-directed Bayesian optimal design against standard active-learning heuristics across all five goals (actual mean loss over 12 replicates after 60 labels; lower is better). Bayesian design achieves the lowest average loss in all:
+        </p>
+        <div class="table-wrap figure-wide">
+          <table class="score-table compact">
+            <thead>
+              <tr>
+                <th>Dataset &amp; goal</th>
+                <th class="num group">BOED</th>
+                <th class="num">Uncertainty</th>
+                <th class="num">Thompson</th>
+                <th class="num">BALD</th>
+                <th class="num">Random</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" colspan="6">Amazon–Google</th></tr>
+              <tr><td>Predict matches (bits)</td><td class="num group"><strong>0.2098</strong></td><td class="num">0.2396</td><td class="num">0.2164</td><td class="num">0.2194</td><td class="num">0.2340</td></tr>
+              <tr><td>Link, reject, or review (cost)</td><td class="num group"><strong>0.0490</strong></td><td class="num">0.0517</td><td class="num">0.0502</td><td class="num">0.0514</td><td class="num">0.0571</td></tr>
+              <tr><td>Make one-to-one links (cost)</td><td class="num group"><strong>0.0612</strong></td><td class="num">0.0626</td><td class="num">0.0631</td><td class="num">0.0630</td><td class="num">0.0657</td></tr>
+              <tr><td>Find which records have a match (err)</td><td class="num group"><strong>0.2535</strong></td><td class="num">0.2996</td><td class="num">0.3337</td><td class="num">0.2814</td><td class="num">0.3474</td></tr>
+              <tr><td>Allocate a fixed review budget (cost)</td><td class="num group"><strong>0.0551</strong></td><td class="num">0.0574</td><td class="num">0.0571</td><td class="num">0.0617</td><td class="num">0.0638</td></tr>
+              <tr><th scope="row" colspan="6">DBLP–ACM</th></tr>
+              <tr><td>Predict matches (bits)</td><td class="num group"><strong>0.0319</strong></td><td class="num">0.0366</td><td class="num">0.0382</td><td class="num">0.0333</td><td class="num">0.0697</td></tr>
+              <tr><td>Link, reject, or review (cost)</td><td class="num group"><strong>0.0086</strong></td><td class="num">0.0136</td><td class="num">0.0129</td><td class="num">0.0133</td><td class="num">0.0241</td></tr>
+              <tr><td>Make one-to-one links (cost)</td><td class="num group"><strong>0.0037</strong></td><td class="num">0.0041</td><td class="num">0.0042</td><td class="num">0.0045</td><td class="num">0.0058</td></tr>
+              <tr><td>Find which records have a match (err)</td><td class="num group"><strong>0.0166</strong></td><td class="num">0.0171</td><td class="num">0.0188</td><td class="num">0.0197</td><td class="num">0.0328</td></tr>
+              <tr><td>Allocate a fixed review budget (cost)</td><td class="num group"><strong>0.0028</strong></td><td class="num">0.0039</td><td class="num">0.0046</td><td class="num">0.0040</td><td class="num">0.0115</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Effect of correction on goal-directed design (Title-only logistic, actual losses)</h3>
+        <p>
+          When the working model is restricted to title similarities only, comparing actual mean losses before and after adding the correction (as-is → corrected, 12 replicates) shows how misspecification affects Bayesian design:
+        </p>
+        <div class="table-wrap figure-wide">
+          <table class="score-table compact">
+            <thead>
+              <tr>
+                <th>Dataset &amp; goal (as-is → corrected)</th>
+                <th class="num group">BOED</th>
+                <th class="num">Uncertainty</th>
+                <th class="num">Thompson</th>
+                <th class="num">BALD</th>
+                <th class="num">Random</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" colspan="6">Amazon–Google</th></tr>
+              <tr><td>Predict matches (bits)</td><td class="num group">0.2403 → <strong>0.2262</strong></td><td class="num">0.2407 → 0.2513</td><td class="num">0.2227 → 0.2250</td><td class="num">0.2532 → 0.2391</td><td class="num">0.2341 → 0.2318</td></tr>
+              <tr><td>Link, reject, or review (cost)</td><td class="num group">0.0529 → <strong>0.0512</strong></td><td class="num">0.0524 → 0.0521</td><td class="num">0.0514 → 0.0520</td><td class="num">0.0551 → 0.0526</td><td class="num">0.0565 → 0.0559</td></tr>
+              <tr><td>Make one-to-one links (cost)</td><td class="num group">0.0650 → <strong>0.0635</strong></td><td class="num">0.0665 → 0.0651</td><td class="num">0.0640 → 0.0663</td><td class="num">0.0664 → 0.0656</td><td class="num">0.0688 → 0.0681</td></tr>
+              <tr><td>Find which records have a match (err)</td><td class="num group">0.2655 → 0.2723</td><td class="num">0.3275 → 0.3045</td><td class="num">0.3072 → 0.3064</td><td class="num">0.2767 → 0.2791</td><td class="num">0.3569 → 0.3545</td></tr>
+              <tr><td>Allocate a fixed review budget (cost)</td><td class="num group">0.0557 → 0.0558</td><td class="num">0.0571 → 0.0556</td><td class="num">0.0570 → 0.0574</td><td class="num">0.0610 → 0.0602</td><td class="num">0.0671 → 0.0653</td></tr>
+              <tr><th scope="row" colspan="6">DBLP–ACM</th></tr>
+              <tr><td>Predict matches (bits)</td><td class="num group">0.0621 → <strong>0.0617</strong></td><td class="num">0.0718 → 0.0760</td><td class="num">0.0646 → 0.0663</td><td class="num">0.0681 → 0.0673</td><td class="num">0.0794 → 0.0796</td></tr>
+              <tr><td>Link, reject, or review (cost)</td><td class="num group">0.0238 → <strong>0.0229</strong></td><td class="num">0.0247 → 0.0261</td><td class="num">0.0246 → 0.0246</td><td class="num">0.0263 → 0.0258</td><td class="num">0.0257 → 0.0260</td></tr>
+              <tr><td>Make one-to-one links (cost)</td><td class="num group">0.0076 → <strong>0.0076</strong></td><td class="num">0.0112 → 0.0102</td><td class="num">0.0089 → 0.0088</td><td class="num">0.0143 → 0.0123</td><td class="num">0.0139 → 0.0147</td></tr>
+              <tr><td>Find which records have a match (err)</td><td class="num group">0.0343 → 0.0352</td><td class="num">0.0443 → 0.0410</td><td class="num">0.0375 → 0.0357</td><td class="num">0.0543 → 0.0492</td><td class="num">0.0585 → 0.0594</td></tr>
+              <tr><td>Allocate a fixed review budget (cost)</td><td class="num group">0.0196 → <strong>0.0169</strong></td><td class="num">0.0289 → 0.0282</td><td class="num">0.0317 → 0.0295</td><td class="num">0.0362 → 0.0367</td><td class="num">0.0356 → 0.0361</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Without the correction, BOED on Amazon–Google log loss (0.2403) is even worse than random sampling at 0.2341; adding the correction lowers it to 0.2262 (paired improvement $-0.014 \pm 0.006$ bits, $t = -2.38$) while also cutting DBLP–ACM fixed-budget loss from 0.0196 to 0.0169. Any upticks in BOED loss across the table are nonsignificant and within one paired standard error.
+        </p>
+
+        <p>
+          I have a <a href="demos/record-linkage.html">record-linkage demo</a> that runs this label-selection loop on your own CSV files, using the corrected model and fast batch selection described above.
+        </p>
+      </section>
+
+      <section class="panel" id="dose-finding">
+        <h2>Phase I dose-finding</h2>
+        <p>
+          A Phase I trial looks for the maximum tolerated dose (MTD), the dose whose probability of serious toxicity is closest to a target (here 25%). I simulated trials with 6 dose levels and 30 patients across 6,000 toxicity curves from a published random-scenario generator (Paoletti, O'Quigley &amp; Maccario 2004). I compared three experiment design policies, all sharing the same safety stopping rules:
+        </p>
+        <ul class="bullets">
+          <li><strong>BOIN</strong> (Liu &amp; Yuan 2015): a widely used rule-based design built around cohorts of three, which compares the observed toxicity rate at the current dose and decides to move up, down, or stay.</li>
+          <li><strong>Uncorrected model</strong>: the one-parameter continual reassessment method, or CRM (O'Quigley, Pepe &amp; Fisher 1990), choosing each dose by expected information about the MTD minus an overdose penalty, with a final recommendation loss that penalizes a too-toxic dose more than a too-weak one.</li>
+          <li><strong>Corrected model</strong>: the same CRM model and decision rules, with my correction added to the dose-toxicity curve.</li>
+        </ul>
+        <p>
+          Because the BOIN model isn't directly based on a transparent utility function but implicitly penalizes overdoses, I had to tune the utility for the BOED methods beforehand on 8 standard fixed curves from the literature to match BOIN on both safety measures (about 14.0–14.4% of patients treated above the MTD, and matching the share of trials recommending a dose above it). I then used that design utility on the 6,000 random curves. Each design was run both in groups of three and one patient at a time. (As published, BOIN run one patient at a time treats 23% of patients above the MTD instead of 14%, so I tuned its boundaries and minimum patients before escalation the same way.) An entry for the corrected design is in bold when it beats BOIN in the same column with 90% paired confidence.
+        </p>
+        <div class="table-wrap figure-wide">
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th rowspan="2">Design (6,000 random curves)</th>
+                <th class="num group" colspan="2">Correct dose selected</th>
+                <th class="num group" colspan="2">Patients treated above MTD</th>
+              </tr>
+              <tr>
+                <th class="num group">Groups of 3</th>
+                <th class="num">One at a time</th>
+                <th class="num group">Groups of 3</th>
+                <th class="num">One at a time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>BOIN</td><td class="num group">41.6%</td><td class="num">40.4%</td><td class="num group">13.0%</td><td class="num">14.1%</td></tr>
+              <tr><td>Uncorrected model, same rules</td><td class="num group">39.8%</td><td class="num">41.3%</td><td class="num group">13.9%</td><td class="num">16.2%</td></tr>
+              <tr><td>Corrected model</td><td class="num group">41.6%</td><td class="num"><strong>42.0</strong>%</td><td class="num group">11.9%</td><td class="num">14.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          In groups of three, the setting BOIN was built for, the corrected design matches BOIN's accuracy (41.6%) while treating fewer patients above the MTD (11.9% vs. 13.0%). Without the correction, the same rules are both less accurate (39.8%) and less safe (13.9%), because the one-parameter CRM keeps following its assumed curve even when the true curve has a different shape.
+        </p>
+        <p>
+          Deciding after every patient is where BOIN vs. Corrected differ. BOIN acts on the toxicity rate observed at the current dose, and one patient at a time that rate rests on very few patients, so held to the same safety it picks the right dose less often (40.4%). A model-based design allows us to flexibly update the whole curve after each patient, so the extra decisions help it instead and the model, when corrected, can represent its uncertainty better. One patient at a time, the uncorrected design treats 16.2% of patients above the MTD, whereas the corrected design holds overdoses to 14.0% while reaching 42.0% accuracy.
+        </p>
+        <p>
+          In practice here, if we are deciding to adapt our design after every patient, we have to wait for the follow-up data. But since our model is fully Bayesian, partial follow-up weighting (Cheung &amp; Chappell 2000) can be easily applied to let the design use information from patients whose follow-up is still in progress. In a simulation with continuous enrolment (2 arrivals per toxicity window), the partial-follow-up version of the corrected design cuts mean trial duration back down to 15.9 windows, matching BOIN in groups of three (16.1 windows), while matching its accuracy on the 6,000 random curves (41.5% vs. 41.6%) with the fewest overall patients treated above the MTD (11.5% vs. 13.0%).
+        </p>
+      </section>
+
+      <section class="panel" id="continuous-outcomes">
+        <h2>Continuous-outcome simulation</h2>
+        <p>
+          Before moving to real data for continuous outcomes, we can look at another simulation so we can test mean misspecification and noise misspecification separately against a known sampling model. I simulated four input variables on $[-1,1]$, a pool of 300 candidate experiments, 20 initial observations and 10 rounds of 4 adaptively chosen observations (60 observations in total at the end), averaged over 30 replicates. The base model is a linear regression with unknown noise variance. Each model selects its observations either by expected information gain about the mean function on 60 held-out target points (EIG) or at random, and the table below shows the resulting RMSE against the true noiseless mean function on 400 held-out points. The columns below:
+        </p>
+        <ul class="bullets">
+          <li><em>Well specified:</em> the mean is linear and the noise has constant standard deviation 0.4.</li>
+          <li><em>Wrong mean:</em> the true model adds a squared term and an interaction, with the same constant SD.</li>
+          <li><em>Wrong noise:</em> the mean is linear, but the noise standard deviation grows with $x_1$, from about 0.10 to 0.90.</li>
+        </ul>
+        <p>
+          The reference model uses the true form for all columns, so it coincides with the base model in the first column.
+        </p>
+        <div class="table-wrap figure-wide">
+          <table class="score-table compact">
+            <thead>
+              <tr>
+                <th rowspan="2">Mean-function RMSE</th>
+                <th class="num group" colspan="2">Well specified</th>
+                <th class="num group" colspan="2">Wrong mean</th>
+                <th class="num group" colspan="2">Wrong noise</th>
+              </tr>
+              <tr>
+                <th class="num group">EIG</th><th class="num">Random</th>
+                <th class="num group">EIG</th><th class="num">Random</th>
+                <th class="num group">EIG</th><th class="num">Random</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Base model, as is</td><td class="num group">0.085</td><td class="num">0.117</td><td class="num group">0.504</td><td class="num">0.491</td><td class="num group">0.119</td><td class="num">0.117</td></tr>
+              <tr><td>Base model + correction</td><td class="num group">0.099</td><td class="num">0.124</td><td class="num group">0.219</td><td class="num">0.264</td><td class="num group">0.066</td><td class="num">0.085</td></tr>
+              <tr><td>Reference (true form)</td><td class="num group">0.085</td><td class="num">0.117</td><td class="num group">0.120</td><td class="num">0.131</td><td class="num group">0.066</td><td class="num">0.077</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Standard errors are 0.002–0.009 across all of these, so all differences in rows are significant (except the first row, which is the same model as the reference for the first column). The results show that:
+        </p>
+        <ul class="bullets">
+          <li><strong>When the model is right, the correction doesn't cost much.</strong> It adds 0.015 RMSE under EIG (SE 0.006) and 0.007 (SE 0.002) under random choice, and EIG is still better than random design.</li>
+          <li><strong>With the wrong mean or wrong noise, the base model is slightly worse when choosing its own experiments,</strong> as we often see. With the correction, EIG beats random choice and closes most or all of the difference to the reference, and the correction itself improves performance.</li>
+        </ul>
+        <p>
+          The above suggests again that the correction is well calibrated to practical misspecification, and allows the benefits of BOED to be realized even when the base model is wrong.
+        </p>
+      </section>
+
+      <section class="panel" id="real-world-continuous">
+        <h2>Real-world continuous outcomes</h2>
+        <p>
+          Moving from simulated mean and noise errors to real data, I tested the correction across four public engineering and chemistry datasets (five models total), followed by two multi-output datasets returning two or three correlated measurements per experiment. Unlike binary classification, continuous and multi-output problems have few general active-learning heuristics beyond classical linear-model criteria, so I compare against D-optimality and maximum predictive variance alongside random sampling:
+        </p>
+        <ul class="bullets">
+          <li><strong><a href="https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength">Concrete compressive strength</a></strong> (civil engineering, $N=1{,}030$, 8 mix and age features): predicts compressive strength with a linear base model.</li>
+          <li><strong><a href="https://archive.ics.uci.edu/dataset/291/airfoil+self+noise">NASA Airfoil self-noise</a></strong> (acoustics, $N=1{,}503$, 5 aerodynamic features): predicts sound pressure level with a linear base model.</li>
+          <li><strong><a href="https://doi.org/10.1021/ci034243x">Delaney ESOL solubility</a></strong> (chemistry, $N=1{,}128$, 5 molecular properties): predicts log-solubility with two base models: a linear model, and Delaney's published ESOL equation plus those properties.</li>
+          <li><strong><a href="https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant">Combined Cycle Power Plant</a></strong> (thermodynamics, $N=9{,}568$, 4 ambient features): predicts electrical output power with a linear base model.</li>
+        </ul>
+        <p>
+          Each uses 30 paired replicates with 20 initial labels, a 300-point candidate pool, 60 unlabeled targets, and 10 rounds of batch size 4 (60 total labels) and with held-out negative log predictive density (NLPD), RMSE, and 90% predictive coverage evaluated on fresh observations. Within each comparison group, entries within one paired standard error of the row's best method are in bold.
+        </p>
+
+        <h3>Uniform i.i.d. pool</h3>
+        <div class="table-wrap figure-wide">
+          <table class="score-table compact">
+            <thead>
+              <tr>
+                <th rowspan="2">Dataset &amp; working model</th>
+                <th class="num group" colspan="6">Held-out NLPD (nats)</th>
+                <th class="num group" colspan="2">RMSE (EIG)</th>
+                <th class="num group">90% Cov</th>
+              </tr>
+              <tr>
+                <th class="num group">Base Rand</th><th class="num">Base EIG</th><th class="num">Corr Rand</th><th class="num">Corr D-opt</th><th class="num">Corr MaxVar</th><th class="num">Corr EIG</th>
+                <th class="num group">Base</th><th class="num">Corr</th>
+                <th class="num group">Corr EIG</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Concrete</td><td class="num group">3.865</td><td class="num">3.873</td><td class="num">3.652</td><td class="num">3.708</td><td class="num">3.655</td><td class="num"><strong>3.609</strong></td><td class="num group">11.47</td><td class="num"><strong>9.57</strong></td><td class="num group">92.5%</td></tr>
+              <tr><td>NASA Airfoil</td><td class="num group">3.057</td><td class="num">3.071</td><td class="num">2.916</td><td class="num">2.893</td><td class="num">2.962</td><td class="num"><strong>2.872</strong></td><td class="num group">5.16</td><td class="num"><strong>4.77</strong></td><td class="num group">92.4%</td></tr>
+              <tr><td>ESOL, linear</td><td class="num group">1.628</td><td class="num">1.684</td><td class="num"><strong>1.531</strong></td><td class="num">1.582</td><td class="num">1.570</td><td class="num"><strong>1.524</strong></td><td class="num group">1.259</td><td class="num"><strong>1.122</strong></td><td class="num group">93.0%</td></tr>
+              <tr><td>ESOL, published + desc.</td><td class="num group">1.329</td><td class="num">1.361</td><td class="num"><strong>1.237</strong></td><td class="num">1.314</td><td class="num">1.283</td><td class="num">1.260</td><td class="num group">0.944</td><td class="num"><strong>0.879</strong></td><td class="num group">93.5%</td></tr>
+              <tr><td>Power Plant</td><td class="num group"><strong>2.977</strong></td><td class="num"><strong>2.975</strong></td><td class="num">2.981</td><td class="num"><strong>2.972</strong></td><td class="num"><strong>2.976</strong></td><td class="num"><strong>2.973</strong></td><td class="num group">4.70</td><td class="num"><strong>4.55</strong></td><td class="num group">96.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="bullets">
+          <li><strong>Consistent benefits from the correction when there are unmodeled nonlinearities:</strong> On Concrete, Airfoil, and both ESOL base models (including Delaney's published equation), the correction substantially improves performance, and Corr EIG beats Corr D-opt and Corr MaxVar across all four. On ESOL, naive EIG on the misspecified base model actively degrades NLPD relative to random sampling, whereas the correction eliminates that harm as we've seen.</li>
+          <li><strong>Power Plant unaffected:</strong> Where output is already nearly linear in ambient conditions, NLPD is essentially tied across all methods, with a small RMSE improvement under the correction. (On ESOL published + descriptors, uniform-pool Corr EIG does not beat Corr Rand, see next section.)</li>
+        </ul>
+
+        <h3>Targeting a specific subpopulation (e.g. from a broader candidate library)</h3>
+        <p>
+          In practice, you often have a broad catalog of candidate experiments you <em>could</em> run, while caring specifically about predicting a particular group of cases. My examples below: older structural concrete mixes, higher-frequency airfoil regimes, heavier molecules, and higher peak-load power plant conditions. In these cases (retaining half of that group in the candidate pool so informative experiments exist, ~20–33% prevalence), goal-directed EIG more dramatically outperforms both random sampling and goal-independent heuristics like D-optimality (Corr D-opt) and Max Predictive Variance (Corr MaxVar):
+        </p>
+        <div class="table-wrap figure-wide">
+          <table class="score-table compact">
+            <thead>
+              <tr>
+                <th rowspan="2">Target subpopulation ($N_{\text{eval}}$)</th>
+                <th class="num group" colspan="6">Held-out NLPD (nats)</th>
+                <th class="num group" colspan="2">RMSE (EIG)</th>
+                <th class="num group">90% Cov</th>
+              </tr>
+              <tr>
+                <th class="num group">Base Rand</th><th class="num">Base EIG</th><th class="num">Corr Rand</th><th class="num">Corr D-opt</th><th class="num">Corr MaxVar</th><th class="num">Corr EIG</th>
+                <th class="num group">Base</th><th class="num">Corr</th>
+                <th class="num group">Corr EIG</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Concrete: $w/c \le \text{med}, \text{age} \ge 28$ (111)</td><td class="num group">4.125</td><td class="num">4.063</td><td class="num">3.876</td><td class="num">3.830</td><td class="num">3.735</td><td class="num"><strong>3.637</strong></td><td class="num group">13.61</td><td class="num"><strong>9.11</strong></td><td class="num group">92.9%</td></tr>
+              <tr><td>Airfoil: $\text{freq} \ge \text{65th pct}$ (203)</td><td class="num group">3.093</td><td class="num">2.962</td><td class="num">2.902</td><td class="num">2.806</td><td class="num">2.851</td><td class="num"><strong>2.326</strong></td><td class="num group">4.56</td><td class="num"><strong>2.85</strong></td><td class="num group">92.1%</td></tr>
+              <tr><td>ESOL: $\text{MW} \ge \text{median}$ (222)</td><td class="num group">1.757</td><td class="num">1.718</td><td class="num">1.678</td><td class="num">1.643</td><td class="num">1.622</td><td class="num"><strong>1.606</strong></td><td class="num group">1.337</td><td class="num"><strong>1.235</strong></td><td class="num group">92.6%</td></tr>
+              <tr><td>Power Plant: $\text{AT} \ge \text{75th pct}$ (500)</td><td class="num group">3.096</td><td class="num">2.977</td><td class="num">3.063</td><td class="num">3.049</td><td class="num">3.018</td><td class="num"><strong>2.963</strong></td><td class="num group">4.69</td><td class="num"><strong>4.52</strong></td><td class="num group">94.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Across all four targeted-subpopulations, Corr EIG beats all competitor designs. Plain MaxVar and D-opt are fast candidate heuristics only because they score each candidate's own variance or leverage without referencing the target; once you ask how measuring candidate $x_j$ reduces posterior uncertainty at a <em>different</em> target, not to mention when you ask about specific complex functionals of the posterior, explicit posterior modeling via BOED becomes necessary.
+        </p>
+
+        <h3>Multi-output continuous regression (multiple correlated measurements)</h3>
+        <p>
+          When each experiment yields a vector of correlated outcomes $y \in \mathbb{R}^m$, scalar variance heuristics do not even specify how to weight outputs or account for cross-output covariance, whereas Bayesian EIG scores vector observations directly in one utility (and general utilities can be defined directly as well).
+        </p>
+        <p>
+          First, I tested a 3-output sensor calibration benchmark on the <strong><a href="https://archive.ics.uci.edu/dataset/360/air+quality">UCI Air Quality dataset</a> (De Vito et al. 2008)</strong>, where five sensors plus temperature and humidity are calibrated against reference measurements of $\log\text{CO}$, $\log\text{NO}_x$, and $\log\text{NO}_2$ (omitting $\text{NMHC}$, which is mostly missing and easily handled by BOED so its inclusion would be unfair to MaxVar and D-opt, and $\text{C}_6\text{H}_6$, which is deterministically derived from one sensor) and subset to rows 6 hours apart to avoid leakage and keep the model simple, leaving $N = 1{,}247$. Every design targets joint EIG over all three gases on 60 target points (30 paired replicates, 20 initial labels, 300-point pool, 10 rounds of batch 4):
+        </p>
+        <div class="table-wrap figure-wide">
+          <table class="score-table compact">
+            <thead>
+              <tr>
+                <th rowspan="2">Air Quality ($y \in \mathbb{R}^3$, single joint design)</th>
+                <th class="num group" colspan="6">Joint 3-D NLPD (nats)</th>
+                <th class="num group" colspan="2">log-CO RMSE</th>
+                <th class="num group" colspan="2">log-NOx RMSE</th>
+                <th class="num group" colspan="2">log-NO2 RMSE</th>
+                <th class="num group">90% Cov</th>
+              </tr>
+              <tr>
+                <th class="num group">Base Rand</th><th class="num">Base EIG</th><th class="num">Corr Rand</th><th class="num">Corr D-opt</th><th class="num">Corr MaxVar</th><th class="num">Corr EIG</th>
+                <th class="num group">Base</th><th class="num">Corr</th>
+                <th class="num group">Base</th><th class="num">Corr</th>
+                <th class="num group">Base</th><th class="num">Corr</th>
+                <th class="num group">Corr EIG</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Uniform i.i.d. pool ($N_{\text{eval}} = 500$)</td><td class="num group">0.898</td><td class="num">0.922</td><td class="num">0.779</td><td class="num">0.777</td><td class="num">0.783</td><td class="num"><strong>0.729</strong></td><td class="num group">0.400</td><td class="num"><strong>0.384</strong></td><td class="num group">0.359</td><td class="num"><strong>0.336</strong></td><td class="num group">0.280</td><td class="num"><strong>0.263</strong></td><td class="num group">94.4%</td></tr>
+              <tr><td>Cold weather: $T \le \text{30th pct}$</td><td class="num group">1.181</td><td class="num">0.837</td><td class="num">1.044</td><td class="num">0.954</td><td class="num">0.976</td><td class="num"><strong>0.727</strong></td><td class="num group">0.493</td><td class="num"><strong>0.484</strong></td><td class="num group">0.334</td><td class="num"><strong>0.319</strong></td><td class="num group">0.242</td><td class="num"><strong>0.226</strong></td><td class="num group">93.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Corr EIG beats every baseline outright on Joint 3-D NLPD in both the uniform pool (by 1.5–12.9 paired SEs) and the cold-weather subpopulation (by 3.3–5.3 paired SEs), while also cutting RMSE on all three independently. On the uniform evaluation set, naive EIG again on the misspecified linear model reduces NLPD relative to random sampling, whereas adding the correction helps again.
+        </p>
+
+      </section>
+
+      <section class="panel" id="computation">
+        <h2>Computation and accuracy for BOED across model families and methods</h2>
+        <p>
+          Standard Bayesian optimal design estimators such as importance sampling (IS), nested Monte Carlo (NMC), prior contrastive estimation (PCE), variational NMC (VNMC), Barber–Agakov (BA), and Laplace-KL either require drawing and reweighting thousands of Monte Carlo samples per candidate batch or fitting variational bounds. My approximate-Bayesian technique avoids branching over outcomes and can avoid Monte Carlo altogether, with a per-batch cost scaling as $O(b^2)$ in batch size. It can be differentiated for optimization, is heavily tested, but has few simple guarantees such as bounds or straightforward convergence properties. It is very fast and flexible, and naturally takes advantage of correlated errors in the approximation, low-dimensional output projections to reduce error, and generally avoids requiring posterior samples at all (though they are recommended for highly nonlinear regimes with tiny sample sizes).
+        </p>
+        <p>
+          To keep the comparison end-to-end and fair for pool-based batch selection, all methods start from the same $n=25$ raw observations and include full per-round setup (including my precomputation and deterministic fitting, exact-gradient HMC for the non-conjugate baselines, and exact conjugate fitting for Gaussian regression). All timings below report average ms per batch with Setup amortized over 1,000 candidate batch evaluations from the pool over batches of $b=4\text{–}8$, along with $b=4$ mean relative error and Spearman rank correlation $\rho$ against high-precision exact HMC / conjugate reference mutual information.
+        </p>
+        <div class="table-wrap figure-wide">
+          <table class="score-table compact">
+            <thead>
+              <tr>
+                <th rowspan="2">Benchmark family</th>
+                <th class="num group" colspan="5">My method Accuracy &amp; Speed</th>
+                <th class="num group" rowspan="2">Fastest comparable MC/VI baseline</th>
+                <th class="num group" colspan="5">Baseline Accuracy &amp; Speed</th>
+              </tr>
+              <tr>
+                <th class="num group">$b=4$ RelErr / $\rho$</th><th class="num">Setup ms</th><th class="num">$b=4$ ms</th><th class="num">$b=6$ ms</th><th class="num">$b=8$ ms</th>
+                <th class="num group">$b=4$ RelErr / $\rho$</th><th class="num">Setup ms</th><th class="num">$b=4$ ms</th><th class="num">$b=6$ ms</th><th class="num">$b=8$ ms</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Categorical ($C=5, d=6$)</strong></td><td class="num group"><strong>2.12%</strong> / <strong>1.000</strong></td><td class="num">6.90</td><td class="num"><strong>0.007</strong></td><td class="num"><strong>0.008</strong></td><td class="num"><strong>0.008</strong></td><td class="num group">HMC + IS-Enum ($M=2000$)</td><td class="num group">5.74% / 0.993</td><td class="num">43.90</td><td class="num">123.5</td><td class="num">4,841</td><td class="num">&gt;100,000 ($5^8$)</td></tr>
+              <tr><td><strong>Student-$t$ regression ($\nu=3, d=4$)</strong></td><td class="num group"><strong>4.06%</strong> / 0.972</td><td class="num">6.61</td><td class="num"><strong>0.007</strong></td><td class="num"><strong>0.007</strong></td><td class="num"><strong>0.007</strong></td><td class="num group">HMC + PCE ($N=1024$)</td><td class="num group">7.30% / <strong>0.986</strong></td><td class="num">3.23</td><td class="num">6.75</td><td class="num">10.83</td><td class="num">13.70</td></tr>
+              <tr><td><strong>Nonlinear Hill dose-response ($p=4$)</strong></td><td class="num group">11.14% / <strong>1.000</strong></td><td class="num">0.19</td><td class="num"><strong>0.007</strong></td><td class="num"><strong>0.010</strong></td><td class="num"><strong>0.012</strong></td><td class="num group">HMC + IS-Enum ($M=2000$)</td><td class="num group"><strong>3.87%</strong> / 0.986</td><td class="num">21.12</td><td class="num">0.050</td><td class="num">0.138</td><td class="num">0.415</td></tr>
+              <tr><td><strong>Joint latent target ($Z \in \mathbb{R}^3, d=6$)</strong></td><td class="num group"><strong>3.93%</strong> / <strong>0.993</strong></td><td class="num">0.32</td><td class="num"><strong>0.001</strong></td><td class="num"><strong>0.001</strong></td><td class="num"><strong>0.001</strong></td><td class="num group">HMC + Laplace-KL ($N=256$)</td><td class="num group">14.47% / 0.888</td><td class="num">2.35</td><td class="num">0.699</td><td class="num">0.765</td><td class="num">0.778</td></tr>
+              <tr><td><strong>Regression EPIG (unknown $\sigma^2, d=6$)</strong></td><td class="num group"><strong>1.93%</strong> / <strong>0.986</strong></td><td class="num">8.03</td><td class="num"><strong>0.010</strong></td><td class="num"><strong>0.011</strong></td><td class="num"><strong>0.011</strong></td><td class="num group">Laplace-KL ($N=256$)</td><td class="num group">6.24% / 0.902</td><td class="num">0.67</td><td class="num">0.443</td><td class="num">0.465</td><td class="num">0.553</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          My method is consistently the fastest and most accurate (aside from the Hill dose-response model's Relative Error, which would be benefited and remain faster with HMC). In all cases, its Spearman rank correlation $\rho$ is near 1, which along with its speed is what matters for selecting the top experiments.
+        </p>
+
+        <h3>Computational cost of the Bayesian correction</h3>
+        <p>
+          Adding the generic Bayesian correction (currently, only developed for single-dimensional output classification and regression) expands a $d = 6$ base model up to $d = 31$ dimensions. Because of my method's efficiency and $O(b^2)$ batch scaling, scoring the corrected model is faster than running standard baselines <em>with</em> or <em>without</em> the correction, even for binary importance sampling. Each cell below shows uncorrected / corrected (U / C) time in ms per batch under the same 1,000-batch evaluation ($n = 40$ observed, $N = 150$ pool, and 16 target predictions for EPIG), with exact-gradient HMC for the logistic and Student-$t$ baselines and exact conjugate fitting for the Gaussian regression baseline
+        </p>
+        <div class="table-wrap figure-wide">
+          <table class="score-table compact">
+            <thead>
+              <tr>
+                <th rowspan="2">Model family (dims: U / C)</th>
+                <th class="num group" colspan="4">My method (U / C ms)</th>
+                <th class="num group" rowspan="2">Fastest baseline</th>
+                <th class="num group" colspan="4">Fastest baseline (U / C ms)</th>
+              </tr>
+              <tr>
+                <th class="num group">Setup</th><th class="num">$b=4$</th><th class="num">$b=6$</th><th class="num">$b=8$</th>
+                <th class="num group">Setup</th><th class="num">$b=4$</th><th class="num">$b=6$</th><th class="num">$b=8$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Binary logistic EPIG</strong> (6 / 31)</td><td class="num group">4.24 / 12.87</td><td class="num"><strong>0.005 / 0.015</strong></td><td class="num"><strong>0.005 / 0.016</strong></td><td class="num"><strong>0.005 / 0.016</strong></td><td class="num group">HMC + IS-Enum ($M=2000$)</td><td class="num group">16.16 / 80.13</td><td class="num">0.092 / 0.154</td><td class="num">0.236 / 0.311</td><td class="num">1.168 / 1.035</td></tr>
+              <tr><td><strong>Student-$t$ ($\nu=3$) Param MI</strong> (6 / 31)</td><td class="num group">7.28 / 56.24</td><td class="num"><strong>0.007 / 0.057</strong></td><td class="num"><strong>0.008 / 0.058</strong></td><td class="num"><strong>0.008 / 0.058</strong></td><td class="num group">HMC + PCE ($N=1024$)</td><td class="num group">6.02 / 26.30</td><td class="num">7.02 / 7.62</td><td class="num">9.85 / 11.05</td><td class="num">13.48 / 15.00</td></tr>
+              <tr><td><strong>Regression EPIG</strong> (6 / 31)</td><td class="num group">10.11 / 38.54</td><td class="num"><strong>0.011 / 0.054</strong></td><td class="num"><strong>0.012 / 0.063</strong></td><td class="num"><strong>0.012 / 0.065</strong></td><td class="num group">Laplace-KL ($N=256$)</td><td class="num group">0.49 / 13.82</td><td class="num">0.234 / 1.272</td><td class="num">0.288 / 1.536</td><td class="num">0.340 / 1.831</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Combined with my mutual-information approximation, the correction can be entirely justified in practice and protects against misspecification, which is the main drawback of BOED.
+        </p>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -12,12 +12,17 @@
   <meta charset="UTF-8">
   <title>Joseph S. Miller · Statistical Research and Consulting</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f0f1f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15181c" media="(prefers-color-scheme: dark)">
   <meta name="description" content="Research and consulting in Bayesian experimental design, statistical inference, and measurement.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root { color-scheme: light; --ink: #202a35; --muted: #5f6973; --canvas: #f0f1f2; --accent: #7d3438; --line: rgba(32, 42, 53, 0.18); }
+    :root { color-scheme: light dark; --ink: #202a35; --muted: #5f6973; --canvas: #f0f1f2; --accent: #7d3438; --accent-hover: #5f272b; --line: rgba(32, 42, 53, 0.18); }
+    @media (prefers-color-scheme: dark) { :root { --ink: #e2e5e9; --muted: #a1a9b3; --canvas: #15181c; --accent: #df9a9e; --accent-hover: #f0c0c3; --line: rgba(226, 229, 233, 0.18); } }
+    @media (prefers-contrast: more) { :root { --muted: var(--ink); } }
     * { box-sizing: border-box; }
     body { margin: 0; color: var(--ink); background: var(--canvas); font-family: "Crimson Pro", "Times New Roman", serif; }
     a { color: inherit; text-underline-offset: 0.2em; }
@@ -27,7 +32,7 @@
     h1 { margin: 0 0 1.35rem; font-size: clamp(2.8rem, 6vw, 4.25rem); font-weight: 500; letter-spacing: -0.055em; line-height: 0.92; }
     .lede { max-width: 42rem; margin: 0 auto; color: var(--muted); font-size: clamp(1.18rem, 2.3vw, 1.45rem); line-height: 1.55; }
     .email-link { display: inline-block; margin-top: 1.4rem; color: var(--accent); font-family: Arial, Helvetica, sans-serif; font-size: 0.86rem; font-weight: 700; }
-    .email-link:hover, .email-link:focus-visible { color: #5f272b; }
+    .email-link:hover, .email-link:focus-visible { color: var(--accent-hover); }
     .intro { max-width: 48rem; margin: 0 auto; padding: 1.4rem 0 3.75rem; border-top: 2px solid var(--accent); font-size: 1.12rem; line-height: 1.68; }
     .intro p { margin: 0; }
     .intro p + p { margin-top: 1rem; color: var(--muted); }
@@ -62,7 +67,7 @@
       </section>
       <section class="section" aria-labelledby="consulting-title">
         <h2 id="consulting-title">Consulting</h2>
-        <article class="item"><strong>Optimal experiment design with a potentially misspecified model</strong><p>Fully (approximate) and robust Bayesian optimal design for when data is expensive to use, acquire, or label.</p></article>
+        <article class="item"><a href="experiment-design/index.html">Optimal experiment design with a potentially misspecified model</a><p>Fully (approximate) and robust Bayesian optimal design for when data is expensive to use, acquire, or label.</p></article>
       </section>
     </div>
   </main>
