@@ -12,6 +12,9 @@
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fbfbfb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15181c" media="(prefers-color-scheme: dark)" />
     <title>Record Linkage Demo · Joseph S. Miller</title>
     <meta
       name="description"
@@ -25,14 +28,53 @@
     />
     <style>
       :root {
+        color-scheme: light dark;
         --ink: #202a35;
         --muted: #5f6973;
         --bg: #fbfbfb;
         --panel: #ffffff;
+        --surface: #fcfcfd;
+        --surface-alt: #f8f9fa;
+        --surface-hover: #f5f6f8;
         --line: #e2e5e9;
+        --line-subtle: #f0f2f4;
+        --border-strong: #cfd5dc;
+        --border-hover: #aeb7c2;
+        --grid: #eceff3;
         --accent: #913b48;
         --accent-strong: #742c37;
         --accent-soft: rgba(145, 59, 72, 0.08);
+        --accent-suggest-bg: rgba(145, 59, 72, 0.12);
+        --accent-suggest-border: rgba(145, 59, 72, 0.35);
+        --accent-active-bg: #fffdfd;
+        --btn-text: #ffffff;
+        --status-success: #2d6a4f;
+        --status-error: #9b2226;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #e2e5e9;
+          --muted: #a1a9b3;
+          --bg: #15181c;
+          --panel: #1c2026;
+          --surface: #22272f;
+          --surface-alt: #252b34;
+          --surface-hover: #2c333e;
+          --line: rgba(226, 229, 233, 0.14);
+          --line-subtle: rgba(226, 229, 233, 0.09);
+          --border-strong: rgba(226, 229, 233, 0.24);
+          --border-hover: rgba(226, 229, 233, 0.38);
+          --grid: rgba(226, 229, 233, 0.10);
+          --accent: #d9828a;
+          --accent-strong: #e8a4aa;
+          --accent-soft: rgba(217, 130, 138, 0.16);
+          --accent-suggest-bg: rgba(217, 130, 138, 0.18);
+          --accent-suggest-border: rgba(217, 130, 138, 0.45);
+          --accent-active-bg: #231d20;
+          --btn-text: #15181c;
+          --status-success: #74c69d;
+          --status-error: #f28482;
+        }
       }
       *, *::before, *::after { box-sizing: border-box; }
       body {
@@ -125,9 +167,9 @@
       select {
         width: 100%;
         padding: 0.45rem 0.6rem;
-        border: 1px solid #cfd5dc;
+        border: 1px solid var(--border-strong);
         border-radius: 4px;
-        background: #fff;
+        background: var(--panel);
         color: var(--ink);
         font-family: Arial, Helvetica, sans-serif;
         font-size: 0.88rem;
@@ -135,9 +177,10 @@
       input[type="file"] {
         width: 100%;
         padding: 0.35rem;
-        border: 1px dashed #cfd5dc;
+        border: 1px dashed var(--border-strong);
         border-radius: 4px;
-        background: #fafafa;
+        background: var(--surface);
+        color: var(--ink);
         font-family: Arial, Helvetica, sans-serif;
         font-size: 0.82rem;
       }
@@ -146,7 +189,7 @@
         border: 1px solid var(--accent);
         border-radius: 4px;
         background: var(--accent);
-        color: #fff;
+        color: var(--btn-text);
         padding: 0.48rem 0.95rem;
         font-family: Arial, Helvetica, sans-serif;
         font-size: 0.85rem;
@@ -162,13 +205,13 @@
         text-decoration: none;
       }
       .button.secondary {
-        background: #fff;
+        background: var(--panel);
         color: var(--ink);
-        border-color: #cfd5dc;
+        border-color: var(--border-strong);
       }
       .button.secondary:hover:not([disabled]) {
-        background: #f5f6f8;
-        border-color: #aeb7c2;
+        background: var(--surface-hover);
+        border-color: var(--border-hover);
       }
       .button.small { padding: 0.38rem 0.75rem; font-size: 0.82rem; }
       button[disabled] { opacity: 0.45; cursor: not-allowed; }
@@ -190,8 +233,8 @@
       }
       .status-line strong { color: var(--ink); font-weight: 600; }
       .status-working { color: var(--muted); }
-      .status-success { color: #2d6a4f; }
-      .status-error { color: #9b2226; }
+      .status-success { color: var(--status-success); }
+      .status-error { color: var(--status-error); }
       details.details {
         margin-top: 0.85rem;
         font-family: Arial, Helvetica, sans-serif;
@@ -213,20 +256,20 @@
       }
       .segmented {
         display: inline-flex;
-        border: 1px solid #cfd5dc;
+        border: 1px solid var(--border-strong);
         border-radius: 4px;
         overflow: hidden;
       }
       .view-toggle {
         appearance: none;
         border: 0;
-        background: #fff;
+        background: var(--panel);
         color: var(--muted);
         padding: 0.25rem 0.6rem;
         font-size: 0.78rem;
         cursor: pointer;
       }
-      .view-toggle + .view-toggle { border-left: 1px solid #cfd5dc; }
+      .view-toggle + .view-toggle { border-left: 1px solid var(--border-strong); }
       .view-toggle[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-strong); font-weight: 600; }
       .sample-preview {
         overflow-x: auto;
@@ -244,7 +287,7 @@
         text-align: left;
         white-space: nowrap;
       }
-      .sample-preview th { background: #f8f9fa; font-weight: 600; color: var(--muted); }
+      .sample-preview th { background: var(--surface-alt); font-weight: 600; color: var(--muted); }
       .sample-viewer-foot { margin-top: 0.5rem; }
       .pair-list {
         display: grid;
@@ -255,12 +298,12 @@
         border: 1px solid var(--line);
         border-radius: 5px;
         padding: 0.9rem 1rem;
-        background: #fff;
+        background: var(--panel);
         cursor: pointer;
       }
       .pair.is-active {
         border-color: var(--accent);
-        background: #fffdfd;
+        background: var(--accent-active-bg);
       }
       .pair-top {
         display: flex;
@@ -318,14 +361,14 @@
         gap: 0.5rem;
         margin-top: 0.75rem;
         padding-top: 0.65rem;
-        border-top: 1px solid #f0f2f4;
+        border-top: 1px solid var(--line-subtle);
       }
       .choice {
         display: inline-flex;
         align-items: center;
         gap: 0.35rem;
         padding: 0.3rem 0.7rem;
-        border: 1px solid #cfd5dc;
+        border: 1px solid var(--border-strong);
         border-radius: 4px;
         font-family: Arial, Helvetica, sans-serif;
         font-size: 0.82rem;
@@ -336,14 +379,14 @@
       .choice.selected {
         background: var(--accent);
         border-color: var(--accent);
-        color: #fff;
+        color: var(--btn-text);
       }
       .eig-box {
         margin-top: 0.85rem;
         padding: 0.7rem 0.85rem 0.55rem;
         border: 1px solid var(--line);
         border-radius: 5px;
-        background: #fcfcfd;
+        background: var(--surface);
         display: none;
       }
       .eig-head {
@@ -508,10 +551,10 @@
 
         <div id="eigBox" class="eig-box" aria-live="polite">
           <div class="eig-head">
-            <span class="eig-title">Information gain (bits)</span>
+            <span class="eig-title">Total info gained (bits/pair)</span>
             <div class="eig-legend">
-              <span class="eig-legend-item"><span class="eig-swatch expected"></span>Expected</span>
               <span class="eig-legend-item"><span class="eig-swatch"></span>Realized</span>
+              <span class="eig-legend-item"><span class="eig-swatch expected"></span>Expected next</span>
               <span id="eigSummary" class="pill" style="display: none"></span>
             </div>
           </div>
@@ -710,51 +753,60 @@
             return;
           }
 
+          const clamp01 = (v) => Math.max(0, Math.min(1, v));
+          const fmtBits = (v) => (Math.abs(v) < 0.1 ? v.toFixed(3) : v.toFixed(2));
+          const first = history[0] || pending;
+          const firstTargets = Math.max(Number(first?.n_targets) || 1, 1);
+          const initEntropyPerTarget = Number(first?.marginal_entropy_before) / firstTargets;
+          const initY = Number.isFinite(initEntropyPerTarget) ? clamp01(1 - initEntropyPerTarget) : 0;
+
+          const realizedPoints = [{ label: "Init", y: initY, delta: null }];
+          history.forEach((h, idx) => {
+            const nTargets = Math.max(Number(h.n_targets) || firstTargets, 1);
+            const hAfter = Number(h.marginal_entropy_after);
+            const y = Number.isFinite(hAfter)
+              ? clamp01(1 - hAfter / nTargets)
+              : realizedPoints[realizedPoints.length - 1].y;
+            const delta = Number.isFinite(Number(h.realized_info_gain_per_target))
+              ? Number(h.realized_info_gain_per_target)
+              : Number(h.realized_info_gain) / nTargets;
+            realizedPoints.push({
+              label: `B${Number(h.batch_index || idx + 1)}`,
+              y,
+              delta: Number.isFinite(delta) ? delta : null,
+            });
+          });
+
+          const lastRealized = realizedPoints[realizedPoints.length - 1];
+          let nextExpected = null;
+          if (pending) {
+            const nTargets = Math.max(Number(pending.n_targets) || firstTargets, 1);
+            const delta = Number.isFinite(Number(pending.expected_info_gain_per_target))
+              ? Number(pending.expected_info_gain_per_target)
+              : Number(pending.expected_info_gain) / nTargets;
+            if (Number.isFinite(delta)) {
+              const nextBatch = Number(pending.batch_index || history.length + 1);
+              nextExpected = {
+                label: `B${nextBatch}`,
+                y: clamp01(lastRealized.y + delta),
+                delta,
+              };
+            }
+          }
+
           elements.eigBox.style.display = "block";
           if (elements.eigSummary) {
-            if (pending && Number.isFinite(Number(pending.expected_info_gain))) {
-              elements.eigSummary.textContent = `Next batch: ${Number(pending.expected_info_gain).toFixed(2)} bits`;
-              elements.eigSummary.style.display = "inline-block";
-            } else if (history.length) {
-              const last = history[history.length - 1];
-              elements.eigSummary.textContent = `Last realized: ${Number(last.realized_info_gain).toFixed(2)} bits`;
+            if (nextExpected) {
+              elements.eigSummary.textContent = `Next: +${fmtBits(nextExpected.delta)} bits/pair`;
               elements.eigSummary.style.display = "inline-block";
             } else {
-              elements.eigSummary.style.display = "none";
+              elements.eigSummary.textContent = `Total: ${lastRealized.y.toFixed(2)} / 1.00`;
+              elements.eigSummary.style.display = "inline-block";
             }
           }
 
-          const points = history.map((h, idx) => ({
-            batch: Number(h.batch_index || idx + 1),
-            expected: Number(h.expected_info_gain),
-            realized: Number(h.realized_info_gain),
-          }));
-          if (pending && Number.isFinite(Number(pending.expected_info_gain))) {
-            const nextIdx = Number(pending.batch_index || points.length + 1);
-            if (!points.some((p) => p.batch === nextIdx)) {
-              points.push({
-                batch: nextIdx,
-                expected: Number(pending.expected_info_gain),
-                realized: null,
-              });
-            }
-          }
-
-          const values = [];
-          points.forEach((p) => {
-            if (Number.isFinite(p.expected)) values.push(p.expected);
-            if (Number.isFinite(p.realized)) values.push(p.realized);
-          });
-          if (!values.length) {
-            elements.eigChart.innerHTML = "";
-            return;
-          }
-
-          let yMin = Math.min(0, ...values);
-          let yMax = Math.max(0.1, ...values);
-          const span = Math.max(yMax - yMin, 0.1);
-          yMin = yMin < 0 ? yMin - 0.1 * span : 0;
-          yMax = yMax + 0.12 * span;
+          const allLabels = realizedPoints.map((p) => p.label);
+          if (nextExpected) allLabels.push(nextExpected.label);
 
           const W = 680;
           const H = 148;
@@ -763,10 +815,10 @@
           const plotH = H - pad.top - pad.bottom;
 
           const xAt = (idx) => {
-            if (points.length <= 1) return pad.left + plotW / 2;
-            return pad.left + (idx / (points.length - 1)) * plotW;
+            if (allLabels.length <= 1) return pad.left + plotW / 2;
+            return pad.left + (idx / (allLabels.length - 1)) * plotW;
           };
-          const yAt = (v) => pad.top + ((yMax - v) / (yMax - yMin)) * plotH;
+          const yAt = (v) => pad.top + (1 - clamp01(v)) * plotH;
 
           const ns = "http://www.w3.org/2000/svg";
           const svgEl = (tag, attrs = {}) => {
@@ -779,12 +831,10 @@
             viewBox: `0 0 ${W} ${H}`,
             class: "eig-svg",
             role: "img",
-            "aria-label": "Expected versus realized information gain per active batch",
+            "aria-label": "Cumulative information gained per target pair",
           });
 
-          const nTicks = 3;
-          for (let t = 0; t <= nTicks; t += 1) {
-            const val = yMin + (t / nTicks) * (yMax - yMin);
+          [0, 0.25, 0.5, 0.75, 1].forEach((val) => {
             const y = yAt(val);
             svg.appendChild(
               svgEl("line", {
@@ -792,7 +842,7 @@
                 y1: y.toFixed(1),
                 x2: W - pad.right,
                 y2: y.toFixed(1),
-                stroke: Math.abs(val) < 1e-6 ? "#cfd5dc" : "#eceff3",
+                stroke: val === 0 ? "var(--border-strong)" : "var(--grid)",
                 "stroke-width": 1,
               }),
             );
@@ -800,87 +850,87 @@
               x: pad.left - 6,
               y: (y + 3).toFixed(1),
               "text-anchor": "end",
-              fill: "#5f6973",
+              fill: "var(--muted)",
               "font-family": "Arial, Helvetica, sans-serif",
               "font-size": 10,
             });
             lbl.textContent = val.toFixed(2);
             svg.appendChild(lbl);
-          }
+          });
 
-          if (yMin < 0 && yMax > 0) {
-            const y0 = yAt(0);
+          allLabels.forEach((label, idx) => {
+            const xLbl = svgEl("text", {
+              x: xAt(idx).toFixed(1),
+              y: H - 6,
+              "text-anchor": "middle",
+              fill: "var(--muted)",
+              "font-family": "Arial, Helvetica, sans-serif",
+              "font-size": 10,
+            });
+            xLbl.textContent = label;
+            svg.appendChild(xLbl);
+          });
+
+          const realizedCoords = realizedPoints.map((p, idx) => ({
+            x: xAt(idx),
+            y: yAt(p.y),
+            ...p,
+          }));
+
+          if (realizedCoords.length >= 2) {
+            const d = realizedCoords
+              .map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`)
+              .join(" ");
             svg.appendChild(
-              svgEl("line", {
-                x1: pad.left,
-                y1: y0.toFixed(1),
-                x2: W - pad.right,
-                y2: y0.toFixed(1),
-                stroke: "#cfd5dc",
-                "stroke-width": 1,
+              svgEl("path", {
+                d,
+                fill: "none",
+                stroke: "var(--accent)",
+                "stroke-width": 2,
               }),
             );
           }
 
-          const expectedCoords = [];
-          const realizedCoords = [];
-          points.forEach((p, idx) => {
-            const x = xAt(idx);
-            if (Number.isFinite(p.expected)) expectedCoords.push({ x, y: yAt(p.expected), val: p.expected, batch: p.batch });
-            if (Number.isFinite(p.realized)) realizedCoords.push({ x, y: yAt(p.realized), val: p.realized, batch: p.batch });
-
-            const xLbl = svgEl("text", {
-              x: x.toFixed(1),
-              y: H - 6,
-              "text-anchor": "middle",
-              fill: "#5f6973",
-              "font-family": "Arial, Helvetica, sans-serif",
-              "font-size": 10,
-            });
-            xLbl.textContent = `B${p.batch}`;
-            svg.appendChild(xLbl);
-          });
-
-          const addPath = (coords, attrs) => {
-            if (coords.length < 2) return;
-            const d = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
-            svg.appendChild(svgEl("path", { d, fill: "none", ...attrs }));
-          };
-
-          addPath(expectedCoords, {
-            stroke: "#5f6973",
-            "stroke-width": 1.75,
-            "stroke-dasharray": "4 3",
-          });
-          addPath(realizedCoords, {
-            stroke: "#913b48",
-            "stroke-width": 2,
-          });
-
-          expectedCoords.forEach((c) => {
+          if (nextExpected && realizedCoords.length >= 1) {
+            const from = realizedCoords[realizedCoords.length - 1];
+            const to = {
+              x: xAt(realizedCoords.length),
+              y: yAt(nextExpected.y),
+              ...nextExpected,
+            };
+            svg.appendChild(
+              svgEl("path", {
+                d: `M${from.x.toFixed(1)},${from.y.toFixed(1)} L${to.x.toFixed(1)},${to.y.toFixed(1)}`,
+                fill: "none",
+                stroke: "var(--muted)",
+                "stroke-width": 1.75,
+                "stroke-dasharray": "4 3",
+              }),
+            );
             const dot = svgEl("circle", {
-              cx: c.x.toFixed(1),
-              cy: c.y.toFixed(1),
-              r: 3.5,
-              fill: "#ffffff",
-              stroke: "#5f6973",
+              cx: to.x.toFixed(1),
+              cy: to.y.toFixed(1),
+              r: 3.6,
+              fill: "var(--surface)",
+              stroke: "var(--muted)",
               "stroke-width": 1.6,
             });
             const title = svgEl("title");
-            title.textContent = `Batch ${c.batch} expected: ${c.val.toFixed(3)} bits`;
+            title.textContent = `${to.label} expected: ${to.y.toFixed(3)} bits/pair (+${fmtBits(to.delta)})`;
             dot.appendChild(title);
             svg.appendChild(dot);
-          });
+          }
 
           realizedCoords.forEach((c) => {
             const dot = svgEl("circle", {
               cx: c.x.toFixed(1),
               cy: c.y.toFixed(1),
               r: 3.8,
-              fill: "#913b48",
+              fill: "var(--accent)",
             });
             const title = svgEl("title");
-            title.textContent = `Batch ${c.batch} realized: ${c.val.toFixed(3)} bits`;
+            const deltaText = c.delta === null ? "" : ` (${c.delta >= 0 ? "+" : ""}${fmtBits(c.delta)})`;
+            title.textContent = `${c.label} realized: ${c.y.toFixed(3)} bits/pair${deltaText}`;
             dot.appendChild(title);
             svg.appendChild(dot);
           });
@@ -1476,8 +1526,8 @@ Henry Yong,90 Queen Street,Salt Lake City,UT
             wrapper.classList.toggle("selected", finalSelected);
 
             if (checked && isAuto && !reviewed) {
-              wrapper.style.background = "rgba(139, 58, 58, 0.12)";
-              wrapper.style.borderColor = "rgba(139, 58, 58, 0.35)";
+              wrapper.style.background = "var(--accent-suggest-bg)";
+              wrapper.style.borderColor = "var(--accent-suggest-border)";
               wrapper.style.color = "var(--accent-strong)";
               wrapper.title = "Suggested. Review this pair to confirm (turns solid once viewed).";
             } else {
