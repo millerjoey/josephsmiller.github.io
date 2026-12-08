@@ -338,6 +338,54 @@
         border-color: var(--accent);
         color: #fff;
       }
+      .eig-box {
+        margin-top: 0.85rem;
+        padding: 0.7rem 0.85rem 0.55rem;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        background: #fcfcfd;
+        display: none;
+      }
+      .eig-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.4rem 1rem;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin-bottom: 0.35rem;
+      }
+      .eig-title {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .eig-legend {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.85rem;
+        flex-wrap: wrap;
+      }
+      .eig-legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+      .eig-swatch {
+        width: 14px;
+        height: 0;
+        border-top: 2px solid var(--accent);
+        display: inline-block;
+      }
+      .eig-swatch.expected {
+        border-top: 2px dashed var(--muted);
+      }
+      .eig-svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
     </style>
   </head>
   <body>
@@ -458,19 +506,31 @@
           </div>
         </details>
 
+        <div id="eigBox" class="eig-box" aria-live="polite">
+          <div class="eig-head">
+            <span class="eig-title">Information gain (bits)</span>
+            <div class="eig-legend">
+              <span class="eig-legend-item"><span class="eig-swatch expected"></span>Expected</span>
+              <span class="eig-legend-item"><span class="eig-swatch"></span>Realized</span>
+              <span id="eigSummary" class="pill" style="display: none"></span>
+            </div>
+          </div>
+          <div id="eigChart"></div>
+        </div>
+
         <div id="pairList" class="pair-list" aria-live="polite"></div>
       </section>
 
       <section class="panel" aria-label="Results">
         <h2>3. Score &amp; download</h2>
         <p class="muted small" style="margin-bottom: 0.85rem">
-          Once you've labeled a few batches, run full scoring to download probabilities for all candidate pairs
-          (<code>predictions</code>), along with thresholded <code>matches</code> (linkage) or <code>clusters</code> (dedup).
+          Run full scoring to download full-row CSVs: all scored candidate pairs, top 1-to-1 matches (linkage), or
+          clusters (dedup).
         </p>
         <div class="actions">
           <button id="runFull" class="button secondary" type="button" disabled>Run full scoring</button>
-          <a id="downloadPredictions" class="button secondary small" href="#" download style="display: none">Predictions CSV</a>
-          <a id="downloadMatches" class="button secondary small" href="#" download style="display: none">Matches CSV</a>
+          <a id="downloadPredictions" class="button secondary small" href="#" download style="display: none">All predictions CSV</a>
+          <a id="downloadMatches" class="button secondary small" href="#" download style="display: none">Top matches CSV</a>
           <a id="downloadClusters" class="button secondary small" href="#" download style="display: none">Clusters CSV</a>
         </div>
         <p id="runStatus" class="muted small" style="margin-top: 0.65rem"></p>
@@ -518,6 +578,9 @@
           runStatus: $("runStatus"),
           positivesCount: $("positivesCount"),
           negativesCount: $("negativesCount"),
+          eigBox: $("eigBox"),
+          eigSummary: $("eigSummary"),
+          eigChart: $("eigChart"),
         };
 
         // Hosted backend endpoint. Edit this constant if you move hosting.
@@ -530,6 +593,7 @@
         const uiState = {
           remaining: null,
           lastLabelSummary: "",
+          eig: { pending: null, history: [] },
         };
 
         function setApiToken(nextToken, { persist = true } = {}) {
@@ -627,6 +691,202 @@
           el.className = "muted small";
           el.textContent = message;
           elements.pairList.appendChild(el);
+        }
+
+        function renderEigChart(eigData) {
+          if (eigData && typeof eigData === "object") {
+            uiState.eig = {
+              pending: eigData.pending || null,
+              history: Array.isArray(eigData.history) ? eigData.history : [],
+            };
+          }
+          const { pending, history } = uiState.eig;
+          if (!elements.eigBox || !elements.eigChart) return;
+
+          if (!history.length && !pending) {
+            elements.eigBox.style.display = "none";
+            elements.eigChart.innerHTML = "";
+            if (elements.eigSummary) elements.eigSummary.style.display = "none";
+            return;
+          }
+
+          elements.eigBox.style.display = "block";
+          if (elements.eigSummary) {
+            if (pending && Number.isFinite(Number(pending.expected_info_gain))) {
+              elements.eigSummary.textContent = `Next batch: ${Number(pending.expected_info_gain).toFixed(2)} bits`;
+              elements.eigSummary.style.display = "inline-block";
+            } else if (history.length) {
+              const last = history[history.length - 1];
+              elements.eigSummary.textContent = `Last realized: ${Number(last.realized_info_gain).toFixed(2)} bits`;
+              elements.eigSummary.style.display = "inline-block";
+            } else {
+              elements.eigSummary.style.display = "none";
+            }
+          }
+
+          const points = history.map((h, idx) => ({
+            batch: Number(h.batch_index || idx + 1),
+            expected: Number(h.expected_info_gain),
+            realized: Number(h.realized_info_gain),
+          }));
+          if (pending && Number.isFinite(Number(pending.expected_info_gain))) {
+            const nextIdx = Number(pending.batch_index || points.length + 1);
+            if (!points.some((p) => p.batch === nextIdx)) {
+              points.push({
+                batch: nextIdx,
+                expected: Number(pending.expected_info_gain),
+                realized: null,
+              });
+            }
+          }
+
+          const values = [];
+          points.forEach((p) => {
+            if (Number.isFinite(p.expected)) values.push(p.expected);
+            if (Number.isFinite(p.realized)) values.push(p.realized);
+          });
+          if (!values.length) {
+            elements.eigChart.innerHTML = "";
+            return;
+          }
+
+          let yMin = Math.min(0, ...values);
+          let yMax = Math.max(0.1, ...values);
+          const span = Math.max(yMax - yMin, 0.1);
+          yMin = yMin < 0 ? yMin - 0.1 * span : 0;
+          yMax = yMax + 0.12 * span;
+
+          const W = 680;
+          const H = 148;
+          const pad = { top: 12, right: 16, bottom: 24, left: 42 };
+          const plotW = W - pad.left - pad.right;
+          const plotH = H - pad.top - pad.bottom;
+
+          const xAt = (idx) => {
+            if (points.length <= 1) return pad.left + plotW / 2;
+            return pad.left + (idx / (points.length - 1)) * plotW;
+          };
+          const yAt = (v) => pad.top + ((yMax - v) / (yMax - yMin)) * plotH;
+
+          const ns = "http://www.w3.org/2000/svg";
+          const svgEl = (tag, attrs = {}) => {
+            const el = document.createElementNS(ns, tag);
+            for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+            return el;
+          };
+
+          const svg = svgEl("svg", {
+            viewBox: `0 0 ${W} ${H}`,
+            class: "eig-svg",
+            role: "img",
+            "aria-label": "Expected versus realized information gain per active batch",
+          });
+
+          const nTicks = 3;
+          for (let t = 0; t <= nTicks; t += 1) {
+            const val = yMin + (t / nTicks) * (yMax - yMin);
+            const y = yAt(val);
+            svg.appendChild(
+              svgEl("line", {
+                x1: pad.left,
+                y1: y.toFixed(1),
+                x2: W - pad.right,
+                y2: y.toFixed(1),
+                stroke: Math.abs(val) < 1e-6 ? "#cfd5dc" : "#eceff3",
+                "stroke-width": 1,
+              }),
+            );
+            const lbl = svgEl("text", {
+              x: pad.left - 6,
+              y: (y + 3).toFixed(1),
+              "text-anchor": "end",
+              fill: "#5f6973",
+              "font-family": "Arial, Helvetica, sans-serif",
+              "font-size": 10,
+            });
+            lbl.textContent = val.toFixed(2);
+            svg.appendChild(lbl);
+          }
+
+          if (yMin < 0 && yMax > 0) {
+            const y0 = yAt(0);
+            svg.appendChild(
+              svgEl("line", {
+                x1: pad.left,
+                y1: y0.toFixed(1),
+                x2: W - pad.right,
+                y2: y0.toFixed(1),
+                stroke: "#cfd5dc",
+                "stroke-width": 1,
+              }),
+            );
+          }
+
+          const expectedCoords = [];
+          const realizedCoords = [];
+          points.forEach((p, idx) => {
+            const x = xAt(idx);
+            if (Number.isFinite(p.expected)) expectedCoords.push({ x, y: yAt(p.expected), val: p.expected, batch: p.batch });
+            if (Number.isFinite(p.realized)) realizedCoords.push({ x, y: yAt(p.realized), val: p.realized, batch: p.batch });
+
+            const xLbl = svgEl("text", {
+              x: x.toFixed(1),
+              y: H - 6,
+              "text-anchor": "middle",
+              fill: "#5f6973",
+              "font-family": "Arial, Helvetica, sans-serif",
+              "font-size": 10,
+            });
+            xLbl.textContent = `B${p.batch}`;
+            svg.appendChild(xLbl);
+          });
+
+          const addPath = (coords, attrs) => {
+            if (coords.length < 2) return;
+            const d = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+            svg.appendChild(svgEl("path", { d, fill: "none", ...attrs }));
+          };
+
+          addPath(expectedCoords, {
+            stroke: "#5f6973",
+            "stroke-width": 1.75,
+            "stroke-dasharray": "4 3",
+          });
+          addPath(realizedCoords, {
+            stroke: "#913b48",
+            "stroke-width": 2,
+          });
+
+          expectedCoords.forEach((c) => {
+            const dot = svgEl("circle", {
+              cx: c.x.toFixed(1),
+              cy: c.y.toFixed(1),
+              r: 3.5,
+              fill: "#ffffff",
+              stroke: "#5f6973",
+              "stroke-width": 1.6,
+            });
+            const title = svgEl("title");
+            title.textContent = `Batch ${c.batch} expected: ${c.val.toFixed(3)} bits`;
+            dot.appendChild(title);
+            svg.appendChild(dot);
+          });
+
+          realizedCoords.forEach((c) => {
+            const dot = svgEl("circle", {
+              cx: c.x.toFixed(1),
+              cy: c.y.toFixed(1),
+              r: 3.8,
+              fill: "#913b48",
+            });
+            const title = svgEl("title");
+            title.textContent = `Batch ${c.batch} realized: ${c.val.toFixed(3)} bits`;
+            dot.appendChild(title);
+            svg.appendChild(dot);
+          });
+
+          elements.eigChart.innerHTML = "";
+          elements.eigChart.appendChild(svg);
         }
 
         function setUploadStatus(message, state = "") {
@@ -1451,6 +1711,7 @@ Henry Yong,90 Queen Street,Salt Lake City,UT
             api(`/api/job/${encodeURIComponent(jobId)}/next?batch=${batchSize}`),
           );
           updateModelMetrics(data);
+          renderEigChart(data?.eig);
           uiState.remaining = Number.isFinite(data?.remaining) ? data.remaining : null;
           const items = chooseBatchItems(data?.batch, batchSize);
           renderBatch(items);
@@ -1507,6 +1768,7 @@ Henry Yong,90 Queen Street,Salt Lake City,UT
           uiState.lastLabelSummary = `Labeled: ${count} (${positives} match, ${negatives} no-match).`;
           if (elements.positivesCount) elements.positivesCount.textContent = String(positives);
           if (elements.negativesCount) elements.negativesCount.textContent = String(negatives);
+          renderEigChart(data?.eig);
           elements.runFull.disabled = false;
           elements.runStatus.textContent = "";
           await loadBatch();
@@ -1523,7 +1785,11 @@ Henry Yong,90 Queen Street,Salt Lake City,UT
               method: "POST",
             });
             updateDownloads(data?.artifacts || []);
-            elements.runStatus.textContent = "Done. Downloads ready.";
+            const parts = [];
+            if (Number.isFinite(Number(data?.n_matches))) parts.push(`${data.n_matches} top matches`);
+            if (Number.isFinite(Number(data?.n_multi_clusters))) parts.push(`${data.n_multi_clusters} duplicate clusters`);
+            if (Number.isFinite(Number(data?.n_predictions))) parts.push(`${data.n_predictions} pairs scored`);
+            elements.runStatus.textContent = parts.length ? `Done. ${parts.join(" · ")}.` : "Done. Downloads ready.";
           } finally {
             elements.runFull.disabled = false;
           }
@@ -1553,6 +1819,7 @@ Henry Yong,90 Queen Street,Salt Lake City,UT
           elements.labelStatus.textContent = "";
           uiState.remaining = null;
           uiState.lastLabelSummary = "";
+          renderEigChart({ pending: null, history: [] });
           lastScoreKind = null;
           if (elements.scoreMode) elements.scoreMode.textContent = "--";
           if (elements.poolRemaining) elements.poolRemaining.textContent = "--";
