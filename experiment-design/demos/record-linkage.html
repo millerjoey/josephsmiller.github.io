@@ -457,7 +457,7 @@
             <select id="sampleDataset">
               <option value="fodors_zagats">Fodors-Zagats restaurants (two CSVs)</option>
               <option value="abt_buy">Abt-Buy products (two CSVs)</option>
-              <option value="dedup">Public companies (dedup, one CSV)</option>
+              <option value="cora">Cora citations (dedup, one CSV)</option>
             </select>
           </label>
           <button id="sampleUse" class="button" type="button">Load sample</button>
@@ -1044,40 +1044,9 @@
             leftUrl: "data/abt_buy_left.csv",
             rightUrl: "data/abt_buy_right.csv",
           },
-          dedup: {
-            leftName: "public_companies_dedup.csv",
-            leftCsv: `id,name,city,state,sector
-101,International Business Machines Corp.,Armonk,NY,Technology
-102,JPMorgan Chase & Co.,New York,NY,Financials
-103,Costco Wholesale Corporation,Issaquah,WA,Retail
-104,Alphabet Inc.,Mountain View,CA,Technology
-105,The Boeing Company,Arlington,VA,Aerospace
-106,Procter & Gamble Co.,Cincinnati,OH,Consumer Goods
-107,General Motors Company,Detroit,MI,Automotive
-108,Berkshire Hathaway Inc.,Omaha,NE,Financials
-109,Eli Lilly and Company,Indianapolis,IN,Healthcare
-110,NVIDIA Corporation,Santa Clara,CA,Technology
-111,ibm,Armonk,New York,Tech
-112,Morgan Stanley,New York City,NY,Financials
-113,Walmart Inc.,Bentonville,AR,Retail
-114,BOEING CO.,Arlington,Virginia,Aerospace & Defense
-115,Google LLC,Mountain View,Calif.,Information Technology
-116,Johnson & Johnson,New Brunswick,NJ,Healthcare
-117,Bank of America Corporation,Charlotte,NC,Financials
-118,costco wholesale,Issaquah,Wash.,Retail
-119,General Electric Company,Boston,MA,Industrials
-120,j.p. morgan chase and co,NYC,NY,Financial Services
-121,Target Corporation,Minneapolis,MN,Retail
-122,P&G,Cincinnati,Ohio,Consumer Staples
-123,ALPHABET INC,Mtn View,CA,Tech
-124,Exxon Mobil Corporation,Spring,TX,Energy
-125,Intl. Business Machines,Armonk,NY,
-126,Walt Disney Company,Burbank,CA,Media
-127,BofA Corp,Charlotte,N.C.,Financial Services
-128,Chevron Corporation,San Ramon,CA,Energy
-129,The Home Depot Inc.,Atlanta,GA,Retail
-130,Pfizer Inc.,New York,NY,Healthcare
-`,
+          cora: {
+            leftName: "cora_dedup.csv",
+            leftUrl: "data/cora_dedup.csv",
             rightName: null,
             rightCsv: null,
           },
