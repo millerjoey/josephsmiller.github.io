@@ -527,7 +527,7 @@
         </div>
 
         <div class="status-line">
-          <span>Score: <strong id="scoreMode">--</strong></span>
+          <span>Phase: <strong id="scoreMode">--</strong></span>
           <span>Pool remaining: <strong id="poolRemaining">--</strong></span>
           <span>Labeled: <strong id="positivesCount">0</strong> match, <strong id="negativesCount">0</strong> no-match</span>
         </div>
@@ -551,7 +551,7 @@
 
         <div id="eigBox" class="eig-box" aria-live="polite">
           <div class="eig-head">
-            <span class="eig-title">Total info gained (bits/pair)</span>
+            <span class="eig-title">Avg uncertainty (bits/pair)</span>
             <div class="eig-legend">
               <span class="eig-legend-item"><span class="eig-swatch"></span>Realized</span>
               <span class="eig-legend-item"><span class="eig-swatch expected"></span>Expected next</span>
@@ -758,18 +758,17 @@
           const first = history[0] || pending;
           const firstTargets = Math.max(Number(first?.n_targets) || 1, 1);
           const initEntropyPerTarget = Number(first?.marginal_entropy_before) / firstTargets;
-          const initY = Number.isFinite(initEntropyPerTarget) ? clamp01(1 - initEntropyPerTarget) : 0;
+          const initY = Number.isFinite(initEntropyPerTarget) ? clamp01(initEntropyPerTarget) : 1;
 
           const realizedPoints = [{ label: "Init", y: initY, delta: null }];
           history.forEach((h, idx) => {
             const nTargets = Math.max(Number(h.n_targets) || firstTargets, 1);
             const hAfter = Number(h.marginal_entropy_after);
-            const y = Number.isFinite(hAfter)
-              ? clamp01(1 - hAfter / nTargets)
-              : realizedPoints[realizedPoints.length - 1].y;
+            const prevY = realizedPoints[realizedPoints.length - 1].y;
+            const y = Number.isFinite(hAfter) ? clamp01(hAfter / nTargets) : prevY;
             const delta = Number.isFinite(Number(h.realized_info_gain_per_target))
-              ? Number(h.realized_info_gain_per_target)
-              : Number(h.realized_info_gain) / nTargets;
+              ? -Number(h.realized_info_gain_per_target)
+              : y - prevY;
             realizedPoints.push({
               label: `B${Number(h.batch_index || idx + 1)}`,
               y,
@@ -781,15 +780,15 @@
           let nextExpected = null;
           if (pending) {
             const nTargets = Math.max(Number(pending.n_targets) || firstTargets, 1);
-            const delta = Number.isFinite(Number(pending.expected_info_gain_per_target))
+            const gain = Number.isFinite(Number(pending.expected_info_gain_per_target))
               ? Number(pending.expected_info_gain_per_target)
               : Number(pending.expected_info_gain) / nTargets;
-            if (Number.isFinite(delta)) {
+            if (Number.isFinite(gain)) {
               const nextBatch = Number(pending.batch_index || history.length + 1);
               nextExpected = {
                 label: `B${nextBatch}`,
-                y: clamp01(lastRealized.y + delta),
-                delta,
+                y: clamp01(lastRealized.y - gain),
+                gain,
               };
             }
           }
@@ -797,16 +796,20 @@
           elements.eigBox.style.display = "block";
           if (elements.eigSummary) {
             if (nextExpected) {
-              elements.eigSummary.textContent = `Next: +${fmtBits(nextExpected.delta)} bits/pair`;
+              elements.eigSummary.textContent = `Next: −${fmtBits(nextExpected.gain)} bits/pair`;
               elements.eigSummary.style.display = "inline-block";
             } else {
-              elements.eigSummary.textContent = `Total: ${lastRealized.y.toFixed(2)} / 1.00`;
+              elements.eigSummary.textContent = `Avg: ${lastRealized.y.toFixed(2)} bits/pair`;
               elements.eigSummary.style.display = "inline-block";
             }
           }
 
           const allLabels = realizedPoints.map((p) => p.label);
           if (nextExpected) allLabels.push(nextExpected.label);
+
+          const allYs = realizedPoints.map((p) => p.y);
+          if (nextExpected) allYs.push(nextExpected.y);
+          const yMax = Math.min(1, Math.max(0.25, Math.ceil(Math.max(...allYs, 0.01) * 4) / 4));
 
           const W = 680;
           const H = 148;
@@ -818,7 +821,7 @@
             if (allLabels.length <= 1) return pad.left + plotW / 2;
             return pad.left + (idx / (allLabels.length - 1)) * plotW;
           };
-          const yAt = (v) => pad.top + (1 - clamp01(v)) * plotH;
+          const yAt = (v) => pad.top + (1 - clamp01(v) / yMax) * plotH;
 
           const ns = "http://www.w3.org/2000/svg";
           const svgEl = (tag, attrs = {}) => {
@@ -831,10 +834,10 @@
             viewBox: `0 0 ${W} ${H}`,
             class: "eig-svg",
             role: "img",
-            "aria-label": "Cumulative information gained per target pair",
+            "aria-label": "Average uncertainty per target pair",
           });
 
-          [0, 0.25, 0.5, 0.75, 1].forEach((val) => {
+          [0, 0.25 * yMax, 0.5 * yMax, 0.75 * yMax, yMax].forEach((val) => {
             const y = yAt(val);
             svg.appendChild(
               svgEl("line", {
@@ -872,9 +875,9 @@
           });
 
           const realizedCoords = realizedPoints.map((p, idx) => ({
+            ...p,
             x: xAt(idx),
             y: yAt(p.y),
-            ...p,
           }));
 
           if (realizedCoords.length >= 2) {
@@ -894,9 +897,9 @@
           if (nextExpected && realizedCoords.length >= 1) {
             const from = realizedCoords[realizedCoords.length - 1];
             const to = {
+              ...nextExpected,
               x: xAt(realizedCoords.length),
               y: yAt(nextExpected.y),
-              ...nextExpected,
             };
             svg.appendChild(
               svgEl("path", {
@@ -916,12 +919,12 @@
               "stroke-width": 1.6,
             });
             const title = svgEl("title");
-            title.textContent = `${to.label} expected: ${to.y.toFixed(3)} bits/pair (+${fmtBits(to.delta)})`;
+            title.textContent = `${to.label} expected: ${nextExpected.y.toFixed(3)} bits/pair (−${fmtBits(to.gain)})`;
             dot.appendChild(title);
             svg.appendChild(dot);
           }
 
-          realizedCoords.forEach((c) => {
+          realizedCoords.forEach((c, idx) => {
             const dot = svgEl("circle", {
               cx: c.x.toFixed(1),
               cy: c.y.toFixed(1),
@@ -929,8 +932,9 @@
               fill: "var(--accent)",
             });
             const title = svgEl("title");
+            const val = realizedPoints[idx].y;
             const deltaText = c.delta === null ? "" : ` (${c.delta >= 0 ? "+" : ""}${fmtBits(c.delta)})`;
-            title.textContent = `${c.label} realized: ${c.y.toFixed(3)} bits/pair${deltaText}`;
+            title.textContent = `${c.label} realized: ${val.toFixed(3)} bits/pair${deltaText}`;
             dot.appendChild(title);
             svg.appendChild(dot);
           });
@@ -949,7 +953,7 @@
           const parts = [];
           if (uiState.lastLabelSummary) parts.push(uiState.lastLabelSummary);
           if (lastScoreKind === "sim")
-            parts.push("Showing initial string similarity; label a few pairs to fit the model.");
+            parts.push("Label a few pairs to fit the model.");
           if (lastScoreKind === "prob")
             parts.push("Showing match probabilities from the updated model.");
           elements.labelStatus.textContent = parts.join(" ");
@@ -1576,7 +1580,9 @@ Henry Yong,90 Queen Street,Salt Lake City,UT
 
           const autoThresh = normalizeAutoThresh(elements.autoThresh.value || "0.9");
           lastScoreKind = batch.some((it) => it && it.is_probability) ? "prob" : "sim";
-          if (elements.scoreMode) elements.scoreMode.textContent = lastScoreKind;
+          if (elements.scoreMode) {
+            elements.scoreMode.textContent = lastScoreKind === "prob" ? "active" : "initial";
+          }
 
           const fragment = document.createDocumentFragment();
           batch.forEach((item, index) => {
@@ -1616,22 +1622,24 @@ Henry Yong,90 Queen Street,Salt Lake City,UT
 
             const score = document.createElement("div");
             score.className = "pair-score";
-            const pill = document.createElement("span");
-            pill.className = "pill";
-            pill.textContent = kind;
-            const scoreValue = document.createElement("span");
-            scoreValue.className = "score";
-            scoreValue.textContent = percent;
-            score.append(pill);
-            const chip = confidenceChip(item, autoThresh);
-            if (chip) {
-              const chipEl = document.createElement("span");
-              chipEl.className = "pill";
-              chipEl.textContent = chip.text;
-              chipEl.title = chip.title;
-              score.appendChild(chipEl);
+            if (item.is_probability) {
+              const pill = document.createElement("span");
+              pill.className = "pill";
+              pill.textContent = kind;
+              const scoreValue = document.createElement("span");
+              scoreValue.className = "score";
+              scoreValue.textContent = percent;
+              score.append(pill);
+              const chip = confidenceChip(item, autoThresh);
+              if (chip) {
+                const chipEl = document.createElement("span");
+                chipEl.className = "pill";
+                chipEl.textContent = chip.text;
+                chipEl.title = chip.title;
+                score.appendChild(chipEl);
+              }
+              score.appendChild(scoreValue);
             }
-            score.appendChild(scoreValue);
 
             top.append(names, score);
 
@@ -1771,17 +1779,7 @@ Henry Yong,90 Queen Street,Salt Lake City,UT
 
         function chooseBatchItems(items, batchSize) {
           const list = Array.isArray(items) ? items.slice() : [];
-          if (list.length <= batchSize) return list;
-          if (list.some((item) => item?.is_probability)) return list.slice(0, batchSize);
-
-          return list
-            .map((item, index) => {
-              const score = Number(item?.similarity);
-              return { item, index, score: Number.isFinite(score) ? score : -Infinity };
-            })
-            .sort((a, b) => b.score - a.score || a.index - b.index)
-            .slice(0, batchSize)
-            .map(({ item }) => item);
+          return list.length <= batchSize ? list : list.slice(0, batchSize);
         }
 
         async function submitLabels() {
