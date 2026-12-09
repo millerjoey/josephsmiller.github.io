@@ -741,8 +741,90 @@
           Without the correction, BOED on Amazon–Google log loss (0.2403) is even worse than random sampling at 0.2341; adding the correction lowers it to 0.2262 (paired improvement $-0.014 \pm 0.006$ bits, $t = -2.38$) while also cutting DBLP–ACM fixed-budget loss from 0.0196 to 0.0169. Any upticks in BOED loss across the table are nonsignificant and within one paired standard error.
         </p>
 
+        <h3>Comparison against the Dedupe python library</h3>
         <p>
-          I have a <a href="demos/record-linkage.html">record-linkage demo</a> that runs this label-selection loop on your own CSV files, using the corrected model and fast batch selection described above.
+          To test how the general-purpose corrected BOED engine stacks up against a domain-specialized record-linkage library, I compared it head-to-head against the <a href="https://github.com/dedupeio/dedupe">Python dedupe</a> package on three public benchmarks: <strong>Fodors–Zagats</strong> (restaurant linkage, 110/110 true matches in pool), <strong>Abt–Buy</strong> (noisy product linkage, 557/1,028 true matches in pool), and <strong>Cora</strong> (single-file citation deduplication, 640/695 true duplicates in pool). Both methods are evaluated on the exact same 5,000-pair candidate pool. Because dedupe is not deterministic across runs, its numbers are 5-run averages &plusmn; standard deviations; BOED is deterministic.
+        </p>
+        <p>
+          Unlike dedupe, which is built specifically for record linkage, learns blocking predicates, and queries one pair at a time (batch of 1), my approach uses the same general-purpose Bayesian design engine that applies to regression, categorical, or hierarchical models, can target any utility computable from the posterior distribution, and selects batches of pairs (below, batch of 3: 3&times; fewer interactive rounds, ~1.5&thinsp;s total compute for 12 batches). Because dedupe is not Bayesian, it re-tunes L2 regularization via cross-validation on active-selected labels so its calibration can jump around mid-campaign (F1 score at 0.8 sometimes is 0 on Cora and Abt–Buy, see the large SEs), whereas BOED improves monotonically and achieves much stronger log loss and F1 score at 0.8 across all three datasets by 54 labels.
+        </p>
+        <div class="table-wrap figure-wide">
+          <table class="score-table compact">
+            <thead>
+              <tr>
+                <th>Dataset &amp; method</th>
+                <th class="num">Labels</th>
+                <th class="num group">Average precision &uarr;</th>
+                <th class="num">F1 score at 0.8 &uarr;</th>
+                <th class="num">Log loss &darr;</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" colspan="5">Fodors–Zagats (two-table restaurant linkage, 110/110 matches in pool)</th></tr>
+              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">24</td><td class="num group">0.9968 &plusmn; 0.0023</td><td class="num">0.8229 &plusmn; 0.2371</td><td class="num">0.1216 &plusmn; 0.1600</td></tr>
+              <tr><td>BOED (batch of 3)</td><td class="num">24</td><td class="num group"><strong>0.9970</strong></td><td class="num"><strong>0.8542</strong></td><td class="num"><strong>0.0288</strong></td></tr>
+              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">36</td><td class="num group"><strong>0.9985 &plusmn; 0.0003</strong></td><td class="num"><strong>0.9253 &plusmn; 0.0827</strong></td><td class="num">0.0471 &plusmn; 0.0849</td></tr>
+              <tr><td>BOED (batch of 3)</td><td class="num">36</td><td class="num group">0.9970</td><td class="num">0.8660</td><td class="num"><strong>0.0175</strong></td></tr>
+              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">54</td><td class="num group"><strong>0.9984 &plusmn; 0.0004</strong></td><td class="num">0.9078 &plusmn; 0.0346</td><td class="num">0.0919 &plusmn; 0.0503</td></tr>
+              <tr><td>BOED (batch of 3)</td><td class="num">54</td><td class="num group">0.9966</td><td class="num"><strong>0.9479</strong></td><td class="num"><strong>0.0123</strong></td></tr>
+
+              <tr><th scope="row" colspan="5">Abt–Buy (noisy product linkage, 557/1,028 matches in pool)</th></tr>
+              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">24</td><td class="num group">0.3118 &plusmn; 0.1307</td><td class="num">0.0139 &plusmn; 0.0256</td><td class="num">0.3732 &plusmn; 0.0519</td></tr>
+              <tr><td>BOED (batch of 3)</td><td class="num">24</td><td class="num group"><strong>0.4612</strong></td><td class="num"><strong>0.0490</strong></td><td class="num"><strong>0.2692</strong></td></tr>
+              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">36</td><td class="num group">0.4273 &plusmn; 0.0201</td><td class="num">0.0359 &plusmn; 0.0370</td><td class="num">0.3051 &plusmn; 0.0393</td></tr>
+              <tr><td>BOED (batch of 3)</td><td class="num">36</td><td class="num group"><strong>0.4927</strong></td><td class="num"><strong>0.0725</strong></td><td class="num"><strong>0.2596</strong></td></tr>
+              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">54</td><td class="num group">0.4199 &plusmn; 0.0332</td><td class="num">0.0050 &plusmn; 0.0078</td><td class="num">0.3369 &plusmn; 0.0642</td></tr>
+              <tr><td>BOED (batch of 3)</td><td class="num">54</td><td class="num group"><strong>0.4790</strong></td><td class="num"><strong>0.1227</strong></td><td class="num"><strong>0.2514</strong></td></tr>
+
+              <tr><th scope="row" colspan="5">Cora (single-file citation deduplication, 640/695 duplicates in pool)</th></tr>
+              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">24</td><td class="num group">0.8342 &plusmn; 0.0890</td><td class="num">0.2844 &plusmn; 0.3906</td><td class="num">0.2762 &plusmn; 0.1286</td></tr>
+              <tr><td>BOED (batch of 3)</td><td class="num">24</td><td class="num group"><strong>0.8831</strong></td><td class="num"><strong>0.3752</strong></td><td class="num"><strong>0.1455</strong></td></tr>
+              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">36</td><td class="num group">0.8351 &plusmn; 0.0520</td><td class="num">0.2578 &plusmn; 0.3494</td><td class="num">0.2278 &plusmn; 0.0922</td></tr>
+              <tr><td>BOED (batch of 3)</td><td class="num">36</td><td class="num group"><strong>0.8901</strong></td><td class="num"><strong>0.6279</strong></td><td class="num"><strong>0.1297</strong></td></tr>
+              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">54</td><td class="num group">0.8826 &plusmn; 0.0271</td><td class="num">0.4277 &plusmn; 0.3311</td><td class="num">0.1877 &plusmn; 0.0888</td></tr>
+              <tr><td>BOED (batch of 3)</td><td class="num">54</td><td class="num group"><strong>0.9120</strong></td><td class="num"><strong>0.6520</strong></td><td class="num"><strong>0.1192</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Targeting subgroup log-loss</h3>
+        <p>
+          Since we use BOED, targeting a specific subgroup requires only setting the evaluation target set, something that a heuristic method like dedupe has no way to express. Below, BOED is optimizing EPIG on subgroups whereas dedupe is run normally; both are evaluated on log loss and subgroup average precision. The groups: incomplete Cora citations with a missing <code>venue</code> (390 pairs), high-value Abt–Buy products with <code>price</code> $> \$200$ (469 pairs), and New York restaurants in Fodors–Zagats (2,421 pairs). On all three datasets, subgroup-targeted BOED achieves better log loss after 12 labels than dedupe gets on average with 54, a >4x improvement in data efficiency.
+        </p>
+        <div class="table-wrap figure-wide">
+          <table class="score-table compact">
+            <thead>
+              <tr>
+                <th>Dataset &amp; subgroup</th>
+                <th class="num">Labels</th>
+                <th class="num group">dedupe (batch of 1, 5 runs)<br />Subgroup log loss &darr; / Subgroup average precision &uarr;</th>
+                <th class="num">BOED subgroup-targeted (batch of 3)<br />Subgroup log loss &darr; / Subgroup average precision &uarr;</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" colspan="4">Cora &mdash; missing <code>venue</code> (390 pairs, 84 duplicates)</th></tr>
+              <tr><td>Cora (missing venue)</td><td class="num">12</td><td class="num group">0.4187 &plusmn; 0.1326 / 0.8366</td><td class="num"><strong>0.2255</strong> / <strong>0.8456</strong></td></tr>
+              <tr><td>Cora (missing venue)</td><td class="num">24</td><td class="num group">0.2657 &plusmn; 0.1150 / 0.8499</td><td class="num"><strong>0.1936</strong> / <strong>0.8977</strong></td></tr>
+              <tr><td>Cora (missing venue)</td><td class="num">36</td><td class="num group">0.3951 &plusmn; 0.2523 / 0.8351</td><td class="num"><strong>0.2080</strong> / <strong>0.8650</strong></td></tr>
+              <tr><td>Cora (missing venue)</td><td class="num">54</td><td class="num group">0.3099 &plusmn; 0.1957 / 0.8425</td><td class="num"><strong>0.1692</strong> / <strong>0.9201</strong></td></tr>
+
+              <tr><th scope="row" colspan="4">Abt–Buy &mdash; high-value <code>price &ge; $200</code> (469 pairs, 112 matches)</th></tr>
+              <tr><td>Abt–Buy (price &ge; $200)</td><td class="num">12</td><td class="num group">0.7158 &plusmn; 0.2172 / 0.4561</td><td class="num"><strong>0.4929</strong> / <strong>0.5852</strong></td></tr>
+              <tr><td>Abt–Buy (price &ge; $200)</td><td class="num">24</td><td class="num group">0.5497 &plusmn; 0.0298 / 0.4551</td><td class="num"><strong>0.4890</strong> / <strong>0.5865</strong></td></tr>
+              <tr><td>Abt–Buy (price &ge; $200)</td><td class="num">36</td><td class="num group">0.5701 &plusmn; 0.1281 / 0.4358</td><td class="num"><strong>0.4841</strong> / <strong>0.5191</strong></td></tr>
+              <tr><td>Abt–Buy (price &ge; $200)</td><td class="num">54</td><td class="num group">0.5043 &plusmn; 0.0339 / 0.4945</td><td class="num"><strong>0.4746</strong> / <strong>0.5375</strong></td></tr>
+
+              <tr><th scope="row" colspan="4">Fodors–Zagats &mdash; New York restaurants (2,421 pairs, 42 matches)</th></tr>
+              <tr><td>Fodors–Zagats (New York)</td><td class="num">12</td><td class="num group">0.1780 &plusmn; 0.2214 / 0.9971</td><td class="num"><strong>0.0674</strong> / <strong>0.9989</strong></td></tr>
+              <tr><td>Fodors–Zagats (New York)</td><td class="num">24</td><td class="num group">0.0517 &plusmn; 0.0998 / <strong>0.9999</strong></td><td class="num"><strong>0.0310</strong> / 0.9983</td></tr>
+              <tr><td>Fodors–Zagats (New York)</td><td class="num">36</td><td class="num group">0.1020 &plusmn; 0.0819 / <strong>0.9998</strong></td><td class="num"><strong>0.0167</strong> / 0.9989</td></tr>
+              <tr><td>Fodors–Zagats (New York)</td><td class="num">54</td><td class="num group">0.0713 &plusmn; 0.0612 / <strong>1.0000</strong></td><td class="num"><strong>0.0112</strong> / 0.9989</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Try it yourself in the <a href="demos/record-linkage.html">record-linkage demo</a>—it comes preloaded with these three public datasets (Fodors–Zagats, Abt–Buy, and Cora) and also runs on your own CSV files using the corrected model and batch selection described above.
         </p>
       </section>
 
