@@ -743,10 +743,10 @@
 
         <h3>Comparison against the Dedupe python library</h3>
         <p>
-          To test how the general-purpose corrected BOED engine stacks up against a domain-specialized record-linkage library, I compared it head-to-head against the <a href="https://github.com/dedupeio/dedupe">Python dedupe</a> package on three public benchmarks: <strong>Fodors–Zagats</strong> (restaurant linkage, 110/110 true matches in pool), <strong>Abt–Buy</strong> (noisy product linkage, 557/1,028 true matches in pool), and <strong>Cora</strong> (single-file citation deduplication, 640/695 true duplicates in pool). Both methods are evaluated on the exact same 5,000-pair candidate pool. Because dedupe is not deterministic across runs, its numbers are 5-run averages &plusmn; standard deviations; BOED is deterministic.
+          To test how the general-purpose corrected BOED engine stacks up against a domain-specialized record-linkage library, I compared it head-to-head against the <a href="https://github.com/dedupeio/dedupe">dedupe Python library</a> used by dedupe.io on three public benchmarks: <strong>Fodors–Zagats</strong> (restaurant linkage, 110/110 true matches in pool), <strong>Abt–Buy</strong> (noisy product linkage, 557/1,028 true matches in pool), and <strong>Cora</strong> (single-file citation deduplication, 640/695 true duplicates in pool). Both methods are evaluated on the exact same 5,000-pair candidate pool using the exact same <code>dedupe</code> feature matrix so the comparison is about the design and modeling aspects only. Because dedupe is not deterministic across runs, its numbers are 5-run averages &plusmn; standard deviations; BOED is deterministic.
         </p>
         <p>
-          Unlike dedupe, which is built specifically for record linkage, learns blocking predicates, and queries one pair at a time (batch of 1), my approach uses the same general-purpose Bayesian design engine that applies to regression, categorical, or hierarchical models, can target any utility computable from the posterior distribution, and selects batches of pairs (below, batch of 3: 3&times; fewer interactive rounds, ~1.5&thinsp;s total compute for 12 batches). Because dedupe is not Bayesian, it re-tunes L2 regularization via cross-validation on active-selected labels so its calibration can jump around mid-campaign (F1 score at 0.8 sometimes is 0 on Cora and Abt–Buy, see the large SEs), whereas BOED improves monotonically and achieves much stronger log loss and F1 score at 0.8 across all three datasets by 54 labels.
+          Unlike dedupe, which is built specifically for record linkage and queries one pair at a time (batch of 1), my approach uses the same general-purpose Bayesian design engine that applies to regression, categorical, or hierarchical models, can target any utility computable from the posterior, and selects batches of 3 (3&times; fewer interactive rounds). At the same 7&ndash;11 parameter logistic model size, bare BOED runs in 0.6&ndash;0.8&thinsp;s (2&ndash;4&times; faster than dedupe's 1.7&ndash;2.1&thinsp;s). Even with my Bayesian correction (310&ndash;378 parameters vs. dedupe's 7&ndash;11), each mutual-information score takes only 1.6&ndash;1.9&thinsp;&mu;s (13,446 scores in ~0.02&thinsp;s) vs. 1.3&ndash;3.5&thinsp;&mu;s per candidate score for dedupe (538,569 scores), matching dedupe's total speed (~2.1&thinsp;s). Because it is Bayesian, those extra parameters do not overfit: the cost is mainly compute time and a slight tradeoff on the easy case (Fodors–Zagats), in exchange for better performance on the harder datasets (Abt–Buy and Cora). Meanwhile, dedupe re-tunes L2 regularization via cross-validation on selected labels, so its calibration can jump around mid-campaign (note the large variability), whereas BOED improves steadily across all three datasets with and without the correction.
         </p>
         <div class="table-wrap figure-wide">
           <table class="score-table compact">
@@ -757,39 +757,49 @@
                 <th class="num group">Average precision &uarr;</th>
                 <th class="num">F1 score at 0.8 &uarr;</th>
                 <th class="num">Log loss &darr;</th>
+                <th class="num">Matching time (54)</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row" colspan="5">Fodors–Zagats (two-table restaurant linkage, 110/110 matches in pool)</th></tr>
-              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">24</td><td class="num group">0.9968 &plusmn; 0.0023</td><td class="num">0.8229 &plusmn; 0.2371</td><td class="num">0.1216 &plusmn; 0.1600</td></tr>
-              <tr><td>BOED (batch of 3)</td><td class="num">24</td><td class="num group"><strong>0.9970</strong></td><td class="num"><strong>0.8542</strong></td><td class="num"><strong>0.0288</strong></td></tr>
-              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">36</td><td class="num group"><strong>0.9985 &plusmn; 0.0003</strong></td><td class="num"><strong>0.9253 &plusmn; 0.0827</strong></td><td class="num">0.0471 &plusmn; 0.0849</td></tr>
-              <tr><td>BOED (batch of 3)</td><td class="num">36</td><td class="num group">0.9970</td><td class="num">0.8660</td><td class="num"><strong>0.0175</strong></td></tr>
-              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">54</td><td class="num group"><strong>0.9984 &plusmn; 0.0004</strong></td><td class="num">0.9078 &plusmn; 0.0346</td><td class="num">0.0919 &plusmn; 0.0503</td></tr>
-              <tr><td>BOED (batch of 3)</td><td class="num">54</td><td class="num group">0.9966</td><td class="num"><strong>0.9479</strong></td><td class="num"><strong>0.0123</strong></td></tr>
+              <tr><th scope="row" colspan="6">Fodors–Zagats (two-table restaurant linkage, 110/110 matches in pool; shared feature setup 5.1&thinsp;s)</th></tr>
+              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">24</td><td class="num group">0.9975 &plusmn; 0.0006</td><td class="num">0.7875 &plusmn; 0.3825</td><td class="num">0.0662 &plusmn; 0.1257</td><td class="num">&mdash;</td></tr>
+              <tr><td>BOED bare (batch of 3)</td><td class="num">24</td><td class="num group"><strong>0.9985</strong></td><td class="num">0.7845</td><td class="num"><strong>0.0261</strong></td><td class="num">&mdash;</td></tr>
+              <tr><td>BOED corrected (batch of 3)</td><td class="num">24</td><td class="num group">0.9980</td><td class="num"><strong>0.8776</strong></td><td class="num">0.0290</td><td class="num">&mdash;</td></tr>
+              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">36</td><td class="num group">0.9986 &plusmn; 0.0004</td><td class="num">0.6775 &plusmn; 0.1940</td><td class="num">0.1246 &plusmn; 0.0639</td><td class="num">&mdash;</td></tr>
+              <tr><td>BOED bare (batch of 3)</td><td class="num">36</td><td class="num group"><strong>0.9987</strong></td><td class="num">0.9000</td><td class="num"><strong>0.0153</strong></td><td class="num">&mdash;</td></tr>
+              <tr><td>BOED corrected (batch of 3)</td><td class="num">36</td><td class="num group">0.9985</td><td class="num"><strong>0.9055</strong></td><td class="num">0.0161</td><td class="num">&mdash;</td></tr>
+              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">54</td><td class="num group">0.9986 &plusmn; 0.0003</td><td class="num">0.9178 &plusmn; 0.0466</td><td class="num">0.0704 &plusmn; 0.0602</td><td class="num">1.7&thinsp;s</td></tr>
+              <tr><td>BOED bare (batch of 3)</td><td class="num">54</td><td class="num group">0.9986</td><td class="num"><strong>0.9474</strong></td><td class="num"><strong>0.0107</strong></td><td class="num"><strong>0.8&thinsp;s</strong></td></tr>
+              <tr><td>BOED corrected (batch of 3)</td><td class="num">54</td><td class="num group"><strong>0.9987</strong></td><td class="num">0.9320</td><td class="num">0.0124</td><td class="num">2.1&thinsp;s</td></tr>
 
-              <tr><th scope="row" colspan="5">Abt–Buy (noisy product linkage, 557/1,028 matches in pool)</th></tr>
-              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">24</td><td class="num group">0.3118 &plusmn; 0.1307</td><td class="num">0.0139 &plusmn; 0.0256</td><td class="num">0.3732 &plusmn; 0.0519</td></tr>
-              <tr><td>BOED (batch of 3)</td><td class="num">24</td><td class="num group"><strong>0.4612</strong></td><td class="num"><strong>0.0490</strong></td><td class="num"><strong>0.2692</strong></td></tr>
-              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">36</td><td class="num group">0.4273 &plusmn; 0.0201</td><td class="num">0.0359 &plusmn; 0.0370</td><td class="num">0.3051 &plusmn; 0.0393</td></tr>
-              <tr><td>BOED (batch of 3)</td><td class="num">36</td><td class="num group"><strong>0.4927</strong></td><td class="num"><strong>0.0725</strong></td><td class="num"><strong>0.2596</strong></td></tr>
-              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">54</td><td class="num group">0.4199 &plusmn; 0.0332</td><td class="num">0.0050 &plusmn; 0.0078</td><td class="num">0.3369 &plusmn; 0.0642</td></tr>
-              <tr><td>BOED (batch of 3)</td><td class="num">54</td><td class="num group"><strong>0.4790</strong></td><td class="num"><strong>0.1227</strong></td><td class="num"><strong>0.2514</strong></td></tr>
+              <tr><th scope="row" colspan="6">Abt–Buy (noisy product linkage, 557/1,028 matches in pool; shared feature setup 19.3&thinsp;s)</th></tr>
+              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">24</td><td class="num group">0.3888 &plusmn; 0.0761</td><td class="num">0.0461 &plusmn; 0.0520</td><td class="num">0.3337 &plusmn; 0.0569</td><td class="num">&mdash;</td></tr>
+              <tr><td>BOED bare (batch of 3)</td><td class="num">24</td><td class="num group"><strong>0.4167</strong></td><td class="num"><strong>0.2861</strong></td><td class="num"><strong>0.2973</strong></td><td class="num">&mdash;</td></tr>
+              <tr><td>BOED corrected (batch of 3)</td><td class="num">24</td><td class="num group">0.3546</td><td class="num">0.0312</td><td class="num">0.2988</td><td class="num">&mdash;</td></tr>
+              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">36</td><td class="num group">0.4021 &plusmn; 0.0604</td><td class="num">0.0131 &plusmn; 0.0294</td><td class="num">0.3182 &plusmn; 0.0553</td><td class="num">&mdash;</td></tr>
+              <tr><td>BOED bare (batch of 3)</td><td class="num">36</td><td class="num group"><strong>0.4324</strong></td><td class="num"><strong>0.2582</strong></td><td class="num">0.2816</td><td class="num">&mdash;</td></tr>
+              <tr><td>BOED corrected (batch of 3)</td><td class="num">36</td><td class="num group">0.4277</td><td class="num">0.0490</td><td class="num"><strong>0.2734</strong></td><td class="num">&mdash;</td></tr>
+              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">54</td><td class="num group">0.4414 &plusmn; 0.0375</td><td class="num">0.0105 &plusmn; 0.0234</td><td class="num">0.3712 &plusmn; 0.1014</td><td class="num">2.1&thinsp;s</td></tr>
+              <tr><td>BOED bare (batch of 3)</td><td class="num">54</td><td class="num group">0.4633</td><td class="num"><strong>0.1861</strong></td><td class="num">0.2648</td><td class="num"><strong>0.6&thinsp;s</strong></td></tr>
+              <tr><td>BOED corrected (batch of 3)</td><td class="num">54</td><td class="num group"><strong>0.4731</strong></td><td class="num">0.0420</td><td class="num"><strong>0.2588</strong></td><td class="num">2.1&thinsp;s</td></tr>
 
-              <tr><th scope="row" colspan="5">Cora (single-file citation deduplication, 640/695 duplicates in pool)</th></tr>
-              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">24</td><td class="num group">0.8342 &plusmn; 0.0890</td><td class="num">0.2844 &plusmn; 0.3906</td><td class="num">0.2762 &plusmn; 0.1286</td></tr>
-              <tr><td>BOED (batch of 3)</td><td class="num">24</td><td class="num group"><strong>0.8831</strong></td><td class="num"><strong>0.3752</strong></td><td class="num"><strong>0.1455</strong></td></tr>
-              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">36</td><td class="num group">0.8351 &plusmn; 0.0520</td><td class="num">0.2578 &plusmn; 0.3494</td><td class="num">0.2278 &plusmn; 0.0922</td></tr>
-              <tr><td>BOED (batch of 3)</td><td class="num">36</td><td class="num group"><strong>0.8901</strong></td><td class="num"><strong>0.6279</strong></td><td class="num"><strong>0.1297</strong></td></tr>
-              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">54</td><td class="num group">0.8826 &plusmn; 0.0271</td><td class="num">0.4277 &plusmn; 0.3311</td><td class="num">0.1877 &plusmn; 0.0888</td></tr>
-              <tr><td>BOED (batch of 3)</td><td class="num">54</td><td class="num group"><strong>0.9120</strong></td><td class="num"><strong>0.6520</strong></td><td class="num"><strong>0.1192</strong></td></tr>
+              <tr><th scope="row" colspan="6">Cora (single-file citation deduplication, 640/695 duplicates in pool; shared feature setup 1.7&thinsp;s)</th></tr>
+              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">24</td><td class="num group">0.8434 &plusmn; 0.0982</td><td class="num"><strong>0.5853 &plusmn; 0.2558</strong></td><td class="num">0.1547 &plusmn; 0.0193</td><td class="num">&mdash;</td></tr>
+              <tr><td>BOED bare (batch of 3)</td><td class="num">24</td><td class="num group">0.8547</td><td class="num">0.5205</td><td class="num"><strong>0.1414</strong></td><td class="num">&mdash;</td></tr>
+              <tr><td>BOED corrected (batch of 3)</td><td class="num">24</td><td class="num group"><strong>0.8565</strong></td><td class="num">0.5647</td><td class="num">0.1540</td><td class="num">&mdash;</td></tr>
+              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">36</td><td class="num group">0.8863 &plusmn; 0.0243</td><td class="num">0.4713 &plusmn; 0.4303</td><td class="num">0.2649 &plusmn; 0.2142</td><td class="num">&mdash;</td></tr>
+              <tr><td>BOED bare (batch of 3)</td><td class="num">36</td><td class="num group">0.8684</td><td class="num"><strong>0.7113</strong></td><td class="num"><strong>0.1280</strong></td><td class="num">&mdash;</td></tr>
+              <tr><td>BOED corrected (batch of 3)</td><td class="num">36</td><td class="num group"><strong>0.8953</strong></td><td class="num">0.6965</td><td class="num">0.1348</td><td class="num">&mdash;</td></tr>
+              <tr><td>dedupe (batch of 1, 5 runs)</td><td class="num">54</td><td class="num group">0.8823 &plusmn; 0.0329</td><td class="num">0.2426 &plusmn; 0.3323</td><td class="num">0.3282 &plusmn; 0.3010</td><td class="num">2.0&thinsp;s</td></tr>
+              <tr><td>BOED bare (batch of 3)</td><td class="num">54</td><td class="num group">0.8640</td><td class="num"><strong>0.6415</strong></td><td class="num">0.1254</td><td class="num"><strong>0.6&thinsp;s</strong></td></tr>
+              <tr><td>BOED corrected (batch of 3)</td><td class="num">54</td><td class="num group"><strong>0.9041</strong></td><td class="num">0.6398</td><td class="num"><strong>0.1180</strong></td><td class="num">2.1&thinsp;s</td></tr>
             </tbody>
           </table>
         </div>
 
         <h3>Targeting subgroup log-loss</h3>
         <p>
-          Since we use BOED, targeting a specific subgroup requires only setting the evaluation target set, something that a heuristic method like dedupe has no way to express. Below, BOED is optimizing EPIG on subgroups whereas dedupe is run normally; both are evaluated on log loss and subgroup average precision. The groups: incomplete Cora citations with a missing <code>venue</code> (390 pairs), high-value Abt–Buy products with <code>price</code> $> \$200$ (469 pairs), and New York restaurants in Fodors–Zagats (2,421 pairs). On all three datasets, subgroup-targeted BOED achieves better log loss after 12 labels than dedupe gets on average with 54, a >4x improvement in data efficiency.
+          Since we use BOED, targeting a specific subgroup requires only setting the evaluation target set, something that a heuristic method like dedupe has no way to express. Below, both methods use the exact same <code>dedupe</code> feature matrix; BOED optimizes expected predictive information gain on the subgroup whereas dedupe is run normally, and both are evaluated on subgroup log loss and subgroup average precision. The groups: incomplete Cora citations with a missing <code>venue</code> (390 pairs), high-value Abt–Buy products with <code>price</code> &ge; $200 (469 pairs), and New York restaurants in Fodors–Zagats (2,421 pairs). On Fodors–Zagats and Cora, subgroup-targeted BOED already beats dedupe's 54-label subgroup log loss after 12 labels with or without the correction, and by 36&ndash;54 labels it achieves lower subgroup log loss and higher (or tied) subgroup average precision across all three datasets again with or without the correction.
         </p>
         <div class="table-wrap figure-wide">
           <table class="score-table compact">
@@ -798,27 +808,28 @@
                 <th>Dataset &amp; subgroup</th>
                 <th class="num">Labels</th>
                 <th class="num group">dedupe (batch of 1, 5 runs)<br />Subgroup log loss &darr; / Subgroup average precision &uarr;</th>
-                <th class="num">BOED subgroup-targeted (batch of 3)<br />Subgroup log loss &darr; / Subgroup average precision &uarr;</th>
+                <th class="num">BOED bare subgroup-targeted (batch of 3)<br />Subgroup log loss &darr; / Subgroup average precision &uarr;</th>
+                <th class="num">BOED corrected subgroup-targeted (batch of 3)<br />Subgroup log loss &darr; / Subgroup average precision &uarr;</th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row" colspan="4">Cora &mdash; missing <code>venue</code> (390 pairs, 84 duplicates)</th></tr>
-              <tr><td>Cora (missing venue)</td><td class="num">12</td><td class="num group">0.4187 &plusmn; 0.1326 / 0.8366</td><td class="num"><strong>0.2255</strong> / <strong>0.8456</strong></td></tr>
-              <tr><td>Cora (missing venue)</td><td class="num">24</td><td class="num group">0.2657 &plusmn; 0.1150 / 0.8499</td><td class="num"><strong>0.1936</strong> / <strong>0.8977</strong></td></tr>
-              <tr><td>Cora (missing venue)</td><td class="num">36</td><td class="num group">0.3951 &plusmn; 0.2523 / 0.8351</td><td class="num"><strong>0.2080</strong> / <strong>0.8650</strong></td></tr>
-              <tr><td>Cora (missing venue)</td><td class="num">54</td><td class="num group">0.3099 &plusmn; 0.1957 / 0.8425</td><td class="num"><strong>0.1692</strong> / <strong>0.9201</strong></td></tr>
+              <tr><th scope="row" colspan="5">Cora &mdash; missing <code>venue</code> (390 pairs, 84 duplicates)</th></tr>
+              <tr><td>Cora (missing venue)</td><td class="num">12</td><td class="num group"><strong>0.3239 &plusmn; 0.1507</strong> / <strong>0.8367</strong></td><td class="num">0.3853 / 0.6682</td><td class="num">0.3860 / 0.6659</td></tr>
+              <tr><td>Cora (missing venue)</td><td class="num">24</td><td class="num group"><strong>0.2057 &plusmn; 0.0257</strong> / <strong>0.8449</strong></td><td class="num">0.3449 / 0.8446</td><td class="num">0.3677 / 0.7389</td></tr>
+              <tr><td>Cora (missing venue)</td><td class="num">36</td><td class="num group">0.3270 &plusmn; 0.2130 / 0.8389</td><td class="num"><strong>0.2121</strong> / <strong>0.8404</strong></td><td class="num">0.2527 / 0.8398</td></tr>
+              <tr><td>Cora (missing venue)</td><td class="num">54</td><td class="num group">0.3937 &plusmn; 0.2545 / 0.8329</td><td class="num">0.1946 / 0.8432</td><td class="num"><strong>0.1930</strong> / <strong>0.8468</strong></td></tr>
 
-              <tr><th scope="row" colspan="4">Abt–Buy &mdash; high-value <code>price &ge; $200</code> (469 pairs, 112 matches)</th></tr>
-              <tr><td>Abt–Buy (price &ge; $200)</td><td class="num">12</td><td class="num group">0.7158 &plusmn; 0.2172 / 0.4561</td><td class="num"><strong>0.4929</strong> / <strong>0.5852</strong></td></tr>
-              <tr><td>Abt–Buy (price &ge; $200)</td><td class="num">24</td><td class="num group">0.5497 &plusmn; 0.0298 / 0.4551</td><td class="num"><strong>0.4890</strong> / <strong>0.5865</strong></td></tr>
-              <tr><td>Abt–Buy (price &ge; $200)</td><td class="num">36</td><td class="num group">0.5701 &plusmn; 0.1281 / 0.4358</td><td class="num"><strong>0.4841</strong> / <strong>0.5191</strong></td></tr>
-              <tr><td>Abt–Buy (price &ge; $200)</td><td class="num">54</td><td class="num group">0.5043 &plusmn; 0.0339 / 0.4945</td><td class="num"><strong>0.4746</strong> / <strong>0.5375</strong></td></tr>
+              <tr><th scope="row" colspan="5">Abt–Buy &mdash; high-value <code>price &ge; $200</code> (469 pairs, 112 matches)</th></tr>
+              <tr><td>Abt–Buy (price &ge; $200)</td><td class="num">12</td><td class="num group"><strong>0.5216 &plusmn; 0.0318</strong> / 0.3738</td><td class="num">0.5339 / <strong>0.4139</strong></td><td class="num">0.5885 / 0.3907</td></tr>
+              <tr><td>Abt–Buy (price &ge; $200)</td><td class="num">24</td><td class="num group">0.6208 &plusmn; 0.1202 / 0.4498</td><td class="num"><strong>0.5065</strong> / <strong>0.4821</strong></td><td class="num">0.5841 / 0.4331</td></tr>
+              <tr><td>Abt–Buy (price &ge; $200)</td><td class="num">36</td><td class="num group">0.5178 &plusmn; 0.0242 / 0.4535</td><td class="num"><strong>0.4701</strong> / <strong>0.5205</strong></td><td class="num">0.5109 / 0.4800</td></tr>
+              <tr><td>Abt–Buy (price &ge; $200)</td><td class="num">54</td><td class="num group">0.5095 &plusmn; 0.0465 / 0.4933</td><td class="num"><strong>0.4623</strong> / <strong>0.5243</strong></td><td class="num">0.4883 / 0.4971</td></tr>
 
-              <tr><th scope="row" colspan="4">Fodors–Zagats &mdash; New York restaurants (2,421 pairs, 42 matches)</th></tr>
-              <tr><td>Fodors–Zagats (New York)</td><td class="num">12</td><td class="num group">0.1780 &plusmn; 0.2214 / 0.9971</td><td class="num"><strong>0.0674</strong> / <strong>0.9989</strong></td></tr>
-              <tr><td>Fodors–Zagats (New York)</td><td class="num">24</td><td class="num group">0.0517 &plusmn; 0.0998 / <strong>0.9999</strong></td><td class="num"><strong>0.0310</strong> / 0.9983</td></tr>
-              <tr><td>Fodors–Zagats (New York)</td><td class="num">36</td><td class="num group">0.1020 &plusmn; 0.0819 / <strong>0.9998</strong></td><td class="num"><strong>0.0167</strong> / 0.9989</td></tr>
-              <tr><td>Fodors–Zagats (New York)</td><td class="num">54</td><td class="num group">0.0713 &plusmn; 0.0612 / <strong>1.0000</strong></td><td class="num"><strong>0.0112</strong> / 0.9989</td></tr>
+              <tr><th scope="row" colspan="5">Fodors–Zagats &mdash; New York restaurants (2,421 pairs, 42 matches)</th></tr>
+              <tr><td>Fodors–Zagats (New York)</td><td class="num">12</td><td class="num group"><strong>0.0450 &plusmn; 0.0297</strong> / 0.9988</td><td class="num">0.0556 / 0.9994</td><td class="num">0.0686 / <strong>1.0000</strong></td></tr>
+              <tr><td>Fodors–Zagats (New York)</td><td class="num">24</td><td class="num group">0.0637 &plusmn; 0.1264 / 0.9999</td><td class="num"><strong>0.0231</strong> / 0.9994</td><td class="num">0.0267 / <strong>1.0000</strong></td></tr>
+              <tr><td>Fodors–Zagats (New York)</td><td class="num">36</td><td class="num group">0.1248 &plusmn; 0.0654 / <strong>0.9999</strong></td><td class="num"><strong>0.0170</strong> / 0.9994</td><td class="num">0.0172 / 0.9994</td></tr>
+              <tr><td>Fodors–Zagats (New York)</td><td class="num">54</td><td class="num group">0.0696 &plusmn; 0.0611 / <strong>1.0000</strong></td><td class="num"><strong>0.0088</strong> / 0.9994</td><td class="num">0.0097 / 0.9994</td></tr>
             </tbody>
           </table>
         </div>

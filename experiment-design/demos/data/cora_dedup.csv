@@ -1,251 +1,251 @@
 id,title,author,venue,year
-936,an introduction to computational learning theory.,"kearns, michael, and umesh vazirani.",,1994
-932,an introduction to computational learning theory.,"kearns, m. j., & vazirani, u. v.",,(1994)
-485,exact identification of circuits using fixed points of amplification functions.,"s. goldman, m. kearns, and r. schapire.","siam j. comput.,",1993
-1255,on the worst-case analysis of temporal-difference learing algorithms.,r. e. schapire and m. k. warmuth.,"in proc. 11th international conference on machine learning,",1994
-395,a decision-theoretic generalization of on-line learning and an application to boosting.,"freund, y., & schapire, r. e.","unpublished manuscript,",(1996a)
-66,how to use expert advice.,"n. cesa-bianchi, y. freund, d. p. helmbold, d. haussler, r. e. schapire, and m. k. warmuth.","technical report ucsc-crl-94-33,",1994
-537,bounds on the sample complexity of bayesian learning using information theory and the vc dimension.,"d. haussler, m. kearns, and r. schapire.","in proceedings of the 1991 workshop on computational learning theory,",1991
-420,a decision-theoretic generalization of on-line learning and an application to boosting.,yoav freund and robert e. schapire.,"journal of computer and system sciences,",1997
-850,learning in the presence of malicious errors.,michael kearns and ming li.,"siam journal on computing,",1993
-668,on the learnability of boolean formulae.,"michael kearns, ming li, leonard pitt, and leslie valiant.","in proceedings of the nineteenth annual acm symposium on theory of computing,",1987
-870,efficient noise-tolerant learning from statistical queries.,m. kearns.,"in proceedings of the twenty-fifth annual acm symposium on theory of computing,",1993
-508,equivalence of models for polynomial learnability.,"d. haussler, m. kearns, n. littlestone, and m. k. warmuth.","information and computation,",1991
-1189,"'the strength of weak learnability',","schapire, r.e.,","machine learning,",(1990)
-190,boosting a weak learning algorithm by majority.,y. freund.,"in proc. 3rd work. comp. learning theory,",1990
-603,warmuth (1996). on-line portfolio selection using multilpicative upyears.,"helmbold, d. p., r. e. schapire, y. singer and m. k.",in: machine learning: proceedings of the thirteenth international conference.,1997
-396,"a decision-theoretic generalization of on-line learning and an application to boosting.unpublished manuscript, available from the authors' home pages ('http://www.research. att.com","freund, y., and schapire, r. e.","second european conference,",1995
-483,exact identifi cation of circuits using fixed points of amplification functions.,"sally a. goldman, michael j. kearns, and robert e. schapire.","siam journal on computing,",1993
-462,on the complexity of teaching.,s. goldman and m. kearns.,"in proceedings of the fourth annual workshop on computational learning theory,",
-1050,an experimental and theoretical comparison of model selection methods.,"m. kearns, y. mansour, a. ng, and d. ron.",in machine learning 27:,1997
-655,on the learnability of boolean formulae.,"michael kearns, ming li, leonard pitt, and leslie valiant.","in proceedings of the nineteenth annual acm symposium on theory of computing,",1987
-132,a general lower bound on the number of examples needed for learning.,"a. ehrenfeucht, d. haussler, m. kearns, and l. valiant.","in colt 88: proceedings of the conference on learning,",
-857,efficient noise-tolerant learning from statistical queries.,m. kearns.,"in proceedings of the twenty-fifth annual acm symposium on theory of computing,",1993
-480,exact identification of circuits using fixed points of amplification functions.,"s. a. goldman, m. j. kearns, and r. e. schapire.","siam j. comput.,",1993
-622,bart 1993. reasoning with characteristic models.,"kautz, henry; kearns, michael; and selman,","technical report,",
-419,a decision-theoretic generalization of on-line learning and an application to boosting.,yoav freund and robert e. schapire.,"journal of computer science and system sciences,",1997
-1277,boosting the margin: a new explanation for the effectiveness of voting methods.,"robert e. schapire, yoav freund, peter bartlett, and wee sun lee.","in machine learning: proceedings of the fourteenth international conference,",1997
-15,how to use expert advice.,"nicolo cesa-bianchi, yoav freund, david p. helmbold, david haussler, robert e. schapire, and manfred k. warmuth.","in proceedings of the twenty-fifth annual acm symposium on the theory of computing,",1993
-367,experiments with a new boosting algorithm.,"freund, y., and schapire, r. e.","in proc. thirteenth international conference on machine learning,",1996
-1178,"'the strength of weak learnability',","schapire, r. e.","machine learning 5(2),",(1990)
-246,"efficient learning of typical finite automata from random walks,","yoav freund, michael kearns, dana ron, ronitt rubinfeld, robert schapire, and linda sellie.","stoc-93,",
-879,efficient noise-tolerant learning from statistical queries.,m. kearns.,"in proc. 25th annu. acm sympos. theory comput.,",1993
-829,toward efficient agnostic learning.,"m. j. kearns, r. e. schapire, and l. m. sellie.","in proceedings of the fifth annual acm workshop on computational learning theory,",1992
-699,learning in the presence of malicious errors.,michael kearns and ming li.,"in proceedings of the twentieth annual acm symposium on theory of computing,",1988
-55,on-line prediction and conversion strategies.,"cesa-bianchi, n., freund, y., helmbold, d. p., and warmuth, m.",in computational learning theory:,(1994)
-745,cryptographic limitations on learning boolean formulae and fi nite automata.,m. j. kearns and l. g. valiant.,"in proceedings stoc-89,",1989
-1239,the design and analysis of efficient learning algorithms.,r. e. schapire.,,1992
-966,efficient distribution-free probabilistic concepts.,m.j. kearns and r.e. schapire.,,1994
-780,(1990) efficient distribution-free learning of probabilistic concepts.,m. kearns and r. schapire.,proceedings of the 31st annual symposium on foundations of computer science (pp.,
-935,introduction to computational learning theory.,"kearns, m., and vazirani, u.",,1992
-1072,"'training algorithms for linear text classifiers,'","d. lewis, r. schapire, j. callan, and r. papka,","proceedings of sigir,",1996
-376,experiments with a new boosting algorithm.,yoav freund and robert e. schapire.,"in machine learning: proceedings of the thirteenth international conference,",1996
-905,on the learnabil-ity of discrete distributions.,"m. kearns, y.mansour, d. ron, r. rubinfeld, r.e. schapire, and l. sellie.","in the 25th annual acm symposium on theory of computing,",1994
-1136,inference of finite automata using homing sequences.,r. l. rivest and r. e. schapire.,"information and computation,",1993
-876,efficient noise-tolerant learning from statistical queries.,m. kearns.,"in proceedings of the twenty-fifth annual acm symposium on theory of computing,",1993
-706,learning in the presence of malicious errors.,michael kearns and ming li.,"in proceedings of the 20 th annual acm symposium on theory of computing,",1988
-1280,"and w.s. leee. boosting the margin: a new explanation for the effectiveness of voting methods. in machines that learn - snowbird,","r.e. schapire, y. freund, p. bartlett,",1997.,
-1015,learning boolean formulae.,"m. kearns, m. li, and l. valiant.","journal of the association for computing machinery,",1995
-1068,training algorithms for linear text classifiers.,"david d. lewis, robert e. schapire, james p. callan, and ron papka.","in sigir '96: proceedings of the 19th annual international acm sigir conference on research and development in information retrieval,",1996
-1196,the strength of weak learnability.,r. e. schapire.,"machine learning,",1990
-784,efficient distribution-free learning of probabilistic concepts.,"kearns, m. j. and schapire, r. e.",in proceedings focs-90.,(1990)
-785,efficient distribution-free learning of probabilistic concepts.,m. j. kearns and r. e. schapire.,"in proc. of the 31st symposium on the foundations of comp. sci.,",1990
-192,boosting a weak learning algorithm by majority.,yoav freund.,"in proc. of the 3rd ann. workshop on comput. learning theory,",1990
-515,equiva lence of models for polynomial learnability.,"d. haussler, m. kearns, n. littlestone, and m. k. warmuth.","inform. comput.,",1991
-1190,the strength of weak learnability.,"schapire, r.e.:",,
-739,cryptographic limitations on learning boolean formulae and finite automata.,m. kearns and l. g. valiant.,"in proceedings of the 21 st annual acm symposium on theory of computing,",
-654,on the learnability of boolean formulae.,"michael kearns, ming li, lenny pitt and leslie g. valiant.","in proceedings of the 19th annual acm symposium on theory of computing,",1987
-1088,"a new approach to unsupervised learning in deterministic environments. in langley,","rivest, r. l. and schapire, r. e.","proceedings of the fourth international workshop on machine learning,",(1987)
-1270,boosting the margin:,"schapire, r.e., freund, y., bartlett, p., and lee, w.s.",,1997
-296,a decision-theoretic generalization of on-line learning and an application to boosting.,"freund, y. and schapire, r.",in 2nd european conference on computational learning theory.,(1995)
-1292,a system for multiclass multi-label text categorization.,robert e. schapire and yoram singer. boostexter:,"unpublished manuscript,",1998
-402,a decision-theoretic generalization of on-line learning and an application to boosting.,"freund, y. & schapire, r. e.","journal of computer and system sciences ,55(1),",(1997)
-536,bounds on the sample complexity of bayesian learning theory using information theory and the vc dimension.,"d. haussler, m. kearns, and r. schapire.","in proceedings of the 4th annual workshop on computational learning theory,",
-160,a general lower bound on the number of examples needed for learning.,"a. ehrenfeucht, d. haussler, m. kearns, and l. valiant.","information and computation,",1989
-844,learning in the presence of malicious errors.,m. kearns and m. li.,"siam journal on computing,",
-1079,training algorithms for linear text classifiers.,"david d. lewis, robert e. schapire, james p. callan, and ron papka.","in sigir '96: proceedings of the 19th annual international acm sigir conference on research and development in information retrieval,",1996
-913,on the learnability of discrete distributions.,"m. j. kearns, y. mansour, d. ron, r. rubinfeld, r. e. schapire, and l. sellie.","in the 25th annual acm symposium on theory of computing,",1994
-107,"'improving performance in neural networks using a boosting algorithm,'","h. drucker, r. schapire, and p. simard,","in advances in neural information processing systems 5,",1993
-681,recent results on boolean concept learning.,"kearns, m., li, m., pitt, l., & valiant, l. g.",proceedings of the fourth international workshop on machine learning (pp.,(1987)
-813,(1992) toward efficient agnostic learning.,"kearns, m., schapire, r., and sellie, l.",in proc. 5th ann. workshop on computational learning theory.,
-972,efficient distribution-free learning of probabilistic concepts.,m. j. kearns and r. e. schapire.,"journal of computer and system sciences,",1994
-100,improving performance in neural networks using a boosting algorithm.,"drucker, h., schapire, r., and simard, p.","advances in neural information processing systems,",(1993)
-35,war muth. how to use expert advice.,"n. cesa-bianchi, y. freund, d. helmbold, d. haussler, r. schapire, and m.","in proceedings of the eighteenth annual acm symposium on theory of computing,",1993
-1147,inference of finite automata using homing sequences.,r. l. rivest and r. e. schapire.,"information and computation,",1993
-2,cryptographic primitives based on hard learning problems.,"avrim blum, merrick furst, michael kearns, and richard j. lipton.","in pre-proceedings of crypto '93,",1993
-220,an improved boosting algorithm and its implications on learning complexity.,"freund, y.",proceedings of the fifth annual acm workshop on computational learning theory (pp.,(1992)
-237,unsupervised learning of distributions on binary vectors using 2-layer networks.,y. freund and d. haussler.,"in advances in neural information processing systems 4,",1992
-1229,the design and analysis of efficient learning algorithms.,robert e. schapire.,"technical report mit/lcs/tr-493,",1991
-280,boosting a weak learning algorithm by majority.,yoav freund.,"information and computation,",1995
-356,experiments with a new boosting algorithm.,"freund, y., & schapire, r.","in proceedings of the international conference in machine learning san francisco,",(1996)
-716,cryptographic limitations on learning boolean for mulae and finite automata.,"kearns, m. & valiant, l.",in proceedings of the 21st annual acm symposium on theory of computing.,(1989)
-665,on the learnability of boolean formulae.,"m. kearns, m. li, l. pitt, l.g. valiant.","proceedings of the 19th a.c.m. symposium on the theory of computing,",1987
-314,a decision-theoretic generalization of on-line learning and an application to boosting.,yoav freund and robert e. schapire.,"in eurocolt95,",1995
-187,boosting a weak learning algorithm by majority.,"freund, y.",proc. 3rd work. comp. learning theory (pp.,(1990)
-49,how to use expert advice.,"n. cesa-bianchi, y. freund, d.p. helmbold, d. haussler, r.e. schapire, and m.k. warmuth.","proceedings of the 25th acm symposium on the theory of computation,",1993
-1089,diversity-based inference of finite automata.,r. rivest and r. schapire.,"proceedings of the 28th ieee symposium on foundations of computer science,",(1987)
-90,applying the weak learning framework to understand and improve c4.5.,"tom dietterich, michael kearns, and yishay mansour.","in machine learning: proceedings of the thirteenth international conference,",1996
-1063,training algorithms for linear text classifiers.,"lewis, d.; schapire, r. e.; callan, j. p.; and papka, r.",in proc. of the 19th annual int. acm sigir conf.,1996
-988,cryptographic limitations on learning boolean formulae and finite automata.,m. j. kearns and l. g. valiant.,"journal of the association for computing machinery,",1994
-1276,boosting the margin: a new explanation for the effectiveness of voting methods.,"robert e. schapire, yoav freund, peter bartlett, and wee sun lee.","in machine learning: proceedings of the fourteenth international conference,",1997
-272,boosting a weak learning algorithm by majority.,"freund, y.","information and computation,",(1995)
-1137,inference of finite automata using homing sequences.,r. l. rivest and r. e. schapire.,"information and computation,",1993
-1113,inference of finite automata using homing sequences.,r. rivest and r. schapire.,"proceedings of the 21st annual acm symposium on theory of computing,",1989
-44,how to use expert advice.,"n. cesa-bianchi, y. freund, d. helmbold, d. haussler, r. schapire, and m. war-muth.","in proceedings of the eighteenth annual acm symposium on theory of computing,",1993
-56,on-line prediction and conversion strategies.,"cesa-bianchi, n., freund, y., helmbold, d. p., and warmuth, m.",in computational learning theory:,(1994)
-803,efficient distribution-free learning of probabilistic concepts.,michael j. kearns and robert e. schapire.,"in 31st annual symposium on foundations of computer science,",1990
-442,exact identification of circuits using fixed points of amplification functions.,"s. a. goldman, m. j. kearns, and r. e. schapire.","in proc. of the 31st symposium on the foundations of comp. sci.,",1990
-434,learning under persistent drift.,y. freund and y. mansour.,"proceedings of the 1997 european conference on computational learning theory,",1997
-878,efficient noise-tolerant learning from statistical queries.,m. kearns.,"stoc,",1993
-1218,"the strength of weak learnability,","schapire, r.,","machine learning,",1990
-934,an introduction to computational learning theory.,"kearns, m., & vazirani, u.",,(1994)
-888,efficient noise-tolerant learning from statistical queries.,michael kearns.,"in proceedings of the twenty-fifth annual acm symposium on theory of computing,",1993
-512,equivalence of models for polynomial learnability.,"d. haussler, m. kearns, n. littlestone, and m. warmuth.","information and computation,",1991
-628,horn approximations of empirical data.,"kautz, h., kearns, m., and selman, b.","artificial intelligence,",1995
-143,a general lower bound on the number of examples needed for learning.,"ehrenfeucht, a., haussler, d., kearns, m. j., and valiant, l.","information and computation,",1989
-172,a general lower bound on the number of examples needed for learning.,"a. ehrenfeucht, d. haussler, m. kearns, and l. valiant.","information and computation,",1989
-1046,an experimental and theoretical comparsion of model selection methods.,"kearns, m., mansour, y., ng, a. y., & ron, d.","machine learning,",(1997)
-891,efficient noise-tolerant learning from statistical queries.,michael kearns.,"in proceedings of the 25 th annual acm symposium on the theory of computing,",1993
-502,equivalence of models for polynomial learnability.,"david haussler, michael kearns, nick littlestone, and manfred k. war-muth.","information and computation,",1991
-991,cryptographic limitations on learning boolean formulae and finite automata.,m. kearns and l. valiant.,"journal of the association for computing machinery,",1994
-235,unsupervised learning of distributions on binary vectors using two layer networks.,y. freund and d. haussler.,in proceedings of the 1991 conference on neural information processing systems.,1992
-547,bounds on the sample complexity of bayesian learning using information theory and the vc dimension.,"haussler, d., kearns, m. and schapire, r.",,(1992)
-241,efficient learning of typical finite automata from random walks.,"y. freund, m. j. kearns, d. ron, r. rubinfeld, r. e. schapire, and l. sellie.",proceedings of the 25th annual acm symposium on theory of computing (pp.,(1993)
-615,a comparison of new and old algorithms for a mixture estimation problem.,"d. helmbold, r. e. schapire, y. singer, and m. k. warmuth.","machine learning,",1997
-997,cryptographic limitations on learning boolean formulae and finite automata.,michael kearns and leslie valiant.,"journal of the acm,",1994
-1258,learning sparse multivariate polynomials over a field with queries and counterexamples.,r. e. schapire and l. m. sellie.,"j. of computer and system sciences,",1996
-624,reasoning with characteristic models.,"h. kautz, m. kearns, and b. selman.","in proceedings of the national conference on artificial intelligence,",1993
-78,"'how to use expert advice,'","n. cesa-bianchi, y. freund, d. haussler, d. p. helmbold, r. e. schapire, and m. k. warmuth,","journal of the acm,",1997
-856,efficient noise-tolerant learning from statistical queries.,m.j. kearns.,"in proc. 25th acm symp. on theory of computing,",
-22,how to use expert advice.,"cesa-bianchi, n., freund, y., helmbold, d., haussler, d., schapire, r., and warmuth, m.","in proceedings of the annual acm symp. on the theory of computing,",(1993)
-21,how to use expert advice.,"cesa-bianchi, n., freund, y., helmbold, d., & haussler, d.","in proceedings of the twenty-fifth annual acm symposium on the theory of computing,",(1993)
-986,cryptographic limitations on learning boolean formulae and finite automata.,m. kearns and l. g. valiant.,"journal of the acm,",1994
-328,efficient algorithms for learning to play repeated games against computationally bounded adversaries.,"y. freund, m. kearns, y. mansour, d. ron, r. rubinfeld, and r. e. schapire.","in ieee symposium on the foundations of computer science,",1995
-212,"information, prediction, and query by committee.","y. freund, h.s. seung, e shamir, and n. tishby.","advances in neural information processing systems,",1993
-492,equivalence of models for polynomial learnability.,"david haussler, michael kearns, nick littlestone, and manfred k. warmuth.",information and computation.,1988
-427,selective sampling using the query by committee algorithm.,"freund, y.; seung, h.; shamir, e.; and tishby, n.",machine learning 28,1997
-604,"on-line portfolio selection using multiplicative upyears,","helmbold, d. p., schapire, r. e., singer, y., and warmuth, m. k.","in 'proceedings, 13th international conference on machine learning,'",(1996c)
-586,rigourous learning curve bounds from statistical mechanics.,"d. haussler, m. kearns, h.s. seung, and n. tishby.","machine learning,",1996
-259,efficient learning of typical finite automata from random walks.,"yoav freund, michael kearns, dana ron, ronitt rubinfeld, robert schapire, and linda sellie.","in proceedings of the eighteenth annual acm symposium on theory of computing,",1993
-459,on the complexity of teaching.,"goldman, s. a. & kearns, m. j.",proceedings of the fourth annual workshop on computational learning theory (pp.,(1991)
-1007,toward efficient agnostic learning.,"m. j. kearns, r. e. schapire, and l. m. sellie.","machine learning,",1994
-651,on the learnability of boolean formulae.,"michael kearns, ming li, leonard pitt, and leslie valiant.","in proceedings of the 19th symposium on the theory of computations,",1987
-987,cryptographic limitations on learning boolean formulae and finite automata.,m. kearns and l. g. valiant.,"journal of the acm,",1994
-325,efficient algorithms for learning to play repeated games against computationally bounded adversaries.,"y. freund, m. kearns, y. mansour, d. ron, r. rubinfeld, and r. schapire.","in proceedings of the thirty seventh annual symposium on foundations of computer science,",1996
-595,a comparison of new and old algorithms for a mixture estimation problem.,"david p. helmbold, robert e. schapire, yoram singer, and manfred k. warmuth.","in proceedings of the eighth annual conference on computational learning theory,",1995
-863,efficient noise-tolerant learning from statistical queries.,"kearns, m.",proceedings of the 25th annual acm symposium on theory of computing (pp.,(1993)
-920,on the learnability of discrete distributions.,"m. j. kearns, y. mansour, d. ron, r. rubinfeld, r. e. schapire, and l. sellie.","in the 25th annual acm symposium on theory of computing,",1994
-744,"cryptographic limitations on learning boolean formulae and finite automata,","m. kearns and l. valiant,","in proc 21 st acm symposium on theory of computing,",1989
-557,rigorous learning curve bounds from statistical mechanics.,"d. haussler, m. kearns, h. s. seung, and n. tishby.","in proceedings of the seventh annual acm conference on computational learning theory,",
-1139,inference of finite automata using homing sequences.,ronald l. rivest and robert e. schapire.,"information and computation,",1993
-1044,on the boosting ability of top-down decision tree learning algorithms.,m. kearns and y. mansour.,"in proceedings of the 28th acm symposium on the theory of computing,",1996
-482,exact identifi-cation of circuits using fixed points of amplification functions.,"sally a. goldman, michael j. kearns, and robert e. schapire.","siam journal on computing,",1993
-1121,"the md5 message-digest algorithm, request for comments (informational) rfc 1321,","r. rivest,",,1992
-1290,improved boosting algorithms using confidence-rated predictions.,robert e. schapire and yoram singer.,"in proceedings of the eleventh annual conference on computational learning theory,",1998
-1244,the design and analysis of efficient learning algorithms.,"schapire, r.e.,",,1992
-73,"d.p. helmbold, and m.k. warmuth. on-line prediction and conversion strategies.","n. cesa-bianchi, y. freund,","machine learning,",1996
-400,experiments with a new boosting algorithm.,"freund, y., and schapire, r. e.",unpublished manuscript.,1996b
-346,"experiments with a new boosting algorithm,","freund, y. & schapire, r.","proc. 13th int. conf. machine learning,",(1996)
-742,'cryptographic limitations on learning boolean formulae and finite automata'.,"kearns, m., and l. valiant,","proc. 21st stpc,",(1989)
-474,"'learning binary relations and total orders',","s. a. goldman, r. l. rivest, and r. e. schapire,","siam journal on computing,",1993
-1141,inference of finite automata using homing sequences.,r.l. rivest and r.e. schapire.,"information and computation,",1993
-1272,"bartlett & w.s. lee (1997), boosting the margin: a new explanation for the effectiveness of voting methods,","schapire, r.e., y. freund, p.","in proceedings of the fourteenth international conference on machine learning,",
-179,"adaptive game playing using multiplicative weights. games and economic behavior,",yoav freund and robert e. schapire.,,
-910,on the learnability of discrete distributions.,"m. j. kearns, y. mansour, d. ron, r. rubinfeld, r. e. schapire, and l. sellie.","in the 25th annual acm symposium on theory of computing,",1994
-177,"optimal universal learning and prediction of probabilistic concepts,","m. feder, yoav freund and yishay mansour,",,
-1223,"the strength of weak learnability,","shapire, r. e.,","machine learning,",1990
-347,experiments with a new boosting algorithm.,"freund, y. & schapire, r.",proc. thirteenth conf. machine learning (pp.,(1996)
-1243,the design and analysis of efficient learning algorithms.,"schapire, r.e.,",,1992
-261,efficient learning of typical finite automata from random walks.,"freund, y.; kearns, m. j.; ron, d.; rubinfeld, r.; schapire, r. e.; and sellie, l.","in proceedings of the 25th annual acm symposium on theory of computing,",1993
-1084,(1987) a new approach to unsupervised learning in deterministic environments.,"rivest, r. l., & schapire, r. e.","proceedings of the fourth international workshop on machine learning,",
-753,cryptographic limitations on learning boolean formulae and finite automata.,m. kearns and l. valiant.,"in 21st acm symposium on theory of computing,",1989
-238,unsupervised learning of distributions on binary vectors using two layer networks.,"freund, y., and haussler, d.","in neural information processing systems 4,",1992
-981,cryptographic limitations on learning boolean formulae and finite automata.,"kearns, m. & valiant, l. g.","journal of the association for computing machinery,",(1994)
-792,efficient distribution-free learning of probablistic concepts.,michael j. kearns and robert e. schapire.,"in proceedings of the thirty-first annual symposium on foundations of computer science,",1990
-1115,"'inference of finite automata using homing sequences,'","rivest, ronald l. and robert e. schapire.","proceedings of the twenty-first annual acm symposium on theory of computing, acm,",1989
-386,experiments with a new boosting algorithm.,yoav freund and robert e. schapire.,,1996
-1002,"toward efficient agnostic learning,","kearns, m. j., schapire, r. e., and sellie, l. m.","machine learning 17,",(1994)
-214,"information, prediction, and query by committee,","yoav freund, h. sebastian seung, eli shamir, naftali tishby,","nips92, p.",
-112,boosting performance in neural networks.,"h. drucker, r. schapire, and p. simard.","international journal of pattern recognition and artificial intelligence,",
-726,"cryptographic limitations on learning boolean formulae and finite automata,","m. kearns, l. valiant,",,
-848,learning in the presence of malicious errors.,m. kearns and m. li.,"siam j. comput.,",1993
-1013,"learning boolean formulas,","kearns, m., li, m., and valiant, l.","acm 41,",(1994a)
-893,efficient noise-tolerant learning from statistical queries.,m. kearns.,"in proc. 25th annu. acm sympos. theory comput.,",1993
-32,how to use expert advice.,"n. cesa-bianchi, y. freund, d. helmbold, d. haussler, r. schapire, and m. warmuth.","in proceedings of the twenty fifth annual acm symposium on theory of computing,",
-909,on the learnability of discrete distributions (extended abstract).,"michael kearns, yishay mansour, dana ron, ronitt rubinfeld, robert e. schapire, and linda sellie.","proc. of the 26th ann. acm symp. on theory of computing,",1994
-126,boosting performance in neural networks.,"h. drucker, r. schapire, and p. simard.","intl. j. pat. recog. art. intel.,",1993
-1064,training algorithms for linear text classifiers.,"lewis, d.; schapire, r.; callan, j.; and papka, r.",in proceedings of acm sigir conference.,1996
-874,efficient noise-tolerant learning from statistical queries.,michael kearns.,"in proceedings of the 25 th annual acm symposium on the theory of computing,",1993
-809,toward efficient agnostic learning.,"kearns, m. j., schapire, r. e., and sellie, l. m.","in proceedings of the fifth annual acm workshop on computational learning theory (1992),",1992
-275,boosting a weak learning algorithm by majority.,"freund, y.:",,
-97,improving performance in neural networks using a boosting algorithm.,"drucker, h., schapire, r., & simard, p.",advances in neural information processing systems (volume 5).,(1993)
-121,boosting performance in neural networks.,"h. drucker, r. schapire, and p. simard.","international journal of pattern recognition and artificial intelligence,",1993
-81,learning to order things.,"william w. cohen, robert e. schapire, and yoram singer.","in advances in neural information processing systems 10,",1998
-11,weakly learning dnf and characterizing statistical query learning using fourier analysis.,"avrim blum, merrick furst, jeffery jackson, michael kearns, yishay mansour, and steven rudich.","in proceedings of the 26 th annual acm symposium on the theory of computing,",1994
-883,efficient noise-tolerant learning from statistical queries.,m.j. kearns.,"in proc. acm symposium on the theory of computing,",1993
-1260,"boosting the margin: a new explanation for the effectiveness of voting methods,","schapire r.e., freund y., bartlett p., lee w.s.:","in proceedings of the fourteenth international conference on machine learning,",1997
-298,a decision-theoretic generalization of on-line learning and an application to boosting.,"freund, y. and schapire, r.e.",in proceedings of the second european conference on computational learning theory.,1995
-1224,pattern languages are not learnable.,r. e. schapire.,"in proceedings of colt '90,",1990
-969,efficient distribution-free learning of probabilistic concepts.,"kearns, m., and schapire, r.",journal of computer and system sciences 48,1994
-757,the computational complexity of machine learning.,michael j. kearns.,,1990
-222,an improved boosting algorithm and its implications on learning complexity.,"freund, y.","in proceedings of the fifth workshop on computational learning theory,",1992
-289,"a decision-theoretic generalization of on-line learning and an application to boosting,","freund, y. & schapire, r. e.","in proceedings of the second european conference on computational learning theory,",(1995)
-1230,the design and analysis of efficient learning algorithms. acm distinguished dissertation awards series.,r. e. schapire.,,1991
-269,boosting a weak learning algorithm by majority.,y. freund.,"information and computation,",1995
-1208,the strength of weak learnability.,robert schapire.,"machine learning,",1990
-1071,training algorithms for linear text classifiers.,"d. lewis, r. schapire, j. callan, and r. papka.","in proceedings of sigir '96,",1996
-612,a comparison of new and old algorithms for a mixture estimation problem.,"d.p. helmbold, r.e. schapire, y. singer, and m.k. warmuth.","machine learning,",1997
-455,on the sample complexity of weak learning.,"s. a. goldman, m. j. kearns, and r. e. schapire.","in proc. 3rd annu. workshop on comput. learning theory,",1990
-498,equivalence of models for polynomial learnability.,"d. haussler, m. kearns, n. littlestone, and m. k. war-muth.","inform. comput.,",1991
-633,horn approximations of empirical data.,"h.a. kautz, m.j. kearns, b. selman.","artificial intelligence,",1994
-908,on the learnability of discrete distributions (extended abstract).,"michael kearns, yishay mansour, dana ron, ronitt rubinfeld, robert e. schapire, and linda sellie.","proc. of the 26th ann. acm symp. on theory of computing,",1994
-1076,"'training algorithms for linear text classifiers',","d. lewis, r. schapire, j. callan, and r. papka,","proceedings of sigir 1996,",
-125,boosting performance in neural networks.,"harris drucker, robert schapire, and patrice simard.","international journal of pattern recognition and artificial intelligence,",1993
-404,a decision-theoretic generalization of on-line learning and an application to boosting.,"freund, y., & schapire, r. e.","journal of computer and system sciences,",(1997)
-148,a general lower bound on the number of examples needed for learning.,"ehrenfeucht, a., haussler, d., kearns, m., and valiant, l.","information and control 82,",(1989)
-494,equivalence of models for polynomial learnability.,"david haussler, michael kearns, nick littlestone, and manfred k. war-muth.","in proceedings of the 1988 workshop on computational learning theory,",1988
-921,on the learnabil-ity of discrete distributions.,"m. kearns, y. mansour, d. ron, r. ru-binfeld, r. schapire, and l. sellie.","in stoc, p.",1994
-658,on the learnability of boolean formulae.,"kearns, m., li, m., pitt, l. & valiant, l. g.",in proceedings of the nineteenth annual acm symposium on theory of computing (pp.,(1987)
-640,horn approximations of empirical data.,"h. kautz, m. kearns, and b. selman.","artificial intelligence,",1995
-439,exact identification of circuits using fixed points of amplification functions.,"goldman, s., kearns, m. j., and schapire, r.","in proceedings of the thirty first annual ieee symposium on foundations of computer science (focs-90),",1990
-68,how to use expert advice.,"n. cesa-bianchi, y. freund ,d. haussler, d. p. helmbold, r. e. schapire, and m. k. warmuth.","technical report ucsc-crl-94-33,",1994
-525,bounds on the sample complexity of bayesian learning using information theory and the vc dimension.,"d. haussler, m. kearns, and r. e. schapire.","in proceedings of the 4th workshop on computational learning theory,",1991
-1091,diversity-based inference of finite automata.,"rivest, r. l., & schapire, r. e.","in proceedings of the 28th ieee symp. on foundations of computer science,",(1987)
-1067,training algorithms for linear text classifiers.,"d. d. lewis, r. e. schapire, j. p. callan, and r. papka.","in proceedings of the nineteenth annual international acm sigir conference on research and development in information retrieval,",1996
-231,"an improved boosting algorithm and its implications on learning complexity,","freund, y.,","proceedings of the 5rd annual workshop on computational learning theory,",1992
-202,"information, prediction, and query by committee.","yoav freund, h. sebastian seung, eli shamir, and naftali tishby.","advances in neural information processing systems,",1993
-838,learning in the presence of malicious errors.,"kearns, m. & li, m.","siam journal on computing,",(1993)
-1202,the strength of weak learnability.,r. schapire.,"machine learning,",1990
-17,how to use expert advice.,"nicolo cesa-bianchi, yoav freund, david p. helmbold, david haussler, robert e. schapire, and manfred k. warmuth.","in proceedings of the twenty-fifth annual acm symposium on the theory of computing,",1993
-34,how to use expert advice.,"nicolo cesa-bianchi, yoav freund, david p. helmbold, david haussler, robert e. schapire, and manfred k. warmuth.","in proceedings of the twenty-fifth annual acm symposium on the theory of computing,",1993
-1061,training algorithms for linear text classifiers.,"lewis, d. d., schapire, r. e., callan, j. p., & papka, r.",proceedings of the nineteenth annual international acm sigir conference on research and development in information retrieval (pp.,(1996)
-1171,combining regression estimates 29,robert e. schapire.,"machine learning,",1990
-153,a general lower bound on the number of examples needed for learning.,"andrzej ehrenfeucht, david haussler, michael kearns, and leslie valiant.","information and computation,",1989
-48,how to use expert advice.,"nicolo cesa-bianchi, yoav freund, david p. helmbold, david haussler, robert e. schapire, and manfred k. warmuth.","in proceedings of the twenty fifth annual acm symposium on theory of computing,",1993
-1192,the strength of weak learnability.,"shapire, r.","machine learning,",(1990)
-1123,"'inference of finite automata using homing sequences',","rivest, r. & schapire, r.","information and computation 103(2),",(1993)
-528,bounds on the sample complexity of bayesian learning using information theory and the vc dimension.,"david haussler, michael kearns, and rob schapire.",in computational learning theory: proceedings of the fourth annual workshop.,1991
-964,"an introduction to computational learning theory,","kearns, m.j. & vazirani, u.v.",chp.,(1994)
-933,an introduction to computational learning theory.,"kearns, m. j., & vazirani, u. v.",,(1994)
-1053,"'an information--theoretic analysis of hard and soft assignment methods for clustering,'","m. kearns, y. mansour, a. ng.","proc. 13th conference on uncertainty in artificial intelligence,",1997
-1023,an experimental and theoretical comparison of model selection methods.,"michael kearns, yishay mansour, andrew y. ng, and dana ron.","in proceedings of the eighth annual conference on computational learning theory,",1995
-750,cryptographic limitations on learning boolean formulae and finite automata.,m. kearns and l. g. valiant.,"in proceedings of the 21 st annual acm symposium on theory of computing,",1989
-602,on-line portfolio selection using multiplicative upyears.,"d. helmbold, r. schapire, y. singer, and m. war-muth.",in machine learning: proceedings of the 13th international conference.,1996
-69,how to use expert advice.,"n. cesa-bianchi, y. freund, d. p. helmbold, d. haussler, r. e. schapire, and m. k. war-muth.","technical report ucsc-crl-94-33,",1994
-650,on the learnability of boolean formulae.,"m. kearns, m. li, l. pitt, and l.g. valiant,","proceedings of the 19th annual symposium on the theory of computation,",1987
-944,an introduction to computational learning theory.,m. j. kearns and u. v. vazirani.,,1994
-721,cryptographic limitations on learning boolean formulae and finite automata.,"kearns, m., and valiant, l. g.","in proceedings of the 21 st annual acm symposium on theory of computing,",1989
-868,"efficient noise-tolerant learning from statistical queries,","m. kearns,",,
-401,some experiments with a new boosting algorithm.,y. freund and r. schapire.,"unpublished manuscript,",1996
-818,towards efficient agnostic learning.,"m. kearns, r. schapire and l. sellie,",,1992
-397,"'a decision-theoretic generalization of on-line learning and an application to boosting', at web site: http://www.research.att.com/yoav. or http://www.research.att.com/orgs/ssr/peo","freund, y., and schapire, r.e.",,1995
-277,boosting a weak learning algorithm by majority.,yoav freund.,"information and computation,",1990
-1100,diversity-based inference of finite automata.,ronald l. rivest and robert e. schapire.,"in proceeding of the twenty-eighth annual symposium on foundations of computer science,",1987
-812,toward efficient agnostic learning.,"m. j. kearns, r. e. schapire, and l. m. sellie.","proceedings of the fifth annual acm workshop on computational learning theory,",1992
-524,bounds on the sample complexity of bayesian learning using information theory and the vc dimension.,"d. haussler, m. kearns, and r. schapire.","proceedings of the fourth annual workshop on computational learning theory, pages 61--74,",
-842,learning in the presence of malicious errors.,m. kearns and m. li.,"siam j. comput.,",1993
-755,a polynomial-time algorithm for learning k-variable pattern languages from examples.,"m. kearns, l. pitt.","proceedings of the 1989 workshop on computational learning theory,",1989
-57,on-line prediction and conversion strategies.,"cesa-bianchi, n., y. freund, d. p. helmbold, and m. warmuth.","in computational learning theory: eurocolt '93, volume new series number 53 of the institute of mathematics and its applications conference series,",1994
-862,efficient noise-tolerant learning from statistical queries.,"kearns, m.","in proceedings of the twenty-fifth annual acm symposium on theory of computing,",(1993)
-464,on the complexity of teaching.,s. goldman and m. kearns.,"proceedings of the fourth annual workshop on computational learning theory,",1991
-1170,the strength of weak learnability.,r. schapire.,"machine learning,",1990
+1,an introduction to computational learning theory.,"kearns, michael, and umesh vazirani.",,1994
+2,an introduction to computational learning theory.,"kearns, m. j., & vazirani, u. v.",,(1994)
+3,exact identification of circuits using fixed points of amplification functions.,"s. goldman, m. kearns, and r. schapire.","siam j. comput.,",1993
+4,on the worst-case analysis of temporal-difference learing algorithms.,r. e. schapire and m. k. warmuth.,"in proc. 11th international conference on machine learning,",1994
+5,a decision-theoretic generalization of on-line learning and an application to boosting.,"freund, y., & schapire, r. e.","unpublished manuscript,",(1996a)
+6,how to use expert advice.,"n. cesa-bianchi, y. freund, d. p. helmbold, d. haussler, r. e. schapire, and m. k. warmuth.","technical report ucsc-crl-94-33,",1994
+7,bounds on the sample complexity of bayesian learning using information theory and the vc dimension.,"d. haussler, m. kearns, and r. schapire.","in proceedings of the 1991 workshop on computational learning theory,",1991
+8,a decision-theoretic generalization of on-line learning and an application to boosting.,yoav freund and robert e. schapire.,"journal of computer and system sciences,",1997
+9,learning in the presence of malicious errors.,michael kearns and ming li.,"siam journal on computing,",1993
+10,on the learnability of boolean formulae.,"michael kearns, ming li, leonard pitt, and leslie valiant.","in proceedings of the nineteenth annual acm symposium on theory of computing,",1987
+11,efficient noise-tolerant learning from statistical queries.,m. kearns.,"in proceedings of the twenty-fifth annual acm symposium on theory of computing,",1993
+12,equivalence of models for polynomial learnability.,"d. haussler, m. kearns, n. littlestone, and m. k. warmuth.","information and computation,",1991
+13,"'the strength of weak learnability',","schapire, r.e.,","machine learning,",(1990)
+14,boosting a weak learning algorithm by majority.,y. freund.,"in proc. 3rd work. comp. learning theory,",1990
+15,warmuth (1996). on-line portfolio selection using multilpicative upyears.,"helmbold, d. p., r. e. schapire, y. singer and m. k.",in: machine learning: proceedings of the thirteenth international conference.,1997
+16,"a decision-theoretic generalization of on-line learning and an application to boosting.unpublished manuscript, available from the authors' home pages ('http://www.research. att.com","freund, y., and schapire, r. e.","second european conference,",1995
+17,exact identifi cation of circuits using fixed points of amplification functions.,"sally a. goldman, michael j. kearns, and robert e. schapire.","siam journal on computing,",1993
+18,on the complexity of teaching.,s. goldman and m. kearns.,"in proceedings of the fourth annual workshop on computational learning theory,",
+19,an experimental and theoretical comparison of model selection methods.,"m. kearns, y. mansour, a. ng, and d. ron.",in machine learning 27:,1997
+20,on the learnability of boolean formulae.,"michael kearns, ming li, leonard pitt, and leslie valiant.","in proceedings of the nineteenth annual acm symposium on theory of computing,",1987
+21,a general lower bound on the number of examples needed for learning.,"a. ehrenfeucht, d. haussler, m. kearns, and l. valiant.","in colt 88: proceedings of the conference on learning,",
+22,efficient noise-tolerant learning from statistical queries.,m. kearns.,"in proceedings of the twenty-fifth annual acm symposium on theory of computing,",1993
+23,exact identification of circuits using fixed points of amplification functions.,"s. a. goldman, m. j. kearns, and r. e. schapire.","siam j. comput.,",1993
+24,bart 1993. reasoning with characteristic models.,"kautz, henry; kearns, michael; and selman,","technical report,",
+25,a decision-theoretic generalization of on-line learning and an application to boosting.,yoav freund and robert e. schapire.,"journal of computer science and system sciences,",1997
+26,boosting the margin: a new explanation for the effectiveness of voting methods.,"robert e. schapire, yoav freund, peter bartlett, and wee sun lee.","in machine learning: proceedings of the fourteenth international conference,",1997
+27,how to use expert advice.,"nicolo cesa-bianchi, yoav freund, david p. helmbold, david haussler, robert e. schapire, and manfred k. warmuth.","in proceedings of the twenty-fifth annual acm symposium on the theory of computing,",1993
+28,experiments with a new boosting algorithm.,"freund, y., and schapire, r. e.","in proc. thirteenth international conference on machine learning,",1996
+29,"'the strength of weak learnability',","schapire, r. e.","machine learning 5(2),",(1990)
+30,"efficient learning of typical finite automata from random walks,","yoav freund, michael kearns, dana ron, ronitt rubinfeld, robert schapire, and linda sellie.","stoc-93,",
+31,efficient noise-tolerant learning from statistical queries.,m. kearns.,"in proc. 25th annu. acm sympos. theory comput.,",1993
+32,toward efficient agnostic learning.,"m. j. kearns, r. e. schapire, and l. m. sellie.","in proceedings of the fifth annual acm workshop on computational learning theory,",1992
+33,learning in the presence of malicious errors.,michael kearns and ming li.,"in proceedings of the twentieth annual acm symposium on theory of computing,",1988
+34,on-line prediction and conversion strategies.,"cesa-bianchi, n., freund, y., helmbold, d. p., and warmuth, m.",in computational learning theory:,(1994)
+35,cryptographic limitations on learning boolean formulae and fi nite automata.,m. j. kearns and l. g. valiant.,"in proceedings stoc-89,",1989
+36,the design and analysis of efficient learning algorithms.,r. e. schapire.,,1992
+37,efficient distribution-free probabilistic concepts.,m.j. kearns and r.e. schapire.,,1994
+38,(1990) efficient distribution-free learning of probabilistic concepts.,m. kearns and r. schapire.,proceedings of the 31st annual symposium on foundations of computer science (pp.,
+39,introduction to computational learning theory.,"kearns, m., and vazirani, u.",,1992
+40,"'training algorithms for linear text classifiers,'","d. lewis, r. schapire, j. callan, and r. papka,","proceedings of sigir,",1996
+41,experiments with a new boosting algorithm.,yoav freund and robert e. schapire.,"in machine learning: proceedings of the thirteenth international conference,",1996
+42,on the learnabil-ity of discrete distributions.,"m. kearns, y.mansour, d. ron, r. rubinfeld, r.e. schapire, and l. sellie.","in the 25th annual acm symposium on theory of computing,",1994
+43,inference of finite automata using homing sequences.,r. l. rivest and r. e. schapire.,"information and computation,",1993
+44,efficient noise-tolerant learning from statistical queries.,m. kearns.,"in proceedings of the twenty-fifth annual acm symposium on theory of computing,",1993
+45,learning in the presence of malicious errors.,michael kearns and ming li.,"in proceedings of the 20 th annual acm symposium on theory of computing,",1988
+46,"and w.s. leee. boosting the margin: a new explanation for the effectiveness of voting methods. in machines that learn - snowbird,","r.e. schapire, y. freund, p. bartlett,",1997.,
+47,learning boolean formulae.,"m. kearns, m. li, and l. valiant.","journal of the association for computing machinery,",1995
+48,training algorithms for linear text classifiers.,"david d. lewis, robert e. schapire, james p. callan, and ron papka.","in sigir '96: proceedings of the 19th annual international acm sigir conference on research and development in information retrieval,",1996
+49,the strength of weak learnability.,r. e. schapire.,"machine learning,",1990
+50,efficient distribution-free learning of probabilistic concepts.,"kearns, m. j. and schapire, r. e.",in proceedings focs-90.,(1990)
+51,efficient distribution-free learning of probabilistic concepts.,m. j. kearns and r. e. schapire.,"in proc. of the 31st symposium on the foundations of comp. sci.,",1990
+52,boosting a weak learning algorithm by majority.,yoav freund.,"in proc. of the 3rd ann. workshop on comput. learning theory,",1990
+53,equiva lence of models for polynomial learnability.,"d. haussler, m. kearns, n. littlestone, and m. k. warmuth.","inform. comput.,",1991
+54,the strength of weak learnability.,"schapire, r.e.:",,
+55,cryptographic limitations on learning boolean formulae and finite automata.,m. kearns and l. g. valiant.,"in proceedings of the 21 st annual acm symposium on theory of computing,",
+56,on the learnability of boolean formulae.,"michael kearns, ming li, lenny pitt and leslie g. valiant.","in proceedings of the 19th annual acm symposium on theory of computing,",1987
+57,"a new approach to unsupervised learning in deterministic environments. in langley,","rivest, r. l. and schapire, r. e.","proceedings of the fourth international workshop on machine learning,",(1987)
+58,boosting the margin:,"schapire, r.e., freund, y., bartlett, p., and lee, w.s.",,1997
+59,a decision-theoretic generalization of on-line learning and an application to boosting.,"freund, y. and schapire, r.",in 2nd european conference on computational learning theory.,(1995)
+60,a system for multiclass multi-label text categorization.,robert e. schapire and yoram singer. boostexter:,"unpublished manuscript,",1998
+61,a decision-theoretic generalization of on-line learning and an application to boosting.,"freund, y. & schapire, r. e.","journal of computer and system sciences ,55(1),",(1997)
+62,bounds on the sample complexity of bayesian learning theory using information theory and the vc dimension.,"d. haussler, m. kearns, and r. schapire.","in proceedings of the 4th annual workshop on computational learning theory,",
+63,a general lower bound on the number of examples needed for learning.,"a. ehrenfeucht, d. haussler, m. kearns, and l. valiant.","information and computation,",1989
+64,learning in the presence of malicious errors.,m. kearns and m. li.,"siam journal on computing,",
+65,training algorithms for linear text classifiers.,"david d. lewis, robert e. schapire, james p. callan, and ron papka.","in sigir '96: proceedings of the 19th annual international acm sigir conference on research and development in information retrieval,",1996
+66,on the learnability of discrete distributions.,"m. j. kearns, y. mansour, d. ron, r. rubinfeld, r. e. schapire, and l. sellie.","in the 25th annual acm symposium on theory of computing,",1994
+67,"'improving performance in neural networks using a boosting algorithm,'","h. drucker, r. schapire, and p. simard,","in advances in neural information processing systems 5,",1993
+68,recent results on boolean concept learning.,"kearns, m., li, m., pitt, l., & valiant, l. g.",proceedings of the fourth international workshop on machine learning (pp.,(1987)
+69,(1992) toward efficient agnostic learning.,"kearns, m., schapire, r., and sellie, l.",in proc. 5th ann. workshop on computational learning theory.,
+70,efficient distribution-free learning of probabilistic concepts.,m. j. kearns and r. e. schapire.,"journal of computer and system sciences,",1994
+71,improving performance in neural networks using a boosting algorithm.,"drucker, h., schapire, r., and simard, p.","advances in neural information processing systems,",(1993)
+72,war muth. how to use expert advice.,"n. cesa-bianchi, y. freund, d. helmbold, d. haussler, r. schapire, and m.","in proceedings of the eighteenth annual acm symposium on theory of computing,",1993
+73,inference of finite automata using homing sequences.,r. l. rivest and r. e. schapire.,"information and computation,",1993
+74,cryptographic primitives based on hard learning problems.,"avrim blum, merrick furst, michael kearns, and richard j. lipton.","in pre-proceedings of crypto '93,",1993
+75,an improved boosting algorithm and its implications on learning complexity.,"freund, y.",proceedings of the fifth annual acm workshop on computational learning theory (pp.,(1992)
+76,unsupervised learning of distributions on binary vectors using 2-layer networks.,y. freund and d. haussler.,"in advances in neural information processing systems 4,",1992
+77,the design and analysis of efficient learning algorithms.,robert e. schapire.,"technical report mit/lcs/tr-493,",1991
+78,boosting a weak learning algorithm by majority.,yoav freund.,"information and computation,",1995
+79,experiments with a new boosting algorithm.,"freund, y., & schapire, r.","in proceedings of the international conference in machine learning san francisco,",(1996)
+80,cryptographic limitations on learning boolean for mulae and finite automata.,"kearns, m. & valiant, l.",in proceedings of the 21st annual acm symposium on theory of computing.,(1989)
+81,on the learnability of boolean formulae.,"m. kearns, m. li, l. pitt, l.g. valiant.","proceedings of the 19th a.c.m. symposium on the theory of computing,",1987
+82,a decision-theoretic generalization of on-line learning and an application to boosting.,yoav freund and robert e. schapire.,"in eurocolt95,",1995
+83,boosting a weak learning algorithm by majority.,"freund, y.",proc. 3rd work. comp. learning theory (pp.,(1990)
+84,how to use expert advice.,"n. cesa-bianchi, y. freund, d.p. helmbold, d. haussler, r.e. schapire, and m.k. warmuth.","proceedings of the 25th acm symposium on the theory of computation,",1993
+85,diversity-based inference of finite automata.,r. rivest and r. schapire.,"proceedings of the 28th ieee symposium on foundations of computer science,",(1987)
+86,applying the weak learning framework to understand and improve c4.5.,"tom dietterich, michael kearns, and yishay mansour.","in machine learning: proceedings of the thirteenth international conference,",1996
+87,training algorithms for linear text classifiers.,"lewis, d.; schapire, r. e.; callan, j. p.; and papka, r.",in proc. of the 19th annual int. acm sigir conf.,1996
+88,cryptographic limitations on learning boolean formulae and finite automata.,m. j. kearns and l. g. valiant.,"journal of the association for computing machinery,",1994
+89,boosting the margin: a new explanation for the effectiveness of voting methods.,"robert e. schapire, yoav freund, peter bartlett, and wee sun lee.","in machine learning: proceedings of the fourteenth international conference,",1997
+90,boosting a weak learning algorithm by majority.,"freund, y.","information and computation,",(1995)
+91,inference of finite automata using homing sequences.,r. l. rivest and r. e. schapire.,"information and computation,",1993
+92,inference of finite automata using homing sequences.,r. rivest and r. schapire.,"proceedings of the 21st annual acm symposium on theory of computing,",1989
+93,how to use expert advice.,"n. cesa-bianchi, y. freund, d. helmbold, d. haussler, r. schapire, and m. war-muth.","in proceedings of the eighteenth annual acm symposium on theory of computing,",1993
+94,on-line prediction and conversion strategies.,"cesa-bianchi, n., freund, y., helmbold, d. p., and warmuth, m.",in computational learning theory:,(1994)
+95,efficient distribution-free learning of probabilistic concepts.,michael j. kearns and robert e. schapire.,"in 31st annual symposium on foundations of computer science,",1990
+96,exact identification of circuits using fixed points of amplification functions.,"s. a. goldman, m. j. kearns, and r. e. schapire.","in proc. of the 31st symposium on the foundations of comp. sci.,",1990
+97,learning under persistent drift.,y. freund and y. mansour.,"proceedings of the 1997 european conference on computational learning theory,",1997
+98,efficient noise-tolerant learning from statistical queries.,m. kearns.,"stoc,",1993
+99,"the strength of weak learnability,","schapire, r.,","machine learning,",1990
+100,an introduction to computational learning theory.,"kearns, m., & vazirani, u.",,(1994)
+101,efficient noise-tolerant learning from statistical queries.,michael kearns.,"in proceedings of the twenty-fifth annual acm symposium on theory of computing,",1993
+102,equivalence of models for polynomial learnability.,"d. haussler, m. kearns, n. littlestone, and m. warmuth.","information and computation,",1991
+103,horn approximations of empirical data.,"kautz, h., kearns, m., and selman, b.","artificial intelligence,",1995
+104,a general lower bound on the number of examples needed for learning.,"ehrenfeucht, a., haussler, d., kearns, m. j., and valiant, l.","information and computation,",1989
+105,a general lower bound on the number of examples needed for learning.,"a. ehrenfeucht, d. haussler, m. kearns, and l. valiant.","information and computation,",1989
+106,an experimental and theoretical comparsion of model selection methods.,"kearns, m., mansour, y., ng, a. y., & ron, d.","machine learning,",(1997)
+107,efficient noise-tolerant learning from statistical queries.,michael kearns.,"in proceedings of the 25 th annual acm symposium on the theory of computing,",1993
+108,equivalence of models for polynomial learnability.,"david haussler, michael kearns, nick littlestone, and manfred k. war-muth.","information and computation,",1991
+109,cryptographic limitations on learning boolean formulae and finite automata.,m. kearns and l. valiant.,"journal of the association for computing machinery,",1994
+110,unsupervised learning of distributions on binary vectors using two layer networks.,y. freund and d. haussler.,in proceedings of the 1991 conference on neural information processing systems.,1992
+111,bounds on the sample complexity of bayesian learning using information theory and the vc dimension.,"haussler, d., kearns, m. and schapire, r.",,(1992)
+112,efficient learning of typical finite automata from random walks.,"y. freund, m. j. kearns, d. ron, r. rubinfeld, r. e. schapire, and l. sellie.",proceedings of the 25th annual acm symposium on theory of computing (pp.,(1993)
+113,a comparison of new and old algorithms for a mixture estimation problem.,"d. helmbold, r. e. schapire, y. singer, and m. k. warmuth.","machine learning,",1997
+114,cryptographic limitations on learning boolean formulae and finite automata.,michael kearns and leslie valiant.,"journal of the acm,",1994
+115,learning sparse multivariate polynomials over a field with queries and counterexamples.,r. e. schapire and l. m. sellie.,"j. of computer and system sciences,",1996
+116,reasoning with characteristic models.,"h. kautz, m. kearns, and b. selman.","in proceedings of the national conference on artificial intelligence,",1993
+117,"'how to use expert advice,'","n. cesa-bianchi, y. freund, d. haussler, d. p. helmbold, r. e. schapire, and m. k. warmuth,","journal of the acm,",1997
+118,efficient noise-tolerant learning from statistical queries.,m.j. kearns.,"in proc. 25th acm symp. on theory of computing,",
+119,how to use expert advice.,"cesa-bianchi, n., freund, y., helmbold, d., haussler, d., schapire, r., and warmuth, m.","in proceedings of the annual acm symp. on the theory of computing,",(1993)
+120,how to use expert advice.,"cesa-bianchi, n., freund, y., helmbold, d., & haussler, d.","in proceedings of the twenty-fifth annual acm symposium on the theory of computing,",(1993)
+121,cryptographic limitations on learning boolean formulae and finite automata.,m. kearns and l. g. valiant.,"journal of the acm,",1994
+122,efficient algorithms for learning to play repeated games against computationally bounded adversaries.,"y. freund, m. kearns, y. mansour, d. ron, r. rubinfeld, and r. e. schapire.","in ieee symposium on the foundations of computer science,",1995
+123,"information, prediction, and query by committee.","y. freund, h.s. seung, e shamir, and n. tishby.","advances in neural information processing systems,",1993
+124,equivalence of models for polynomial learnability.,"david haussler, michael kearns, nick littlestone, and manfred k. warmuth.",information and computation.,1988
+125,selective sampling using the query by committee algorithm.,"freund, y.; seung, h.; shamir, e.; and tishby, n.",machine learning 28,1997
+126,"on-line portfolio selection using multiplicative upyears,","helmbold, d. p., schapire, r. e., singer, y., and warmuth, m. k.","in 'proceedings, 13th international conference on machine learning,'",(1996c)
+127,rigourous learning curve bounds from statistical mechanics.,"d. haussler, m. kearns, h.s. seung, and n. tishby.","machine learning,",1996
+128,efficient learning of typical finite automata from random walks.,"yoav freund, michael kearns, dana ron, ronitt rubinfeld, robert schapire, and linda sellie.","in proceedings of the eighteenth annual acm symposium on theory of computing,",1993
+129,on the complexity of teaching.,"goldman, s. a. & kearns, m. j.",proceedings of the fourth annual workshop on computational learning theory (pp.,(1991)
+130,toward efficient agnostic learning.,"m. j. kearns, r. e. schapire, and l. m. sellie.","machine learning,",1994
+131,on the learnability of boolean formulae.,"michael kearns, ming li, leonard pitt, and leslie valiant.","in proceedings of the 19th symposium on the theory of computations,",1987
+132,cryptographic limitations on learning boolean formulae and finite automata.,m. kearns and l. g. valiant.,"journal of the acm,",1994
+133,efficient algorithms for learning to play repeated games against computationally bounded adversaries.,"y. freund, m. kearns, y. mansour, d. ron, r. rubinfeld, and r. schapire.","in proceedings of the thirty seventh annual symposium on foundations of computer science,",1996
+134,a comparison of new and old algorithms for a mixture estimation problem.,"david p. helmbold, robert e. schapire, yoram singer, and manfred k. warmuth.","in proceedings of the eighth annual conference on computational learning theory,",1995
+135,efficient noise-tolerant learning from statistical queries.,"kearns, m.",proceedings of the 25th annual acm symposium on theory of computing (pp.,(1993)
+136,on the learnability of discrete distributions.,"m. j. kearns, y. mansour, d. ron, r. rubinfeld, r. e. schapire, and l. sellie.","in the 25th annual acm symposium on theory of computing,",1994
+137,"cryptographic limitations on learning boolean formulae and finite automata,","m. kearns and l. valiant,","in proc 21 st acm symposium on theory of computing,",1989
+138,rigorous learning curve bounds from statistical mechanics.,"d. haussler, m. kearns, h. s. seung, and n. tishby.","in proceedings of the seventh annual acm conference on computational learning theory,",
+139,inference of finite automata using homing sequences.,ronald l. rivest and robert e. schapire.,"information and computation,",1993
+140,on the boosting ability of top-down decision tree learning algorithms.,m. kearns and y. mansour.,"in proceedings of the 28th acm symposium on the theory of computing,",1996
+141,exact identifi-cation of circuits using fixed points of amplification functions.,"sally a. goldman, michael j. kearns, and robert e. schapire.","siam journal on computing,",1993
+142,"the md5 message-digest algorithm, request for comments (informational) rfc 1321,","r. rivest,",,1992
+143,improved boosting algorithms using confidence-rated predictions.,robert e. schapire and yoram singer.,"in proceedings of the eleventh annual conference on computational learning theory,",1998
+144,the design and analysis of efficient learning algorithms.,"schapire, r.e.,",,1992
+145,"d.p. helmbold, and m.k. warmuth. on-line prediction and conversion strategies.","n. cesa-bianchi, y. freund,","machine learning,",1996
+146,experiments with a new boosting algorithm.,"freund, y., and schapire, r. e.",unpublished manuscript.,1996b
+147,"experiments with a new boosting algorithm,","freund, y. & schapire, r.","proc. 13th int. conf. machine learning,",(1996)
+148,'cryptographic limitations on learning boolean formulae and finite automata'.,"kearns, m., and l. valiant,","proc. 21st stpc,",(1989)
+149,"'learning binary relations and total orders',","s. a. goldman, r. l. rivest, and r. e. schapire,","siam journal on computing,",1993
+150,inference of finite automata using homing sequences.,r.l. rivest and r.e. schapire.,"information and computation,",1993
+151,"bartlett & w.s. lee (1997), boosting the margin: a new explanation for the effectiveness of voting methods,","schapire, r.e., y. freund, p.","in proceedings of the fourteenth international conference on machine learning,",
+152,"adaptive game playing using multiplicative weights. games and economic behavior,",yoav freund and robert e. schapire.,,
+153,on the learnability of discrete distributions.,"m. j. kearns, y. mansour, d. ron, r. rubinfeld, r. e. schapire, and l. sellie.","in the 25th annual acm symposium on theory of computing,",1994
+154,"optimal universal learning and prediction of probabilistic concepts,","m. feder, yoav freund and yishay mansour,",,
+155,"the strength of weak learnability,","shapire, r. e.,","machine learning,",1990
+156,experiments with a new boosting algorithm.,"freund, y. & schapire, r.",proc. thirteenth conf. machine learning (pp.,(1996)
+157,the design and analysis of efficient learning algorithms.,"schapire, r.e.,",,1992
+158,efficient learning of typical finite automata from random walks.,"freund, y.; kearns, m. j.; ron, d.; rubinfeld, r.; schapire, r. e.; and sellie, l.","in proceedings of the 25th annual acm symposium on theory of computing,",1993
+159,(1987) a new approach to unsupervised learning in deterministic environments.,"rivest, r. l., & schapire, r. e.","proceedings of the fourth international workshop on machine learning,",
+160,cryptographic limitations on learning boolean formulae and finite automata.,m. kearns and l. valiant.,"in 21st acm symposium on theory of computing,",1989
+161,unsupervised learning of distributions on binary vectors using two layer networks.,"freund, y., and haussler, d.","in neural information processing systems 4,",1992
+162,cryptographic limitations on learning boolean formulae and finite automata.,"kearns, m. & valiant, l. g.","journal of the association for computing machinery,",(1994)
+163,efficient distribution-free learning of probablistic concepts.,michael j. kearns and robert e. schapire.,"in proceedings of the thirty-first annual symposium on foundations of computer science,",1990
+164,"'inference of finite automata using homing sequences,'","rivest, ronald l. and robert e. schapire.","proceedings of the twenty-first annual acm symposium on theory of computing, acm,",1989
+165,experiments with a new boosting algorithm.,yoav freund and robert e. schapire.,,1996
+166,"toward efficient agnostic learning,","kearns, m. j., schapire, r. e., and sellie, l. m.","machine learning 17,",(1994)
+167,"information, prediction, and query by committee,","yoav freund, h. sebastian seung, eli shamir, naftali tishby,","nips92, p.",
+168,boosting performance in neural networks.,"h. drucker, r. schapire, and p. simard.","international journal of pattern recognition and artificial intelligence,",
+169,"cryptographic limitations on learning boolean formulae and finite automata,","m. kearns, l. valiant,",,
+170,learning in the presence of malicious errors.,m. kearns and m. li.,"siam j. comput.,",1993
+171,"learning boolean formulas,","kearns, m., li, m., and valiant, l.","acm 41,",(1994a)
+172,efficient noise-tolerant learning from statistical queries.,m. kearns.,"in proc. 25th annu. acm sympos. theory comput.,",1993
+173,how to use expert advice.,"n. cesa-bianchi, y. freund, d. helmbold, d. haussler, r. schapire, and m. warmuth.","in proceedings of the twenty fifth annual acm symposium on theory of computing,",
+174,on the learnability of discrete distributions (extended abstract).,"michael kearns, yishay mansour, dana ron, ronitt rubinfeld, robert e. schapire, and linda sellie.","proc. of the 26th ann. acm symp. on theory of computing,",1994
+175,boosting performance in neural networks.,"h. drucker, r. schapire, and p. simard.","intl. j. pat. recog. art. intel.,",1993
+176,training algorithms for linear text classifiers.,"lewis, d.; schapire, r.; callan, j.; and papka, r.",in proceedings of acm sigir conference.,1996
+177,efficient noise-tolerant learning from statistical queries.,michael kearns.,"in proceedings of the 25 th annual acm symposium on the theory of computing,",1993
+178,toward efficient agnostic learning.,"kearns, m. j., schapire, r. e., and sellie, l. m.","in proceedings of the fifth annual acm workshop on computational learning theory (1992),",1992
+179,boosting a weak learning algorithm by majority.,"freund, y.:",,
+180,improving performance in neural networks using a boosting algorithm.,"drucker, h., schapire, r., & simard, p.",advances in neural information processing systems (volume 5).,(1993)
+181,boosting performance in neural networks.,"h. drucker, r. schapire, and p. simard.","international journal of pattern recognition and artificial intelligence,",1993
+182,learning to order things.,"william w. cohen, robert e. schapire, and yoram singer.","in advances in neural information processing systems 10,",1998
+183,weakly learning dnf and characterizing statistical query learning using fourier analysis.,"avrim blum, merrick furst, jeffery jackson, michael kearns, yishay mansour, and steven rudich.","in proceedings of the 26 th annual acm symposium on the theory of computing,",1994
+184,efficient noise-tolerant learning from statistical queries.,m.j. kearns.,"in proc. acm symposium on the theory of computing,",1993
+185,"boosting the margin: a new explanation for the effectiveness of voting methods,","schapire r.e., freund y., bartlett p., lee w.s.:","in proceedings of the fourteenth international conference on machine learning,",1997
+186,a decision-theoretic generalization of on-line learning and an application to boosting.,"freund, y. and schapire, r.e.",in proceedings of the second european conference on computational learning theory.,1995
+187,pattern languages are not learnable.,r. e. schapire.,"in proceedings of colt '90,",1990
+188,efficient distribution-free learning of probabilistic concepts.,"kearns, m., and schapire, r.",journal of computer and system sciences 48,1994
+189,the computational complexity of machine learning.,michael j. kearns.,,1990
+190,an improved boosting algorithm and its implications on learning complexity.,"freund, y.","in proceedings of the fifth workshop on computational learning theory,",1992
+191,"a decision-theoretic generalization of on-line learning and an application to boosting,","freund, y. & schapire, r. e.","in proceedings of the second european conference on computational learning theory,",(1995)
+192,the design and analysis of efficient learning algorithms. acm distinguished dissertation awards series.,r. e. schapire.,,1991
+193,boosting a weak learning algorithm by majority.,y. freund.,"information and computation,",1995
+194,the strength of weak learnability.,robert schapire.,"machine learning,",1990
+195,training algorithms for linear text classifiers.,"d. lewis, r. schapire, j. callan, and r. papka.","in proceedings of sigir '96,",1996
+196,a comparison of new and old algorithms for a mixture estimation problem.,"d.p. helmbold, r.e. schapire, y. singer, and m.k. warmuth.","machine learning,",1997
+197,on the sample complexity of weak learning.,"s. a. goldman, m. j. kearns, and r. e. schapire.","in proc. 3rd annu. workshop on comput. learning theory,",1990
+198,equivalence of models for polynomial learnability.,"d. haussler, m. kearns, n. littlestone, and m. k. war-muth.","inform. comput.,",1991
+199,horn approximations of empirical data.,"h.a. kautz, m.j. kearns, b. selman.","artificial intelligence,",1994
+200,on the learnability of discrete distributions (extended abstract).,"michael kearns, yishay mansour, dana ron, ronitt rubinfeld, robert e. schapire, and linda sellie.","proc. of the 26th ann. acm symp. on theory of computing,",1994
+201,"'training algorithms for linear text classifiers',","d. lewis, r. schapire, j. callan, and r. papka,","proceedings of sigir 1996,",
+202,boosting performance in neural networks.,"harris drucker, robert schapire, and patrice simard.","international journal of pattern recognition and artificial intelligence,",1993
+203,a decision-theoretic generalization of on-line learning and an application to boosting.,"freund, y., & schapire, r. e.","journal of computer and system sciences,",(1997)
+204,a general lower bound on the number of examples needed for learning.,"ehrenfeucht, a., haussler, d., kearns, m., and valiant, l.","information and control 82,",(1989)
+205,equivalence of models for polynomial learnability.,"david haussler, michael kearns, nick littlestone, and manfred k. war-muth.","in proceedings of the 1988 workshop on computational learning theory,",1988
+206,on the learnabil-ity of discrete distributions.,"m. kearns, y. mansour, d. ron, r. ru-binfeld, r. schapire, and l. sellie.","in stoc, p.",1994
+207,on the learnability of boolean formulae.,"kearns, m., li, m., pitt, l. & valiant, l. g.",in proceedings of the nineteenth annual acm symposium on theory of computing (pp.,(1987)
+208,horn approximations of empirical data.,"h. kautz, m. kearns, and b. selman.","artificial intelligence,",1995
+209,exact identification of circuits using fixed points of amplification functions.,"goldman, s., kearns, m. j., and schapire, r.","in proceedings of the thirty first annual ieee symposium on foundations of computer science (focs-90),",1990
+210,how to use expert advice.,"n. cesa-bianchi, y. freund ,d. haussler, d. p. helmbold, r. e. schapire, and m. k. warmuth.","technical report ucsc-crl-94-33,",1994
+211,bounds on the sample complexity of bayesian learning using information theory and the vc dimension.,"d. haussler, m. kearns, and r. e. schapire.","in proceedings of the 4th workshop on computational learning theory,",1991
+212,diversity-based inference of finite automata.,"rivest, r. l., & schapire, r. e.","in proceedings of the 28th ieee symp. on foundations of computer science,",(1987)
+213,training algorithms for linear text classifiers.,"d. d. lewis, r. e. schapire, j. p. callan, and r. papka.","in proceedings of the nineteenth annual international acm sigir conference on research and development in information retrieval,",1996
+214,"an improved boosting algorithm and its implications on learning complexity,","freund, y.,","proceedings of the 5rd annual workshop on computational learning theory,",1992
+215,"information, prediction, and query by committee.","yoav freund, h. sebastian seung, eli shamir, and naftali tishby.","advances in neural information processing systems,",1993
+216,learning in the presence of malicious errors.,"kearns, m. & li, m.","siam journal on computing,",(1993)
+217,the strength of weak learnability.,r. schapire.,"machine learning,",1990
+218,how to use expert advice.,"nicolo cesa-bianchi, yoav freund, david p. helmbold, david haussler, robert e. schapire, and manfred k. warmuth.","in proceedings of the twenty-fifth annual acm symposium on the theory of computing,",1993
+219,how to use expert advice.,"nicolo cesa-bianchi, yoav freund, david p. helmbold, david haussler, robert e. schapire, and manfred k. warmuth.","in proceedings of the twenty-fifth annual acm symposium on the theory of computing,",1993
+220,training algorithms for linear text classifiers.,"lewis, d. d., schapire, r. e., callan, j. p., & papka, r.",proceedings of the nineteenth annual international acm sigir conference on research and development in information retrieval (pp.,(1996)
+221,combining regression estimates 29,robert e. schapire.,"machine learning,",1990
+222,a general lower bound on the number of examples needed for learning.,"andrzej ehrenfeucht, david haussler, michael kearns, and leslie valiant.","information and computation,",1989
+223,how to use expert advice.,"nicolo cesa-bianchi, yoav freund, david p. helmbold, david haussler, robert e. schapire, and manfred k. warmuth.","in proceedings of the twenty fifth annual acm symposium on theory of computing,",1993
+224,the strength of weak learnability.,"shapire, r.","machine learning,",(1990)
+225,"'inference of finite automata using homing sequences',","rivest, r. & schapire, r.","information and computation 103(2),",(1993)
+226,bounds on the sample complexity of bayesian learning using information theory and the vc dimension.,"david haussler, michael kearns, and rob schapire.",in computational learning theory: proceedings of the fourth annual workshop.,1991
+227,"an introduction to computational learning theory,","kearns, m.j. & vazirani, u.v.",chp.,(1994)
+228,an introduction to computational learning theory.,"kearns, m. j., & vazirani, u. v.",,(1994)
+229,"'an information--theoretic analysis of hard and soft assignment methods for clustering,'","m. kearns, y. mansour, a. ng.","proc. 13th conference on uncertainty in artificial intelligence,",1997
+230,an experimental and theoretical comparison of model selection methods.,"michael kearns, yishay mansour, andrew y. ng, and dana ron.","in proceedings of the eighth annual conference on computational learning theory,",1995
+231,cryptographic limitations on learning boolean formulae and finite automata.,m. kearns and l. g. valiant.,"in proceedings of the 21 st annual acm symposium on theory of computing,",1989
+232,on-line portfolio selection using multiplicative upyears.,"d. helmbold, r. schapire, y. singer, and m. war-muth.",in machine learning: proceedings of the 13th international conference.,1996
+233,how to use expert advice.,"n. cesa-bianchi, y. freund, d. p. helmbold, d. haussler, r. e. schapire, and m. k. war-muth.","technical report ucsc-crl-94-33,",1994
+234,on the learnability of boolean formulae.,"m. kearns, m. li, l. pitt, and l.g. valiant,","proceedings of the 19th annual symposium on the theory of computation,",1987
+235,an introduction to computational learning theory.,m. j. kearns and u. v. vazirani.,,1994
+236,cryptographic limitations on learning boolean formulae and finite automata.,"kearns, m., and valiant, l. g.","in proceedings of the 21 st annual acm symposium on theory of computing,",1989
+237,"efficient noise-tolerant learning from statistical queries,","m. kearns,",,
+238,some experiments with a new boosting algorithm.,y. freund and r. schapire.,"unpublished manuscript,",1996
+239,towards efficient agnostic learning.,"m. kearns, r. schapire and l. sellie,",,1992
+240,"'a decision-theoretic generalization of on-line learning and an application to boosting', at web site: http://www.research.att.com/yoav. or http://www.research.att.com/orgs/ssr/peo","freund, y., and schapire, r.e.",,1995
+241,boosting a weak learning algorithm by majority.,yoav freund.,"information and computation,",1990
+242,diversity-based inference of finite automata.,ronald l. rivest and robert e. schapire.,"in proceeding of the twenty-eighth annual symposium on foundations of computer science,",1987
+243,toward efficient agnostic learning.,"m. j. kearns, r. e. schapire, and l. m. sellie.","proceedings of the fifth annual acm workshop on computational learning theory,",1992
+244,bounds on the sample complexity of bayesian learning using information theory and the vc dimension.,"d. haussler, m. kearns, and r. schapire.","proceedings of the fourth annual workshop on computational learning theory, pages 61--74,",
+245,learning in the presence of malicious errors.,m. kearns and m. li.,"siam j. comput.,",1993
+246,a polynomial-time algorithm for learning k-variable pattern languages from examples.,"m. kearns, l. pitt.","proceedings of the 1989 workshop on computational learning theory,",1989
+247,on-line prediction and conversion strategies.,"cesa-bianchi, n., y. freund, d. p. helmbold, and m. warmuth.","in computational learning theory: eurocolt '93, volume new series number 53 of the institute of mathematics and its applications conference series,",1994
+248,efficient noise-tolerant learning from statistical queries.,"kearns, m.","in proceedings of the twenty-fifth annual acm symposium on theory of computing,",(1993)
+249,on the complexity of teaching.,s. goldman and m. kearns.,"proceedings of the fourth annual workshop on computational learning theory,",1991
+250,the strength of weak learnability.,r. schapire.,"machine learning,",1990

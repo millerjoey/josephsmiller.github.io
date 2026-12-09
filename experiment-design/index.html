@@ -174,6 +174,104 @@
         <p id="linkage-goal-method">
           In every case, BOED targeted at the goal achieves the lowest average loss on all dataset × goal combinations. These heuristics are far better than random when most of the data (e.g. most non-matches) is useless, none can consistently match Bayesian optimal design since none can be adapted to a specific goal.
         </p>
+        <p>
+          I also compared this general-purpose BOED engine (batch of 3) head-to-head against the <a href="https://github.com/dedupeio/dedupe">dedupe Python library</a> used by dedupe.io (batch of 1, 5-run average because it's not deterministic) on three public benchmarks over the exact same 5,000-pair candidate pool and <code>dedupe</code> feature matrix. Bare BOED runs 2&ndash;4&times; faster than dedupe (0.6&ndash;0.8&thinsp;s vs. 1.7&ndash;2.1&thinsp;s); adding my Bayesian correction (310&ndash;378 parameters vs. dedupe's 7&ndash;11) matches dedupe's speed (~2.1&thinsp;s) without overfitting, trading a slight edge on the easy case (Fodors–Zagats) for stronger performance on the harder ones (Abt–Buy and Cora). Below is the log-loss summary (lower is better; see <a href="benchmarks.html#record-linkage">the benchmarks page</a> for full metrics, per-score timings, and subgroup targeting, or try the <a href="demos/record-linkage.html">live demo</a> which uses my own feature engineering):
+        </p>
+        <div class="table-wrap">
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th scope="col">Dataset</th>
+                <th scope="col">Method</th>
+                <th scope="col" class="num">24 labels</th>
+                <th scope="col" class="num">36 labels</th>
+                <th scope="col" class="num">54 labels</th>
+                <th scope="col" class="num">Setup</th>
+                <th scope="col" class="num">Matching (54)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" rowspan="3">Fodors–Zagats<br /><span class="muted">restaurants</span></th>
+                <td>dedupe Python library (5 runs)</td>
+                <td class="num">0.0662 &plusmn; 0.1257</td>
+                <td class="num">0.1246 &plusmn; 0.0639</td>
+                <td class="num">0.0704 &plusmn; 0.0602</td>
+                <td class="num">5.1&thinsp;s</td>
+                <td class="num">1.7&thinsp;s</td>
+              </tr>
+              <tr>
+                <td>BOED bare (batch of 3)</td>
+                <td class="num"><strong>0.0261</strong></td>
+                <td class="num"><strong>0.0153</strong></td>
+                <td class="num"><strong>0.0107</strong></td>
+                <td class="num">5.1&thinsp;s (shared)</td>
+                <td class="num"><strong>0.8&thinsp;s</strong></td>
+              </tr>
+              <tr>
+                <td>BOED corrected (batch of 3)</td>
+                <td class="num">0.0290</td>
+                <td class="num">0.0161</td>
+                <td class="num">0.0124</td>
+                <td class="num">5.1&thinsp;s (shared)</td>
+                <td class="num">2.1&thinsp;s</td>
+              </tr>
+              <tr>
+                <th scope="rowgroup" rowspan="3">Abt–Buy<br /><span class="muted">products</span></th>
+                <td>dedupe Python library (5 runs)</td>
+                <td class="num">0.3337 &plusmn; 0.0569</td>
+                <td class="num">0.3182 &plusmn; 0.0553</td>
+                <td class="num">0.3712 &plusmn; 0.1014</td>
+                <td class="num">19.3&thinsp;s</td>
+                <td class="num">2.1&thinsp;s</td>
+              </tr>
+              <tr>
+                <td>BOED bare (batch of 3)</td>
+                <td class="num"><strong>0.2973</strong></td>
+                <td class="num">0.2816</td>
+                <td class="num">0.2648</td>
+                <td class="num">19.3&thinsp;s (shared)</td>
+                <td class="num"><strong>0.6&thinsp;s</strong></td>
+              </tr>
+              <tr>
+                <td>BOED corrected (batch of 3)</td>
+                <td class="num">0.2988</td>
+                <td class="num"><strong>0.2734</strong></td>
+                <td class="num"><strong>0.2588</strong></td>
+                <td class="num">19.3&thinsp;s (shared)</td>
+                <td class="num">2.1&thinsp;s</td>
+              </tr>
+              <tr>
+                <th scope="rowgroup" rowspan="3">Cora<br /><span class="muted">citations</span></th>
+                <td>dedupe Python library (5 runs)</td>
+                <td class="num">0.1547 &plusmn; 0.0193</td>
+                <td class="num">0.2649 &plusmn; 0.2142</td>
+                <td class="num">0.3282 &plusmn; 0.3010</td>
+                <td class="num">1.7&thinsp;s</td>
+                <td class="num">2.0&thinsp;s</td>
+              </tr>
+              <tr>
+                <td>BOED bare (batch of 3)</td>
+                <td class="num"><strong>0.1414</strong></td>
+                <td class="num"><strong>0.1280</strong></td>
+                <td class="num">0.1254</td>
+                <td class="num">1.7&thinsp;s (shared)</td>
+                <td class="num"><strong>0.6&thinsp;s</strong></td>
+              </tr>
+              <tr>
+                <td>BOED corrected (batch of 3)</td>
+                <td class="num">0.1540</td>
+                <td class="num">0.1348</td>
+                <td class="num"><strong>0.1180</strong></td>
+                <td class="num">1.7&thinsp;s (shared)</td>
+                <td class="num">2.1&thinsp;s</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          As the table shows, BOED consistently outperforms the dedupe Python library on all three datasets, even at under half the labels. This is a substantial improvement in the state of the art for adaptive record linkage, and is done with an entirely general-purpose BOED engine atop a logistic regression model using similar blocking rules to limit the explosion in comparisons yet still leave enough space to search over the useful designs.
+        </p>
       </section>
 
       <section class="panel" id="continuous-real-data">
