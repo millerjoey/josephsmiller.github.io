@@ -624,7 +624,7 @@
           $$P(y_i = 1 \mid x_i, \beta_0, \beta) = \sigma\!\left(\beta_0 + \beta^\top \tilde{x}_i\right), \qquad \sigma(z) = \frac{1}{1 + e^{-z}},$$
         </p>
         <p>
-          with priors $\beta_0 \sim \mathcal{N}(0, 3^2)$, $\beta_j \sim \mathcal{N}(0, \alpha^2)$, and $\log \alpha \sim \mathcal{N}(0, 1)$. Alongside the full model, I tested four restricted or misspecified versions (suggested by LLM) to simulate what a practitioner could plausibly start from without my cherrypicking:
+          with priors $\beta_0 \sim \mathcal{N}(0, 3^2)$, $\beta_j \sim \mathcal{N}(0, \alpha^2)$, and $\log \alpha \sim \mathcal{N}(0, 1)$. Along with the full model, I tested four restricted or misspecified versions (suggested by LLM) to simulate what a practitioner could plausibly start from without my cherrypicking:
         </p>
         <ul>
           <li><em>Full logistic regression</em> ($d = 28$ on Amazon–Google, $d = 38$ on DBLP–ACM): all similarity features across every field;</li>
@@ -935,7 +935,7 @@
       <section class="panel" id="real-world-continuous">
         <h2>Real-world continuous outcomes</h2>
         <p>
-          Moving from simulated mean and noise errors to real data, I tested the correction across four public engineering and chemistry datasets (five models total), followed by two multi-output datasets returning two or three correlated measurements per experiment. Unlike binary classification, continuous and multi-output problems have few general active-learning heuristics beyond classical linear-model criteria, so I compare against D-optimality and maximum predictive variance alongside random sampling:
+          Moving from simulated mean and noise errors to real data, I tested the correction across four public engineering and chemistry datasets (five models total), followed by two multi-output datasets returning two or three correlated measurements per experiment. Unlike binary classification, continuous and multi-output problems have few general active-learning heuristics beyond classical linear-model criteria, so I compare against D-optimality and maximum predictive variance along with random sampling:
         </p>
         <ul class="bullets">
           <li><strong><a href="https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength">Concrete compressive strength</a></strong> (civil engineering, $N=1{,}030$, 8 mix and age features): predicts compressive strength with a linear base model.</li>
