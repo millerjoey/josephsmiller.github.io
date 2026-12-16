@@ -16,7 +16,7 @@
     .dot { fill: #8b3a3a; fill-opacity: 0.78; stroke: #8b3a3a; stroke-opacity: 0.95; stroke-width: 1; }
   </style>
   <rect x="0" y="0" width="980.00" height="430.00" fill="#ffffff" />
-  <text class="label" x="64.00" y="34.00" fill="#1f2a37">11 equally weighted atoms</text>
+  <text class="label" x="64.00" y="34.00" fill="#1f2a37">11 equally weighted point masses</text>
   <text class="small" x="64.00" y="52.00">zero density between support points</text>
   <rect x="64.00" y="64.00" width="399.00" height="252.00" fill="none" stroke="#000000" stroke-opacity="0.05" />
   <line class="axis" x1="64.00" y1="316.00" x2="463.00" y2="316.00" />
@@ -61,12 +61,11 @@
   <line class="stem" x1="463.00" y1="316.00" x2="463.00" y2="292.13" />
   <circle class="dot" cx="463.00" cy="292.13" r="2.5" />
   <line class="truth" x1="64.00" y1="379.00" x2="94.00" y2="379.00" />
-  <text class="small" x="102.00" y="383.00">uniform reference</text>
+  <text class="small" x="102.00" y="383.00">uniform density</text>
   <line class="coverage" x1="224.00" y1="379.00" x2="254.00" y2="379.00" />
   <text class="small" x="262.00" y="383.00">normalized Kq (ℓ = 0.04)</text>
   <text class="small" x="64.00" y="404.00">ordinary CE = ∞</text>
-  <text class="label" x="541.00" y="34.00" fill="#1f2a37">31 equally weighted atoms</text>
-  <text class="small" x="541.00" y="52.00">finer support, same kernel</text>
+  <text class="label" x="541.00" y="34.00" fill="#1f2a37">31 equally weighted point masses</text>
   <rect x="541.00" y="64.00" width="399.00" height="252.00" fill="none" stroke="#000000" stroke-opacity="0.05" />
   <line class="axis" x1="541.00" y1="316.00" x2="940.00" y2="316.00" />
   <line class="axis" x1="541.00" y1="64.00" x2="541.00" y2="316.00" />
@@ -149,7 +148,7 @@
   <line class="stem" x1="940.00" y1="316.00" x2="940.00" y2="292.13" />
   <circle class="dot" cx="940.00" cy="292.13" r="2.5" />
   <line class="truth" x1="541.00" y1="379.00" x2="571.00" y2="379.00" />
-  <text class="small" x="579.00" y="383.00">uniform reference</text>
+  <text class="small" x="579.00" y="383.00">uniform density</text>
   <line class="coverage" x1="701.00" y1="379.00" x2="731.00" y2="379.00" />
   <text class="small" x="739.00" y="383.00">normalized Kq (ℓ = 0.04)</text>
   <text class="small" x="541.00" y="404.00">ordinary CE = ∞</text>
