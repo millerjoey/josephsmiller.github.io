@@ -362,7 +362,7 @@
       <section class="panel" id="demos">
         <h2>Interactive record linkage demo</h2>
         <ul class="bullets">
-          <li><a href="demos/record-linkage.html">Record linkage</a>. You can upload CSV files and label pairs as matches or non-matches, and the demo refits the corrected model and chooses pairs for the next batch, and then finds matches or deduplicates when you stop.</li>
+          <li><a href="demos/record-linkage.html">Record linkage</a>. You can upload CSV files and label pairs as matches or non-matches, and the demo refits (using a corrected logistic regression) and chooses pairs for the next batch using BOED. It then finds matches or deduplicates using the final model when you stop labeling.</li>
         </ul>
       </section>
 
