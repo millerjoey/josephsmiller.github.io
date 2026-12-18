@@ -71,7 +71,7 @@
       <section class="panel" id="binary-simulation">
         <h2>Example: An interaction is omitted</h2>
         <p>
-          I'll start with a simple example of how misspecification can impact experimental design. Suppose we want to predict whether a customer will buy a product, given the discount and how engaged the customer is. The existing model used by the analyst, chosen for interpretability and practicality, is a logistic regression linear in those inputs. However, let's also assume that the true model includes an interaction term so the effect of the discount depends on engagement (for full details, see <a href="benchmarks.html#binary-simulation">the binary simulation benchmark</a>). In practice, this misspecification can be hard to identify with a small number of labels.
+          I'll start with a simple example of how misspecification can impact experimental design.  The existing model, chosen for interpretability and practicality, is a logistic regression linear in the two axes. However, let's assume that the true model includes an interaction term so the linear model is misspecified (for full details, see <a href="benchmarks.html#binary-simulation">the binary simulation benchmark</a>). In practice, this misspecification can be hard to identify with a small number of labels.
         </p>
         <p>
           I ran both random and greedy adaptive (via BOED) sampling with the original model, the corrected version, and a reference model that includes the true interaction term and estimates its coefficients from the data.
